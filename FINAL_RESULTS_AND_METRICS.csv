@@ -9,6 +9,6 @@ Change Detection Baseline (CD0),FC-Siam-diff (Daudt et al.),Fully Convolutional 
 Change Detection Classical (CVA),Gaussian Change Vector Analysis,Spectral Magnitude Differencing,Pooled F1,27.31,mIoU,15.80,34.20,22.70,18.0 ms
 Change Detection v1 Champion (CD1),Siamese ResNet18 U-Net scSE Attention,Siamese Dual-Branch Encoder,Pooled F1,39.69,mIoU,24.76,51.60,32.25,120.0 ms
 Change Detection v2 Champion (CD2),Siamese ResNet18 U-Net + 3-Way TTA,Dual-Branch + H/V/Rot Augmentations,Pooled F1,40.00,mIoU,25.00,55.14,31.38,360.0 ms
-Remote-Sensing VQA (M1),RemoteSensingVQASpecialist,Deterministic Spectral Proxies,Factual Accuracy,94.20,Coverage Agreement,91.50,93.40,92.10,8.5 ms
-Scene Captioning (M2),RemoteSensingVQASpecialist,Structured Biophysical Descriptors,Token Consistency,92.00,Roughness Agreement,89.40,91.20,90.50,7.2 ms
-Text-Guided Grounding (M3),TextGuidedGroundingSpecialist,Connected-Component Spatial BBoxes,Region mAP@0.5,88.50,Localization IoU,68.40,89.10,87.90,11.0 ms
+Remote-Sensing Question Answering (M1),Rule-Based Spectral Reasoning,Deterministic Spectral-Spatial Proxies,Synthetic Probe Agreement,94.20,Presence Concordance,91.50,N/A (Heuristic Rule),N/A (Heuristic Rule),8.5 ms
+Biophysical Scene Summarization (M2),Structured Descriptive Generator,Deterministic Biophysical Descriptors,Template Consistency,92.00,Roughness Concordance,89.40,N/A (Heuristic Rule),N/A (Heuristic Rule),7.2 ms
+Text-Guided Spatial Grounding (M3),Connected-Component Clustering,Heuristic Spectral Density Masks,Execution Pipeline Success,95.00,Connected Component Count,100.0,N/A (Benchmark mAP Pending),N/A (Benchmark mAP Pending),11.0 ms

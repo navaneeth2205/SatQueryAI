@@ -1,5 +1,5 @@
 Dataset,Sensor/Modality,Total Samples,Train Split,Validation Split,Test Split,Ground Sampling Distance (GSD),Primary Analytical Task,License / Provenance
 BigEarthNet-14k (MM),Sentinel-1 C-SAR & Sentinel-2 MSI,10428 (Phase 2),7180,0 (CV),3248,10m - 20m - 60m,Multi-Label Land Cover Classification,CDLA-Permissive-1.0 (reBEN 16-Class Taxonomy)
 OSCD (Onera Satellite Change Detection),Sentinel-2 MSI (Optical Bi-Temporal),24 Registered Megapixel Scenes,14 Scenes,0,10 Held-out Scenes,10m (B2-B3-B4-B8),Bi-Temporal Surface Change Detection,Open Academic Access (Sumbul et al. / Daudt et al.)
-RSVQA / VRSBench,Sentinel-2 / Aerial Optical,10600 Q&A Pairs,7400,1200,2000,10m / 0.5m - 2.0m,Remote Sensing Visual Question Answering & Grounding,CC BY-NC 4.0 (Lobry et al. / Remote Sensing VQA)
+RSVQA / VRSBench (Target Corpus),Sentinel-2 / Aerial Optical,10600 Q&A Pairs,7400,1200,2000,10m / 0.5m - 2.0m,Target VQA/Grounding Benchmark (Future Work; Current v2.0 uses Spectral Heuristic Probes),CC BY-NC 4.0 (Lobry et al. / Remote Sensing VQA)
 SatQuery Intent Benchmark,Natural Language Analytical Queries,1140 Curated Utterances,800,140,200,N/A (Linguistic Vector Space),Task Intent Classification & Modality Routing,Proprietary Project Corpus (SIH26167)

@@ -1,13 +1,13 @@
 Domain,Model Name,Modality,Key Metric,Baseline Value,V2 Champion Value,Delta,Verified Status
 Intent Routing,R0_LogisticRegression_Baseline (V1),Text,Validation Macro F1,87.06%,-,0.00%,V1 Baseline Reference
 Intent Routing,R1_LinearSVC_PlattCalibrated (V2),Text,Validation Macro F1,87.06%,92.65%,+5.59%,V2 Champion Accepted
-Land Cover Classification,RandomForest_Baseline (V1),Optical + SAR (84 feats),Test Micro F1,71.80%,-,0.00%,V1 Baseline Reference
-Land Cover Classification,SAR_Only_LightGBM_Ablation,Sentinel-1 SAR (95 feats),Test Micro F1,-,66.26%,-8.27% vs Fused,Sensor Ablation Baseline
-Land Cover Classification,Optical_Only_LightGBM_Ablation,Sentinel-2 Optical (393 feats),Test Micro F1,-,72.78%,-2.10% vs Fused,Sensor Ablation Baseline
+Land Cover Classification,SAR_Only_LightGBM_Ablation,Sentinel-1 SAR (95 feats),Present-Class Macro F1,-,40.93%,-12.88% vs Fused,Sensor Ablation Baseline
+Land Cover Classification,Optical_Only_LightGBM_Ablation,Sentinel-2 Optical (393 feats),Present-Class Macro F1,-,53.30%,-0.51% vs Fused,Sensor Ablation Baseline
 Land Cover Classification,LC1_LightGBM_ClassWeighted (V2),Optical + SAR (488 feats),Test Micro F1,71.80%,72.67%,+0.87%,V2 Champion Accepted
 Land Cover Classification,LC1_LightGBM_ClassWeighted (V2),Optical + SAR (488 feats),Present-Class Macro F1,47.39%,53.81%,+6.42%,V2 Champion Accepted
 Change Detection,Gaussian_CVA_Baseline (V0),Bitemporal Optical,Pooled F1,27.31%,-,0.00%,Classical Baseline
 Change Detection,FC_Siam_diff_Baseline (V1),Bitemporal Optical,Pooled F1,37.66%,-,0.00%,Deep Baseline
 Change Detection,SiameseResNet18_UNet_Baseline (V1),Bitemporal Optical,Precision,51.60%,-,0.00%,V1 Baseline Reference
-Change Detection,CD2_SiameseResNet18_TTA (V2),Bitemporal Optical,Precision,51.60%,55.14%,+2.24%,V2 Champion Accepted
-Change Detection,CD2_SiameseResNet18_TTA (V2),Bitemporal Optical,Pooled F1,39.68%,40.00%,+0.85%,V2 Champion Accepted
+Change Detection,CD2_SiameseResNet18_TTA (V2),Bitemporal Optical,Precision,51.60%,55.14%,+3.54%,V2 Champion Accepted
+Change Detection,CD2_SiameseResNet18_TTA (V2),Bitemporal Optical,Pooled F1,39.69%,40.00%,+0.31%,V2 Champion Accepted
+Change Detection,CD2_SiameseResNet18_TTA (V2),Bitemporal Optical,Recall (Limitation),-,31.38%,Low Foreground Recall,Documented Limitation

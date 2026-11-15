@@ -78,8 +78,8 @@ Verify that the **"Zero-Hallucination Specialist Guard Active"** shield banner i
 
 ---
 
-### Scenario 3: Text-Guided Visual Grounding & Feature Localization
-*Objective: Demonstrate spatial referring expression resolution and connected-component bounding box extraction.*
+### Scenario 3: Heuristic Text-Guided Spatial Grounding & Feature Localization
+*Objective: Demonstrate spatial referring expression resolution and connected-component bounding box extraction using spectral density masks.*
 
 1. **Observation**: Keep any single observation loaded.
 2. **Query**:
@@ -90,13 +90,14 @@ Verify that the **"Zero-Hallucination Specialist Guard Active"** shield banner i
    - The system dispatches to `TextGuidedGroundingSpecialist`.
    - The assistant reports the number of candidate regions localized corresponding to `water_body`.
    - The visual canvas renders a high-contrast **2-pixel cyan bounding box** around the localized features with exact `[ymin, xmin, ymax, xmax]` pixel coordinates and region confidence scores.
+   - *Technical Note for Evaluators: This module executes heuristic connected-component density clustering rather than an unconstrained learned neural object detector. Formal benchmark mAP@0.5 evaluation against reference bounding-box corpora is designated as future work.*
 
 ---
 
-### Scenario 4: Natural-Language Question Answering & Scene Captioning
-*Objective: Demonstrate grounded remote-sensing VQA and structural terrain description.*
+### Scenario 4: Rule-Based Biophysical Question Answering & Structured Scene Summarization
+*Objective: Demonstrate grounded, rule-based remote-sensing question answering and biophysical terrain summarization.*
 
-1. **Factual VQA Query**:
+1. **Factual Question Answering Query**:
    ```
    Is there any vegetation or forest cover in this image?
    ```
@@ -104,12 +105,14 @@ Verify that the **"Zero-Hallucination Specialist Guard Active"** shield banner i
      - The `RemoteSensingVQASpecialist` calculates the visible spectral greenness proxy:
        $$\text{Greenness} = \frac{G - R}{G + R + 10^{-5}}$$
      - Returns a verified factual answer: e.g., *"Vegetation and agricultural cover encompasses approximately 14.8% of this observation based on visible spectral greenness."*
-2. **Scene Captioning Query**:
+     - *Technical Note: Answers are grounded in deterministic spectral-spatial image descriptors, not an ungrounded neural VLM.*
+2. **Structured Biophysical Summarization Query**:
    ```
    Describe the scene and summarize the terrain layout
    ```
    - **Expected Output**:
-     - Returns a structured multi-token caption describing canopy cover, surface water, built fabric, and topographic roughness gradient: e.g., *"Satellite Earth observation depicting mixed terrain with moderate agricultural cover (14.8%) and smooth, low-relief topography across 476×458 pixels."*
+     - Returns a structured multi-token summary describing canopy cover, surface water, built fabric, and topographic roughness gradient: e.g., *"Satellite Earth observation depicting mixed terrain with moderate agricultural cover (14.8%) and smooth, low-relief topography across 476×458 pixels."*
+     - *Technical Note: This provides structured descriptive feature summarization, distinguished from learned autoregressive neural image captioning.*
 
 ---
 
