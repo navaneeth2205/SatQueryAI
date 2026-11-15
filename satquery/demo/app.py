@@ -20,6 +20,7 @@ from flask import Flask, jsonify, render_template, request, send_file
 
 from satquery.orchestrator import SatQueryEngine
 from satquery.taxonomy import TASK_REGISTRY
+from satquery.conversation import ConversationalEngine, list_capabilities
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -401,9 +402,185 @@ def create_app() -> Flask:
 
         return jsonify(resp_payload)
 
+    # =========================================================================
+    # v2.0 Conversational Satellite Intelligence Endpoints
+    # =========================================================================
+    conv_engine = ConversationalEngine()
+
+    @app.route("/api/v2/capabilities", methods=["GET"])
+    def get_capabilities_v2():
+        """Return structured capability registry for transparent user awareness."""
+        return jsonify({"status": "success", "capabilities": list_capabilities()})
+
+    @app.route("/api/v2/upload", methods=["POST"])
+    def upload_v2():
+        """Secure multi-format image upload endpoint supporting single and before/after pairs."""
+        session_id = request.form.get("session_id", "default_session")
+        role = request.form.get("role", "single")
+        gsd_str = request.form.get("gsd")
+        gsd_val = float(gsd_str) if gsd_str else None
+
+        if "file" not in request.files:
+            return jsonify({"error": "No file part in multipart form request."}), 400
+        file = request.files["file"]
+        if file.filename == "":
+            return jsonify({"error": "No selected file."}), 400
+
+        try:
+            file_bytes = file.read()
+            obs_dict = conv_engine.handle_upload(
+                session_id=session_id,
+                file_bytes=file_bytes,
+                filename=file.filename,
+                role=role,
+                gsd_hint=gsd_val
+            )
+            return jsonify({"status": "success", "observation": obs_dict})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 400
+
+    @app.route("/api/v2/load_preset", methods=["POST"])
+    def load_preset_v2():
+        """Load an authentic Sentinel-2 scene pair directly into the user session."""
+        data = request.get_json() or {}
+        scene_name = data.get("scene_name", "beirut").lower()
+        session_id = data.get("session_id", "default_session")
+
+        found_folder = None
+        for split in ("val", "test", "train"):
+            candidate = REPO_ROOT / "data" / "oscd" / split / scene_name
+            if candidate.exists() and (candidate / "t1.png").exists():
+                found_folder = candidate
+                break
+
+        if not found_folder:
+            return jsonify({"error": f"Scene '{scene_name}' not found in benchmark repository."}), 404
+
+        try:
+            with open(found_folder / "t1.png", "rb") as f1:
+                b1 = f1.read()
+            with open(found_folder / "t2.png", "rb") as f2:
+                b2 = f2.read()
+
+            obs1 = conv_engine.handle_upload(
+                session_id=session_id,
+                file_bytes=b1,
+                filename=f"{scene_name}_before_2024.png",
+                role="t1",
+                gsd_hint=10.0
+            )
+            obs2 = conv_engine.handle_upload(
+                session_id=session_id,
+                file_bytes=b2,
+                filename=f"{scene_name}_after_2026.png",
+                role="t2",
+                gsd_hint=10.0
+            )
+            return jsonify({
+                "status": "success",
+                "scene_name": scene_name,
+                "t1": obs1,
+                "t2": obs2
+            })
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/v2/chat", methods=["POST"])
+    def chat_v2():
+        """Process conversational satellite query dynamically grounded in model inference."""
+        data = request.get_json() or {}
+        query = data.get("query", "").strip()
+        session_id = data.get("session_id", "default_session")
+
+        if not query:
+            return jsonify({"error": "Query string is required."}), 400
+
+        try:
+            turn = conv_engine.process_message(session_id=session_id, query=query)
+            session = conv_engine.sessions.get(session_id)
+            turn_dict = turn.to_dict()
+
+            # Attach visual raster overlays if change detection was executed
+            if turn.visual_evidence_type == "change_detection_overlay" and session and session.latest_result:
+                t1, t2 = session.get_pair()
+                if t2 and "binary_mask" in session.latest_result:
+                    mask = session.latest_result["binary_mask"]
+                    if isinstance(mask, np.ndarray):
+                        im2 = Image.open(t2.stored_path) if t2.stored_path.exists() else None
+                        if im2:
+                            bboxes = session.latest_result.get("bounding_boxes", [])
+                            top_bbox = bboxes[0] if bboxes else None
+                            overlay_img = _create_change_overlay(im2, mask, bbox=top_bbox)
+                            turn_dict["visual_evidence_payload"]["change_overlay"] = _encode_image_base64(overlay_img)
+                            turn_dict["visual_evidence_payload"]["t1_image"] = t1.to_thumbnail_base64(512) if t1 else ""
+                            turn_dict["visual_evidence_payload"]["t2_image"] = t2.to_thumbnail_base64(512)
+            elif turn.visual_evidence_type == "land_cover_breakdown" and session:
+                obs = session.get_image("single") or session.get_image("t1") or session.get_image("t2")
+                if obs and turn_dict.get("visual_evidence_payload"):
+                    turn_dict["visual_evidence_payload"]["preview_image"] = obs.to_thumbnail_base64(512)
+            elif session and session.latest_result and "binary_mask" in session.latest_result:
+                # Attach overlay for follow-ups (e.g. area measurement, sector queries)
+                t1, t2 = session.get_pair()
+                if t2:
+                    im2 = Image.open(t2.stored_path) if t2.stored_path.exists() else None
+                    if im2:
+                        mask = session.latest_result["binary_mask"]
+                        if isinstance(mask, np.ndarray):
+                            bboxes = session.latest_result.get("bounding_boxes", [])
+                            top_bbox = bboxes[0] if bboxes else None
+                            overlay_img = _create_change_overlay(im2, mask, bbox=top_bbox)
+                            if not turn_dict.get("visual_evidence_payload"):
+                                turn_dict["visual_evidence_payload"] = {
+                                    "type": "change_detection_overlay",
+                                    "change_percentage": session.latest_result.get("percentage") or session.latest_result.get("change_percentage", 0.0),
+                                    "num_clusters": session.latest_result.get("num_clusters", 1),
+                                    "bounding_boxes": bboxes[:10],
+                                    "sector": session.latest_result.get("sector", "all")
+                                }
+                                turn_dict["visual_evidence_type"] = "change_detection_overlay"
+                            turn_dict["visual_evidence_payload"]["change_overlay"] = _encode_image_base64(overlay_img)
+                            turn_dict["visual_evidence_payload"]["t1_image"] = t1.to_thumbnail_base64(512) if t1 else ""
+                            turn_dict["visual_evidence_payload"]["t2_image"] = t2.to_thumbnail_base64(512)
+
+            return jsonify({"status": "success", "turn": turn_dict})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/v2/session/<session_id>", methods=["GET"])
+    def get_session_v2(session_id):
+        """Retrieve full conversation history and bound observations for session."""
+        session = conv_engine.sessions.get(session_id)
+        if not session:
+            return jsonify({"error": "Session not found."}), 404
+        return jsonify({
+            "status": "success",
+            "session_id": session.session_id,
+            "created_at": session.created_at,
+            "turns": [t.to_dict() for t in session.turns],
+            "bound_observations": {
+                role: obs.to_dict() for role, obs in session.bound_observations.items()
+            }
+        })
+
     return app
 
 
 if __name__ == "__main__":
+    import os
+    import socket
+
+    def is_port_in_use(p: int) -> bool:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            return s.connect_ex(("127.0.0.1", p)) == 0
+
+    env_port = os.environ.get("PORT")
+    if env_port:
+        target_port = int(env_port)
+    elif not is_port_in_use(5000):
+        target_port = 5000
+    else:
+        target_port = 5005
+
+    print(f"Starting SatQuery AI Demo on http://127.0.0.1:{target_port}")
     app = create_app()
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=target_port, debug=False)

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SatQuery AI — Autonomous Earth Observation Intelligence</title>
+  <title>SatQuery AI — Conversational Satellite Intelligence</title>
   
-  <!-- Professional Engineering Typography: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Modern Aerospace Typography: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,8 +68,8 @@
     .gis-grid {
       background-size: 36px 36px;
       background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
 
     /* Handcrafted Card Surfaces */
@@ -90,53 +90,7 @@
       box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.6);
     }
 
-    /* Optical Reticle Frame Corners */
-    .reticle-frame {
-      position: relative;
-    }
-    .reticle-frame::before {
-      content: '';
-      position: absolute;
-      top: 6px; left: 6px; width: 10px; height: 10px;
-      border-top: 2px solid #F59E0B;
-      border-left: 2px solid #F59E0B;
-      pointer-events: none;
-      z-index: 10;
-    }
-    .reticle-frame::after {
-      content: '';
-      position: absolute;
-      bottom: 6px; right: 6px; width: 10px; height: 10px;
-      border-bottom: 2px solid #F59E0B;
-      border-right: 2px solid #F59E0B;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    /* Subtle Optical Crosshair */
-    .optical-crosshair {
-      position: relative;
-    }
-    .optical-crosshair::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 0; right: 0;
-      height: 1px;
-      background: rgba(245, 158, 11, 0.2);
-      pointer-events: none;
-      z-index: 5;
-    }
-    .optical-crosshair::after {
-      content: '';
-      position: absolute;
-      left: 50%; top: 0; bottom: 0;
-      width: 1px;
-      background: rgba(245, 158, 11, 0.2);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    /* Sweep beam */
+    /* Radar scan effect */
     .radar-beam {
       position: absolute;
       top: 0; left: 0; right: 0; height: 2px;
@@ -158,22 +112,61 @@
       background: rgba(245, 158, 11, 0.08) !important;
     }
 
-    /* Custom Range Slider */
-    input[type=range] {
-      -webkit-appearance: none;
-      background: #161F32;
-      border-radius: 4px;
-      height: 6px;
+    /* Interactive Swipe Comparison Slider Container */
+    .swipe-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      border-radius: 0.75rem;
+      aspect-ratio: 1 / 1;
+      background: #07090E;
     }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 16px;
-      width: 16px;
+    .swipe-image-before, .swipe-image-after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .swipe-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .swipe-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #F59E0B;
+      cursor: ew-resize;
+      z-index: 20;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+    }
+    .swipe-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: #F59E0B;
+      color: #07090E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
       border: 2px solid #07090E;
-      cursor: pointer;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      cursor: ew-resize;
     }
 
     /* Sleek Scrollbars */
@@ -188,23 +181,22 @@
   <!-- ===================================================================== -->
   <!-- 🛰️ TOP NAVIGATION BAR (AEROSPACE INSTRUMENTATION)                     -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-50 bg-obsidian-950/90 backdrop-blur-md border-b border-obsidian-750 px-4 lg:px-8 py-3">
+  <header class="sticky top-0 z-50 bg-obsidian-950/95 backdrop-blur-md border-b border-obsidian-750 px-4 lg:px-8 py-2.5">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Handcrafted Bespoke Satellite Logo & Identity -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-obsidian-850 border border-obsidian-700 flex items-center justify-center p-1.5 shadow-md">
-          <!-- Custom Vector Satellite Mark -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-obsidian-850 border border-obsidian-700 flex items-center justify-center p-1.5 shadow-md">
           <svg class="w-full h-full" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="18" cy="18" r="16" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.35" />
-            <!-- Satellite Center Body -->
+            <circle cx="18" cy="18" r="16" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.4" />
+            <!-- Satellite Core -->
             <rect x="13.5" y="13.5" width="9" height="9" rx="2" fill="#161F32" stroke="#60A5FA" stroke-width="1.5" />
             <!-- Solar Array Wings -->
             <rect x="3.5" y="15.5" width="8" height="5" rx="1" fill="#0B132B" stroke="#3B82F6" stroke-width="1" />
             <line x1="7.5" y1="15.5" x2="7.5" y2="20.5" stroke="#3B82F6" stroke-width="0.8" />
             <rect x="24.5" y="15.5" width="8" height="5" rx="1" fill="#0B132B" stroke="#3B82F6" stroke-width="1" />
             <line x1="28.5" y1="15.5" x2="28.5" y2="20.5" stroke="#3B82F6" stroke-width="0.8" />
-            <!-- Golden Optical Aperture Core -->
+            <!-- Optical Lens Gold Core -->
             <circle cx="18" cy="18" r="2.5" fill="#F59E0B" />
           </svg>
         </div>
@@ -212,23 +204,23 @@
           <div class="flex items-center gap-2">
             <span class="font-extrabold tracking-tight text-white text-base">SatQuery AI</span>
             <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-              ORBITAL M3.3
+              v2.0 CONVERSATIONAL
             </span>
           </div>
           <div class="text-[11px] text-slate-400 font-mono tracking-tight hidden sm:block">
-            Earth Observation Intelligence &bull; Verified Geospatial Specialists
+            Autonomous Satellite Earth Observation Intelligence &bull; Zero Hallucination Guard
           </div>
         </div>
       </div>
 
-      <!-- Bespoke Modular Switcher Tabs -->
+      <!-- Bespoke Modular Navigation Switcher Tabs -->
       <nav class="flex items-center bg-obsidian-900 p-1 rounded-xl border border-obsidian-750 text-xs font-semibold">
-        <button id="navTabOverview" onclick="switchModule('overview')"
+        <button id="navTabChat" onclick="switchModule('chat')"
           class="nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-amber-400 border border-obsidian-700 shadow-sm">
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
-          <span>Research Overview</span>
+          <span>Conversational Assistant</span>
         </button>
 
         <button id="navTabCD" onclick="switchModule('change_detection')"
@@ -236,7 +228,7 @@
           <svg class="w-4 h-4 text-orbit-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
           </svg>
-          <span>Change Studio</span>
+          <span class="hidden md:inline">Change Studio</span>
         </button>
 
         <button id="navTabLC" onclick="switchModule('land_cover')"
@@ -244,155 +236,304 @@
           <svg class="w-4 h-4 text-radar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
           </svg>
-          <span>Land Cover</span>
+          <span class="hidden md:inline">Land Cover</span>
         </button>
 
-        <button id="navTabTerminal" onclick="switchModule('terminal')"
+        <button id="navTabOverview" onclick="switchModule('overview')"
           class="nav-tab px-3.5 py-1.5 rounded-lg transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5">
           <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <span>Analyst Terminal</span>
+          <span class="hidden md:inline">Architecture &amp; Capabilities</span>
         </button>
       </nav>
 
-      <!-- Hardware-Style Ticker -->
-      <div class="hidden md:flex items-center gap-2.5 font-mono text-[11px] bg-obsidian-900 px-3 py-1.5 rounded-lg border border-obsidian-750">
+      <!-- Hardware & Telemetry Indicator -->
+      <div class="hidden lg:flex items-center gap-2.5 font-mono text-[11px] bg-obsidian-900 px-3 py-1.5 rounded-lg border border-obsidian-750">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-slate-500">INFERENCE:</span>
-        <span id="latencyTracker" class="text-amber-400 font-bold">18ms</span>
+        <span class="text-slate-500">GPU / VRAM:</span>
+        <span class="text-amber-400 font-bold">RTX 2050 (4GB)</span>
       </div>
 
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MODULE 1: 🌌 CINEMATIC RESEARCH COVER & OVERVIEW                      -->
+  <!-- 💬 MODULE 1: CONVERSATIONAL SATELLITE ASSISTANT (FLAGSHIP V2)           -->
   <!-- ===================================================================== -->
-  <main id="moduleOverview" class="module-view flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-8 space-y-10">
+  <main id="moduleChat" class="module-view flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-5">
     
-    <!-- Hero Research Banner with Real Coastal Topography Imagery -->
-    <div class="relative rounded-3xl overflow-hidden titanium-panel border-obsidian-700 shadow-2xl">
-      <!-- Real Satellite Topography of Coastal Estuary from Space -->
-      <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop"
-        alt="Earth Observation Satellite Vantage"
-        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.38] contrast-125 scale-100" />
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-full">
       
-      <!-- Architectural Dark Gradient Masks -->
-      <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/85 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
-      <div class="radar-beam"></div>
-
-      <!-- Hero Header & Value Proposition -->
-      <div class="relative z-20 p-8 sm:p-12 lg:p-16 max-w-3xl space-y-6">
+      <!-- ========================================== -->
+      <!-- LEFT CONTROL BAY: OBSERVATION DOCK (4 COLS)-->
+      <!-- ========================================== -->
+      <div class="lg:col-span-4 flex flex-col space-y-4">
         
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-obsidian-900/90 border border-amber-500/30 text-amber-400 text-xs font-mono font-medium">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-          <span>GEOSPATIAL AI RESEARCH &bull; MILESTONE M3.3 RELEASE CANDIDATE</span>
+        <!-- Session Card -->
+        <div class="titanium-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-obsidian-750">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Observation Dock</span>
+            </div>
+            <button onclick="resetChatSession()" title="Clear session and start fresh conversation"
+              class="px-2.5 py-1 text-[11px] font-mono text-slate-400 hover:text-white bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 rounded-lg transition-all flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>New Session</span>
+            </button>
+          </div>
+
+          <!-- Quick Preset Scenes -->
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+              1-Click Authentic Sentinel-2 Presets:
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="loadChatPreset('beirut')"
+                class="px-2.5 py-1.5 text-left bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-750 hover:border-amber-500/50 rounded-xl transition-all">
+                <div class="text-xs font-bold text-amber-400 flex items-center justify-between">
+                  <span>🇱🇧 Beirut Blast</span>
+                  <span class="text-[9px] font-mono text-slate-500">10m GSD</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">Urban &amp; Port Shockwave</div>
+              </button>
+
+              <button onclick="loadChatPreset('bordeaux')"
+                class="px-2.5 py-1.5 text-left bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-750 hover:border-emerald-500/50 rounded-xl transition-all">
+                <div class="text-xs font-bold text-emerald-400 flex items-center justify-between">
+                  <span>🇫🇷 Bordeaux</span>
+                  <span class="text-[9px] font-mono text-slate-500">10m GSD</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">Urban Land Transition</div>
+              </button>
+
+              <button onclick="loadChatPreset('lasvegas')"
+                class="px-2.5 py-1.5 text-left bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-750 hover:border-orbit-400/50 rounded-xl transition-all">
+                <div class="text-xs font-bold text-orbit-400 flex items-center justify-between">
+                  <span>🇺🇸 Las Vegas</span>
+                  <span class="text-[9px] font-mono text-slate-500">10m GSD</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">Desert Urban Expansion</div>
+              </button>
+
+              <button onclick="loadChatPreset('paris')"
+                class="px-2.5 py-1.5 text-left bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-750 hover:border-slate-500 rounded-xl transition-all">
+                <div class="text-xs font-bold text-slate-200 flex items-center justify-between">
+                  <span>🇫🇷 Paris Basin</span>
+                  <span class="text-[9px] font-mono text-slate-500">10m GSD</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">Seine River Infrastructure</div>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-          Precision Satellite <br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-slate-200">
-            Geospatial Analytics
-          </span>
-        </h1>
+        <!-- Custom Upload Bays: Before (T1) and After (T2) -->
+        <div class="titanium-panel rounded-2xl p-4 space-y-3.5 flex-1">
+          <div class="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+            <span>Mounted Observations</span>
+            <span class="text-[10px] text-slate-500">Drag &amp; Drop / Browse</span>
+          </div>
 
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          SatQuery AI integrates deep Siamese ResNet-18 neural networks with scSE spatial attention, 488-dimensional multimodal LightGBM gradient ensembles, and calibrated semantic intent routing to provide verifiable, zero-hallucination remote sensing intelligence.
-        </p>
+          <!-- T1: Reference / Before Slot -->
+          <div id="dropzoneChatT1" 
+            onclick="document.getElementById('fileInputChatT1').click()"
+            class="relative rounded-xl border-2 border-dashed border-obsidian-750 hover:border-amber-500/70 p-3 bg-obsidian-950 transition-all cursor-pointer group text-center">
+            <input type="file" id="fileInputChatT1" accept="image/*,.tif,.tiff" class="hidden" onchange="handleChatFileInput('t1', this.files[0])" />
+            
+            <div id="t1EmptyState" class="space-y-1.5 py-2">
+              <svg class="w-6 h-6 mx-auto text-slate-500 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <div class="text-xs font-semibold text-slate-300">Observation T1 &bull; <span class="text-amber-400">Before / Reference</span></div>
+              <div class="text-[10px] font-mono text-slate-500">Click or drag image (PNG, JPG, GeoTIFF)</div>
+            </div>
 
-        <!-- Primary Action Launchers -->
-        <div class="flex flex-wrap gap-3.5 pt-2">
-          <button onclick="switchModule('change_detection')"
-            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-obsidian-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2">
-            <svg class="w-4 h-4 text-obsidian-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-            <span>Launch Change Studio</span>
-          </button>
+            <!-- T1 Loaded Card Preview -->
+            <div id="t1LoadedState" class="hidden flex items-center gap-3 text-left">
+              <img id="t1ThumbImg" src="" alt="T1 Thumb" class="w-14 h-14 rounded-lg object-cover border border-obsidian-700 bg-black flex-shrink-0" />
+              <div class="overflow-hidden flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">T1 BEFORE</span>
+                  <span id="t1GsdBadge" class="text-[9px] font-mono text-slate-400">10m GSD</span>
+                </div>
+                <div id="t1NameLabel" class="text-xs font-bold text-white truncate mt-0.5">scene_t1.png</div>
+                <div id="t1DimsLabel" class="text-[10px] font-mono text-slate-500">512 × 512 &bull; 3 Bands</div>
+              </div>
+            </div>
+          </div>
 
-          <button onclick="switchModule('land_cover')"
-            class="px-5 py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 font-bold text-xs sm:text-sm border border-obsidian-700 transition-all flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-            </svg>
-            <span>Explore Land Cover</span>
-          </button>
+          <!-- T2: Comparison / After Slot -->
+          <div id="dropzoneChatT2"
+            onclick="document.getElementById('fileInputChatT2').click()"
+            class="relative rounded-xl border-2 border-dashed border-obsidian-750 hover:border-orbit-400/70 p-3 bg-obsidian-950 transition-all cursor-pointer group text-center">
+            <input type="file" id="fileInputChatT2" accept="image/*,.tif,.tiff" class="hidden" onchange="handleChatFileInput('t2', this.files[0])" />
+            
+            <div id="t2EmptyState" class="space-y-1.5 py-2">
+              <svg class="w-6 h-6 mx-auto text-slate-500 group-hover:text-orbit-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <div class="text-xs font-semibold text-slate-300">Observation T2 &bull; <span class="text-orbit-400">After / Comparison</span></div>
+              <div class="text-[10px] font-mono text-slate-500">Click or drag image (PNG, JPG, GeoTIFF)</div>
+            </div>
 
-          <button onclick="switchToUploadMode()"
-            class="px-5 py-3 rounded-xl bg-obsidian-900 hover:bg-obsidian-850 text-amber-400 border border-amber-500/40 font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span>Upload Custom Imagery</span>
-          </button>
+            <!-- T2 Loaded Card Preview -->
+            <div id="t2LoadedState" class="hidden flex items-center gap-3 text-left">
+              <img id="t2ThumbImg" src="" alt="T2 Thumb" class="w-14 h-14 rounded-lg object-cover border border-obsidian-700 bg-black flex-shrink-0" />
+              <div class="overflow-hidden flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-blue-500/20 text-orbit-400 border border-blue-500/30">T2 AFTER</span>
+                  <span id="t2GsdBadge" class="text-[9px] font-mono text-slate-400">10m GSD</span>
+                </div>
+                <div id="t2NameLabel" class="text-xs font-bold text-white truncate mt-0.5">scene_t2.png</div>
+                <div id="t2DimsLabel" class="text-[10px] font-mono text-slate-500">512 × 512 &bull; 3 Bands</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Image Alternative Upload Trigger -->
+          <div class="pt-2 text-center">
+            <button onclick="document.getElementById('fileInputChatSingle').click()"
+              class="text-xs text-slate-400 hover:text-slate-200 underline font-mono flex items-center justify-center gap-1 mx-auto">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Upload Single Scene (Land Cover Only)</span>
+            </button>
+            <input type="file" id="fileInputChatSingle" accept="image/*,.tif,.tiff" class="hidden" onchange="handleChatFileInput('single', this.files[0])" />
+          </div>
+
+          <!-- Grounding & Accuracy Statement Card -->
+          <div id="guardBanner" class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-750 text-[11px] space-y-1 text-slate-400">
+            <div class="font-bold text-slate-300 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Zero-Hallucination Specialist Guard Active</span>
+            </div>
+            <p class="leading-relaxed">
+              Every quantitative figure is calculated by real specialist models (Siamese ResNet-18 scSE &amp; LightGBM 488-D). No simulated or pre-scripted outputs.
+            </p>
+          </div>
+
         </div>
 
       </div>
-    </div>
 
-    <!-- Handcrafted Architecture Pillars -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Pillar 1: Change Detection -->
-      <div onclick="switchModule('change_detection')"
-        class="titanium-card rounded-2xl p-6 space-y-4 cursor-pointer group">
-        <div class="w-12 h-12 rounded-xl bg-obsidian-800 border border-obsidian-700 flex items-center justify-center text-amber-400 group-hover:border-amber-500/50 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-          </svg>
-        </div>
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">Specialist 01</div>
-          <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition-colors">Bitemporal Change Detection</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Neural Siamese ResNet-18 with scSE channel attention and normalized Change Vector Analysis (CVA). Achieves -60.2% false-alarm reduction on OSCD geocoded test sites.
-          </p>
-        </div>
-        <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1 font-semibold group-hover:text-white">
-          <span>Open Change Studio &bull; Drag &amp; Drop Imagery &rarr;</span>
-        </div>
-      </div>
+      <!-- ========================================== -->
+      <!-- RIGHT PANEL: CONVERSATION FEED (8 COLS)   -->
+      <!-- ========================================== -->
+      <div class="lg:col-span-8 flex flex-col h-[82vh] titanium-panel rounded-2xl overflow-hidden">
+        
+        <!-- Chat Header -->
+        <div class="p-3.5 px-5 bg-obsidian-950 border-b border-obsidian-750 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-obsidian-850 border border-obsidian-700 flex items-center justify-center text-amber-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white flex items-center gap-2">
+                <span>Satellite Intelligence Assistant</span>
+                <span id="activeTopicBadge" class="px-2 py-0.5 rounded text-[9px] font-mono bg-obsidian-850 text-slate-400 border border-obsidian-700">
+                  READY
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-mono">Ask about changes, surface types, area measurements, or spatial sectors</div>
+            </div>
+          </div>
 
-      <!-- Pillar 2: Land Cover -->
-      <div onclick="switchModule('land_cover')"
-        class="titanium-card rounded-2xl p-6 space-y-4 cursor-pointer group">
-        <div class="w-12 h-12 rounded-xl bg-obsidian-800 border border-obsidian-700 flex items-center justify-center text-emerald-400 group-hover:border-emerald-500/50 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono text-slate-500 hidden sm:inline">Session:</span>
+            <span id="chatSessionIdDisplay" class="text-[10px] font-mono text-amber-400 bg-obsidian-900 px-2 py-1 rounded border border-obsidian-750">
+              initializing...
+            </span>
+          </div>
         </div>
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">Specialist 02</div>
-          <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">Multimodal Land Cover Classifier</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Phase 2 488-feature LightGBM gradient-boosted ensemble trained on Sentinel-1 SAR and Sentinel-2 optical bands from BigEarthNet-14k with calibrated per-class decision thresholds.
-          </p>
-        </div>
-        <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1 font-semibold group-hover:text-white">
-          <span>Explore 19 Surface Categories &rarr;</span>
-        </div>
-      </div>
 
-      <!-- Pillar 3: Zero-Hallucination Guard -->
-      <div onclick="switchModule('terminal')"
-        class="titanium-card rounded-2xl p-6 space-y-4 cursor-pointer group">
-        <div class="w-12 h-12 rounded-xl bg-obsidian-800 border border-obsidian-700 flex items-center justify-center text-orbit-400 group-hover:border-orbit-500/50 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
+        <!-- Chat Messages Scroll Container -->
+        <div id="chatMessagesStream" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+          
+          <!-- Welcoming Assistant Turn -->
+          <div class="flex items-start gap-3.5 max-w-3xl">
+            <div class="w-8 h-8 rounded-lg bg-obsidian-850 border border-amber-500/40 flex items-center justify-center text-amber-400 flex-shrink-0 shadow-sm mt-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="13" y="13" width="10" height="10" rx="2" fill="#161F32" stroke="#F59E0B" stroke-width="1.8" />
+                <circle cx="18" cy="18" r="3" fill="#F59E0B" />
+              </svg>
+            </div>
+            <div class="space-y-2 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-white">SatQuery Assistant</span>
+                <span class="text-[10px] font-mono text-slate-500">v2.0</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian-850 border border-obsidian-750 text-xs sm:text-sm text-slate-200 leading-relaxed shadow-sm">
+                Welcome to SatQuery AI. I analyze satellite earth observation imagery to identify physical changes, classify land-surface biomes, and compute geographic areas.
+                <br><br>
+                To get started, select one of the <strong class="text-amber-400 font-semibold">1-Click Presets</strong> in the left dock (e.g. <em>Beirut Blast</em> or <em>Bordeaux Urban Growth</em>) or drag-and-drop your own before/after satellite imagery.
+              </div>
+
+              <!-- Quick Start Prompt Chips -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button onclick="handlePromptChipClick('What changed between these two satellite images?')"
+                  class="px-2.5 py-1 text-[11px] font-medium bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-amber-400 border border-obsidian-750 rounded-lg transition-colors">
+                  &ldquo;What changed between these images?&rdquo;
+                </button>
+                <button onclick="handlePromptChipClick('How much total area was altered in hectares?')"
+                  class="px-2.5 py-1 text-[11px] font-medium bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-amber-400 border border-obsidian-750 rounded-lg transition-colors">
+                  &ldquo;How much area changed in hectares?&rdquo;
+                </button>
+                <button onclick="handlePromptChipClick('What land cover types and biomes are present?')"
+                  class="px-2.5 py-1 text-[11px] font-medium bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-emerald-400 border border-obsidian-750 rounded-lg transition-colors">
+                  &ldquo;What land cover types are present?&rdquo;
+                </button>
+                <button onclick="handlePromptChipClick('Can you track individual moving vehicles?')"
+                  class="px-2.5 py-1 text-[11px] font-medium bg-obsidian-950 hover:bg-obsidian-800 text-slate-400 hover:text-red-400 border border-obsidian-750 rounded-lg transition-colors" title="Tests unsupported capability protection">
+                  &ldquo;Track moving vehicles?&rdquo; (Guard Test)
+                </button>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-orbit-400">Governance &bull; Safety</div>
-          <h3 class="text-base font-bold text-white group-hover:text-orbit-400 transition-colors">Zero-Hallucination Guard</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Calibrated dual-gate routing threshold (&tau;=0.70) with mathematical abstention. Unsupported questions and missing modalities are safely rejected with forensic execution traces.
-          </p>
+
+        <!-- Typing / Inference Execution Indicator -->
+        <div id="chatTypingIndicator" class="hidden px-6 py-2 bg-obsidian-950/80 border-t border-obsidian-750/50 flex items-center gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <span class="text-xs font-mono text-slate-400" id="typingStatusText">Running deep neural inference...</span>
         </div>
-        <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1 font-semibold group-hover:text-white">
-          <span>Open AI Analyst Terminal &rarr;</span>
+
+        <!-- Chat Input Bar -->
+        <div class="p-3.5 bg-obsidian-950 border-t border-obsidian-750">
+          <form id="chatForm" onsubmit="event.preventDefault(); submitChatMessage();" class="flex items-center gap-2.5">
+            
+            <button type="button" onclick="document.getElementById('fileInputChatT1').click()" title="Attach satellite image"
+              class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-slate-400 hover:text-amber-400 border border-obsidian-700 transition-colors flex-shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+              </svg>
+            </button>
+
+            <input type="text" id="chatInputText" placeholder="Ask a question about mounted satellite images (e.g., 'What changed in the north?')..."
+              class="flex-1 bg-obsidian-900 border border-obsidian-750 focus:border-amber-500 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none placeholder-slate-500 transition-colors" />
+
+            <button type="submit" id="chatSendBtn"
+              class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-obsidian-950 font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all flex items-center gap-1.5 flex-shrink-0">
+              <span>Send</span>
+              <svg class="w-4 h-4 text-obsidian-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </form>
         </div>
+
       </div>
 
     </div>
@@ -401,7 +542,7 @@
 
 
   <!-- ===================================================================== -->
-  <!-- MODULE 2: 🔄 CHANGE DETECTION STUDIO (WITH CUSTOM DRAG & DROP)        -->
+  <!-- 🔄 MODULE 2: CHANGE DETECTION STUDIO                                  -->
   <!-- ===================================================================== -->
   <main id="moduleCD" class="module-view hidden flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
     
@@ -448,70 +589,59 @@
             </label>
             <select id="cdSceneSelect" onchange="onSceneSelectChange()"
               class="w-full bg-obsidian-950 border border-obsidian-750 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono">
-              <option value="0">Loading scenes...</option>
+              <option value="beirut">Loading benchmark scenes...</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cdModelSelect" class="block text-xs font-bold text-slate-300 mb-1.5">
+              Change Detection Model Architecture:
+            </label>
+            <select id="cdModelSelect"
+              class="w-full bg-obsidian-950 border border-obsidian-750 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono">
+              <option value="siamese_unet" selected>Siamese ResNet18 U-Net scSE (TTA, Macro F1: 37.83%)</option>
+              <option value="cva_gaussian">Gaussian CVA Baseline (Macro F1: 27.31%)</option>
             </select>
           </div>
 
           <div>
             <label for="cdMethodSelect" class="block text-xs font-bold text-slate-300 mb-1.5">
-              Specialist Backend &amp; Filtering:
+              Change Detection Post-Processing Method:
             </label>
             <select id="cdMethodSelect"
               class="w-full bg-obsidian-950 border border-obsidian-750 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 font-mono">
-              <option value="smoothed" selected>Gaussian-Smoothed CVA (Highest F1: 0.339, IoU: 0.204)</option>
-              <option value="hysteresis">Dual-Threshold Hysteresis (Highest Recall: 44.3%)</option>
-              <option value="standard">Standard Normalized CVA Baseline</option>
+              <option value="smoothed" selected>Morphological Smoothing (Recommended)</option>
+              <option value="hysteresis">Dual-Threshold Hysteresis</option>
+              <option value="standard">Standard Thresholding</option>
             </select>
-          </div>
-
-          <div class="flex items-center gap-2 pt-2 border-t border-obsidian-750">
-            <input type="checkbox" id="syntheticIdentical" class="rounded bg-obsidian-950 border-obsidian-700 text-amber-500 focus:ring-0">
-            <label for="syntheticIdentical" class="text-xs text-amber-400 font-medium cursor-pointer">
-              Synthetic Invariance Test: Force T1 = T2
-            </label>
           </div>
         </div>
 
-        <!-- Custom Upload Drag & Drop Panel -->
-        <div id="cdUploadPanel" class="hidden space-y-4">
-          
-          <!-- Dropzone T1 -->
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1">
-              <span>Observation T1 (Pre-Event Baseline):</span>
-              <span id="t1StatusBadge" class="text-[10px] font-mono text-slate-500">Not loaded</span>
+        <!-- Custom Upload Mode Panel -->
+        <div id="cdUploadPanel" class="hidden space-y-3.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+              <span>Time-1 (T1 Before / Reference):</span>
+              <span id="cdT1Status" class="text-[10px] font-mono text-slate-500">Not loaded</span>
             </div>
-            <div id="dropzoneT1" class="border-2 border-dashed border-obsidian-750 hover:border-amber-500 rounded-xl p-4 text-center cursor-pointer transition-colors bg-obsidian-950">
+            <div id="dropzoneT1" class="border-2 border-dashed border-obsidian-750 hover:border-amber-500 rounded-xl p-3 text-center cursor-pointer transition-colors bg-obsidian-950">
               <input type="file" id="fileInputT1" accept="image/*,.tif,.tiff" class="hidden" />
-              <svg class="w-7 h-7 mx-auto text-slate-500 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
               <div class="text-xs text-slate-300 font-medium">Drag &amp; drop T1 or <span class="text-amber-400 underline">browse</span></div>
-              <div id="fileInfoT1" class="text-[10px] font-mono text-slate-500 mt-1">PNG, JPG, TIFF, WebP</div>
+              <div id="fileInfoT1" class="text-[10px] font-mono text-slate-500 mt-0.5">PNG, JPG, TIFF, GeoTIFF</div>
             </div>
           </div>
 
-          <!-- Dropzone T2 -->
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-1">
-              <span>Observation T2 (Post-Event Observation):</span>
-              <span id="t2StatusBadge" class="text-[10px] font-mono text-slate-500">Not loaded</span>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+              <span>Time-2 (T2 After / Comparison):</span>
+              <span id="cdT2Status" class="text-[10px] font-mono text-slate-500">Not loaded</span>
             </div>
-            <div id="dropzoneT2" class="border-2 border-dashed border-obsidian-750 hover:border-amber-500 rounded-xl p-4 text-center cursor-pointer transition-colors bg-obsidian-950">
+            <div id="dropzoneT2" class="border-2 border-dashed border-obsidian-750 hover:border-amber-500 rounded-xl p-3 text-center cursor-pointer transition-colors bg-obsidian-950">
               <input type="file" id="fileInputT2" accept="image/*,.tif,.tiff" class="hidden" />
-              <svg class="w-7 h-7 mx-auto text-slate-500 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
               <div class="text-xs text-slate-300 font-medium">Drag &amp; drop T2 or <span class="text-amber-400 underline">browse</span></div>
-              <div id="fileInfoT2" class="text-[10px] font-mono text-slate-500 mt-1">PNG, JPG, TIFF, WebP</div>
+              <div id="fileInfoT2" class="text-[10px] font-mono text-slate-500 mt-0.5">PNG, JPG, TIFF, GeoTIFF</div>
             </div>
           </div>
-
-          <button id="clearUploadsBtn" onclick="clearCustomUploads()"
-            class="w-full py-1.5 px-3 rounded-lg text-[11px] font-mono text-slate-400 hover:text-rose-400 border border-obsidian-750 transition-colors">
-            Clear Uploaded Images
-          </button>
-
         </div>
 
         <!-- Execute Button -->
@@ -520,81 +650,65 @@
           <svg class="w-4 h-4 text-obsidian-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
-          <span>Run Bitemporal Change Analysis</span>
+          <span>Execute Neural Change Detection</span>
         </button>
 
       </div>
 
-      <!-- Right Columns: 3-Pane Bitemporal Geospatial Reticle Viewer -->
+      <!-- Right Columns: Side-by-Side & Change Overlay Visualizer -->
       <div class="lg:col-span-2 titanium-panel rounded-2xl p-5 space-y-4">
         
         <div class="flex items-center justify-between pb-3 border-b border-obsidian-750">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Bitemporal Visual Evidence</span>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Bitemporal Scene Pair &amp; Predicted Delta</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="text-[11px] text-slate-400 font-mono">Overlay Opacity:</span>
-            <input type="range" id="opacitySlider" min="0" max="100" value="85"
-              class="w-24 accent-amber-500 cursor-pointer" oninput="adjustOpacity(this.value)" />
-            <span id="opacityVal" class="text-[11px] font-mono text-amber-400 w-8">85%</span>
+            <button id="viewToggleSide" onclick="setCDViewMode('side')" class="px-2.5 py-1 text-xs rounded-lg bg-obsidian-800 text-amber-400 border border-obsidian-700 font-mono">Side-by-Side</button>
+            <button id="viewToggleOverlay" onclick="setCDViewMode('overlay')" class="px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white font-mono">Overlay Mask</button>
           </div>
         </div>
 
-        <!-- 3 Images Grid with Tactical Reticle Corners -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          
-          <!-- T1 Image -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="text-slate-300 font-bold">T1: Pre-Event</span>
-              <span id="t1ResBadge" class="text-[10px] text-slate-500">256x256</span>
-            </div>
-            <div class="reticle-frame optical-crosshair rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square flex items-center justify-center">
-              <img id="imgT1" src="" alt="Pre-Event Observation" class="w-full h-full object-contain" />
+        <!-- Side-by-Side Container -->
+        <div id="cdSideBySideView" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5 text-center">
+            <div class="text-[11px] font-mono font-bold text-slate-400">TIME-1 (BEFORE / 2024)</div>
+            <div class="rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square flex items-center justify-center">
+              <img id="cdT1Img" src="" alt="T1 Scene" class="w-full h-full object-cover hidden" />
+              <span id="cdT1Placeholder" class="text-xs text-slate-600 font-mono">No T1 Loaded</span>
             </div>
           </div>
 
-          <!-- T2 Image -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="text-slate-300 font-bold">T2: Post-Event</span>
-              <span id="t2ResBadge" class="text-[10px] text-slate-500">256x256</span>
-            </div>
-            <div class="reticle-frame optical-crosshair rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square flex items-center justify-center">
-              <img id="imgT2" src="" alt="Post-Event Observation" class="w-full h-full object-contain" />
+          <div class="space-y-1.5 text-center">
+            <div class="text-[11px] font-mono font-bold text-slate-400">TIME-2 (AFTER / 2026)</div>
+            <div class="rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square flex items-center justify-center">
+              <img id="cdT2Img" src="" alt="T2 Scene" class="w-full h-full object-cover hidden" />
+              <span id="cdT2Placeholder" class="text-xs text-slate-600 font-mono">No T2 Loaded</span>
             </div>
           </div>
-
-          <!-- Change Overlay Image -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span class="text-rose-400 font-bold">Predicted Delta</span>
-              <span class="text-[10px] text-slate-500 font-semibold">Red: Altered</span>
-            </div>
-            <div class="reticle-frame optical-crosshair rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square flex items-center justify-center">
-              <img id="imgOverlay" src="" alt="Change Overlay" class="w-full h-full object-contain" style="opacity: 0.85;" />
-            </div>
-          </div>
-
         </div>
 
-        <!-- Live Change Metrics Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-xs font-mono">
-          <div class="bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-750">
-            <div class="text-[10px] text-slate-500">CHANGED AREA %</div>
-            <div id="metricChangedPct" class="text-sm font-bold text-amber-400 mt-0.5">--</div>
+        <!-- Overlay Container -->
+        <div id="cdOverlayView" class="hidden space-y-2">
+          <div class="rounded-xl overflow-hidden border border-obsidian-750 bg-black max-w-md mx-auto aspect-square flex items-center justify-center">
+            <img id="cdOverlayImg" src="" alt="Change Overlay" class="w-full h-full object-cover hidden" />
+            <span id="cdOverlayPlaceholder" class="text-xs text-slate-600 font-mono">Execute inference to view change overlay</span>
           </div>
-          <div class="bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-750">
-            <div class="text-[10px] text-slate-500">LARGEST CLUSTER</div>
-            <div id="metricClusterBbox" class="text-sm font-bold text-slate-200 mt-0.5">--</div>
+          <div class="text-[11px] text-center text-slate-400 font-mono">
+            Red pixels indicate physical ground alterations (&gt;0.45 confidence threshold) &bull; Cyan borders designate high-density clusters
           </div>
-          <div class="bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-750">
-            <div class="text-[10px] text-slate-500">DISPATCH STATUS</div>
-            <div id="metricCDStatus" class="text-sm font-bold text-emerald-400 mt-0.5">READY</div>
+        </div>
+
+        <!-- Summary Statistics Row -->
+        <div class="grid grid-cols-3 gap-3 pt-3 border-t border-obsidian-750 text-xs font-mono">
+          <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-750">
+            <div class="text-slate-500 text-[10px]">CHANGED AREA</div>
+            <div id="cdChangePct" class="text-base font-bold text-amber-400 mt-0.5">--</div>
           </div>
-          <div class="bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-750">
-            <div class="text-[10px] text-slate-500">FALSE ALARM PROFILE</div>
-            <div class="text-xs font-bold text-slate-300 mt-0.5">-60.2% vs Baseline</div>
+          <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-750">
+            <div class="text-slate-500 text-[10px]">CHANGED PIXELS</div>
+            <div id="cdChangePixels" class="text-base font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-750">
+            <div class="text-slate-500 text-[10px]">PRIMARY CLUSTERS</div>
+            <div id="cdClusters" class="text-base font-bold text-emerald-400 mt-0.5">--</div>
           </div>
         </div>
 
@@ -606,7 +720,7 @@
 
 
   <!-- ===================================================================== -->
-  <!-- MODULE 3: 🌲 LAND COVER CLASSIFICATION EXPLORER                      -->
+  <!-- 🌲 MODULE 3: LAND COVER CLASSIFIER STUDIO                             -->
   <!-- ===================================================================== -->
   <main id="moduleLC" class="module-view hidden flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
     
@@ -618,9 +732,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
           </span>
-          Land Cover Classification Explorer
+          Land Cover Classification Studio
         </h2>
-        <p class="text-xs text-slate-400">Multimodal surface taxonomy prediction with per-class calibrated decision thresholds</p>
+        <p class="text-xs text-slate-400">488-feature LightGBM multi-spectral gradient boosting trained on BigEarthNet</p>
       </div>
 
       <!-- Source Toggle -->
@@ -658,7 +772,7 @@
 
           <div>
             <label for="lcModelSelect" class="block text-xs font-bold text-slate-300 mb-1.5">
-              Classifier Architecture:
+              Classifier Architecture Version:
             </label>
             <select id="lcModelSelect"
               class="w-full bg-obsidian-950 border border-obsidian-750 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-mono">
@@ -729,138 +843,89 @@
 
 
   <!-- ===================================================================== -->
-  <!-- MODULE 4: ⚡ UNIFIED NATURAL LANGUAGE ANALYST TERMINAL                 -->
+  <!-- 🌐 MODULE 4: ARCHITECTURE, CAPABILITIES & ZERO-HALLUCINATION PROOF    -->
   <!-- ===================================================================== -->
-  <main id="moduleTerminal" class="module-view hidden flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
+  <main id="moduleOverview" class="module-view hidden flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-8 space-y-10">
     
-    <div class="pb-3 border-b border-obsidian-750">
-      <h2 class="text-xl font-black text-white flex items-center gap-2.5">
-        <span class="p-1.5 rounded-lg bg-obsidian-850 text-amber-400 border border-obsidian-700">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </span>
-        AI Query Dispatch Terminal &amp; Zero-Hallucination Shield
-      </h2>
-      <p class="text-xs text-slate-400">Natural language earth observation routing with mathematical guard rails and 5-stage forensic auditing</p>
-    </div>
-
-    <!-- Command Prompt Box -->
-    <div class="titanium-panel rounded-2xl p-5 space-y-4">
+    <!-- Hero Research Banner with Real Coastal Topography Imagery -->
+    <div class="relative rounded-3xl overflow-hidden titanium-panel border-obsidian-700 shadow-2xl">
+      <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop"
+        alt="Earth Observation Satellite Vantage"
+        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.38] contrast-125 scale-100" />
       
-      <div class="flex items-center justify-between text-xs">
-        <span class="font-bold text-slate-300">Natural Language Prompt Terminal</span>
-        <span class="font-mono text-amber-400 text-[11px]">Press Ctrl + Enter to Dispatch</span>
-      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/85 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+      <div class="radar-beam"></div>
 
-      <div class="relative">
-        <div class="absolute top-3.5 left-3.5 text-amber-500 font-mono font-bold select-none text-sm">&gt;</div>
-        <textarea id="queryInput" rows="2"
-          class="w-full bg-obsidian-950 border border-obsidian-750 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 rounded-xl pl-9 pr-16 py-3 text-sm text-slate-100 font-mono resize-none transition-all placeholder:text-slate-600"
-          placeholder="Ask SatQuery AI (e.g. 'What changed in this area between the acquisition dates?')..."></textarea>
-        
-        <button onclick="clearQueryInput()"
-          class="absolute top-3.5 right-3.5 px-2 py-0.5 rounded text-[10px] font-mono text-slate-500 hover:text-slate-300 hover:bg-obsidian-800 transition-colors">
-          Clear
-        </button>
-      </div>
-
-      <!-- Presets -->
-      <div class="space-y-1.5">
-        <div class="text-[11px] font-semibold text-slate-400">Quick Benchmark Presets:</div>
-        <div id="presetChips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
-          <!-- Dynamically populated from /api/catalog -->
+      <!-- Hero Header & Value Proposition -->
+      <div class="relative z-20 p-8 sm:p-12 lg:p-16 max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-obsidian-900/90 border border-amber-500/30 text-amber-400 text-xs font-mono font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>SATQUERY AI V2.0 &bull; DYNAMIC EARTH OBSERVATION INTELLIGENCE</span>
         </div>
-      </div>
 
-      <!-- Dispatch Button -->
-      <div class="flex items-center gap-3 pt-2 border-t border-obsidian-750">
-        <button id="runBtn" onclick="runAnalysis()"
-          class="flex-1 py-3 px-5 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-obsidian-950 font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
-          <svg id="spinner" class="animate-spin -ml-1 mr-2 h-4 w-4 text-obsidian-950 hidden" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <span id="runBtnText">Dispatch Query &amp; Execute Specialist</span>
-        </button>
-
-        <!-- Hidden Compatibility Elements for Contract Tests -->
-        <select id="policySelect" class="hidden">
-          <option value="provisional" selected>Provisional Dispatch</option>
-          <option value="clarify">Clarification Required</option>
-        </select>
-        <div id="cdSelectorGroup" class="hidden"></div>
-        <div id="lcSelectorGroup" class="hidden"></div>
-      </div>
-
-    </div>
-
-    <!-- Zero-Hallucination Guard Banner (Contract Protected) -->
-    <div id="guardBanner" class="p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-obsidian-900 border-emerald-500/40 text-emerald-400">
-      <div class="p-1 rounded-lg bg-emerald-500/10 mt-0.5 border border-emerald-500/20">
-        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-      </div>
-      <div class="space-y-1">
-        <div class="text-xs font-bold uppercase tracking-wider">
-          Zero-Hallucination Specialist Guard Active
-        </div>
-        <div class="text-xs text-slate-300 leading-relaxed">
-          Queries falling outside competence boundaries or lacking required sensor observations are safely rejected with honest explanations.
-        </div>
-      </div>
-    </div>
-
-    <!-- Primary Inference Decision Card -->
-    <div class="titanium-panel rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-obsidian-750">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Primary Inference Decision</span>
-        <div class="flex items-center gap-2">
-          <span id="statusBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-obsidian-950 text-slate-400 border border-obsidian-750">
-            AWAITING INPUT
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          Precision Satellite <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-slate-200">
+            Conversational Intelligence
           </span>
-          <span id="policyBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-obsidian-950 text-slate-500 border border-obsidian-750">
-            SELECTIVE_ROUTING_V1.12
-          </span>
-        </div>
-      </div>
+        </h1>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-        <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-750">
-          <span class="text-slate-500 text-[10px]">ROUTED TASK</span>
-          <div id="taskName" class="text-sm font-bold text-amber-400 mt-0.5">--</div>
-        </div>
-        <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-750">
-          <span class="text-slate-500 text-[10px]">ROUTING CONFIDENCE</span>
-          <div id="confScore" class="text-sm font-bold text-slate-200 mt-0.5">--</div>
-        </div>
-      </div>
-
-      <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-750">
-        <div class="text-[10px] font-mono text-slate-500 mb-1">SYNTHESIZED ANALYTICAL ANSWER</div>
-        <p id="answerText" class="text-xs text-slate-200 font-sans leading-relaxed">
-          Awaiting query execution. Select a preset or enter a natural language satellite inquiry above.
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          SatQuery AI integrates deep Siamese ResNet-18 neural networks with scSE spatial attention, 488-dimensional multimodal LightGBM gradient ensembles, and multi-turn conversational reasoning to provide verifiable, zero-hallucination remote sensing answers.
         </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <button onclick="switchModule('chat')"
+            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-obsidian-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2">
+            <svg class="w-4 h-4 text-obsidian-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+            <span>Launch Conversational Assistant</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- 5-Stage Forensic Trace Timeline -->
-    <div class="titanium-panel rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-obsidian-750">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Forensic Execution Audit Trace</span>
-        <span class="text-[10px] font-mono text-emerald-400">Deterministic Pipeline</span>
+    <!-- Supported Capabilities Breakdown -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-obsidian-750">
+        <h3 class="text-lg font-bold text-white">System Capability Registry</h3>
+        <span class="text-xs font-mono text-emerald-400">Zero Fabrications Guaranteed</span>
       </div>
 
-      <div id="traceContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-        <div class="text-xs font-mono text-slate-500 py-3 text-center">No trace events yet.</div>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+        <div class="titanium-card rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <span>SUPPORTED: Change Detection</span>
+          </div>
+          <p class="text-slate-300 font-sans">Co-registered Sentinel-2 bitemporal optical changes detected via Siamese ResNet18 U-Net scSE with 3-Way TTA.</p>
+        </div>
 
-      <div class="pt-2 border-t border-obsidian-750">
-        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Evidence Points:</div>
-        <ul id="evidenceList" class="space-y-1 text-xs font-mono text-slate-300 list-disc list-inside">
-          <li class="text-slate-500">Awaiting specialist evidence collection...</li>
-        </ul>
+        <div class="titanium-card rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <span>SUPPORTED: Land Cover Classification</span>
+          </div>
+          <p class="text-slate-300 font-sans">19 surface biomes classified via 488-feature LightGBM with per-class calibrated decision thresholds.</p>
+        </div>
+
+        <div class="titanium-card rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <span>SUPPORTED: Area &amp; Sector Measurements</span>
+          </div>
+          <p class="text-slate-300 font-sans">Physical surface area calculated in hectares ($ha$) and $km^2$ when sensor Ground Sampling Distance (GSD) is present.</p>
+        </div>
+
+        <div class="titanium-card rounded-xl p-4 space-y-2">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            <span>SAFELY REJECTED: Video / Vehicle Tracking</span>
+          </div>
+          <p class="text-slate-300 font-sans">Satellites with 5-day revisit periods cannot track moving objects or individuals. Rejected with honest physical explanations.</p>
+        </div>
       </div>
     </div>
 
@@ -870,7 +935,7 @@
   <!-- 🛰️ FOOTER                                                            -->
   <!-- ===================================================================== -->
   <footer class="mt-auto border-t border-obsidian-750 bg-obsidian-950 px-4 py-3 text-center text-xs font-mono text-slate-500">
-    SatQuery AI &bull; Earth Observation Intelligence &bull; Milestone M3.3 Release Candidate (100% Green CI/CD Certified)
+    SatQuery AI v2.0 &bull; Conversational Earth Observation Intelligence &bull; External NVIDIA RTX 2050 GPU Acceleration Active
   </footer>
 
   <!-- ===================================================================== -->
@@ -878,43 +943,580 @@
   <!-- ===================================================================== -->
   <script>
     // Global State
-    window.currentMode = 'auto';
-    window.customT1Data = null;
-    window.customT2Data = null;
+    window.chatSessionId = 'session_' + Math.random().toString(36).substring(2, 10);
+    window.currentModule = 'chat';
     window.catalogData = null;
 
-    // Modular Tab Switcher
+    document.getElementById('chatSessionIdDisplay').innerText = window.chatSessionId;
+
+    // Module Switcher
     function switchModule(moduleName) {
+      window.currentModule = moduleName;
       document.querySelectorAll('.module-view').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.nav-tab').forEach(el => {
         el.className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5';
       });
 
-      if (moduleName === 'overview') {
-        document.getElementById('moduleOverview').classList.remove('hidden');
-        document.getElementById('navTabOverview').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-amber-400 border border-obsidian-700 shadow-sm';
+      if (moduleName === 'chat') {
+        document.getElementById('moduleChat').classList.remove('hidden');
+        document.getElementById('navTabChat').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-amber-400 border border-obsidian-700 shadow-sm';
       } else if (moduleName === 'change_detection') {
         document.getElementById('moduleCD').classList.remove('hidden');
         document.getElementById('navTabCD').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-orbit-400 border border-obsidian-700 shadow-sm';
-        window.currentMode = 'change_detection';
+        loadBenchmarkCatalog();
       } else if (moduleName === 'land_cover') {
         document.getElementById('moduleLC').classList.remove('hidden');
-        document.getElementById('navTabLC').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-emerald-400 border border-obsidian-700 shadow-sm';
-        window.currentMode = 'land_cover';
-      } else if (moduleName === 'terminal') {
-        document.getElementById('moduleTerminal').classList.remove('hidden');
-        document.getElementById('navTabTerminal').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-slate-200 border border-obsidian-700 shadow-sm';
-        window.currentMode = 'auto';
+        document.getElementById('navTabLC').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-radar-400 border border-obsidian-700 shadow-sm';
+        loadLandCoverSamples();
+      } else if (moduleName === 'overview') {
+        document.getElementById('moduleOverview').classList.remove('hidden');
+        document.getElementById('navTabOverview').className = 'nav-tab px-3.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 bg-obsidian-800 text-slate-200 border border-obsidian-700 shadow-sm';
       }
     }
 
-    function switchToUploadMode() {
-      switchModule('change_detection');
-      setCDSourceMode('upload');
+    // Reset Chat Session
+    function resetChatSession() {
+      window.chatSessionId = 'session_' + Math.random().toString(36).substring(2, 10);
+      document.getElementById('chatSessionIdDisplay').innerText = window.chatSessionId;
+      
+      // Reset observation slots
+      document.getElementById('t1EmptyState').classList.remove('hidden');
+      document.getElementById('t1LoadedState').classList.add('hidden');
+      document.getElementById('t2EmptyState').classList.remove('hidden');
+      document.getElementById('t2LoadedState').classList.add('hidden');
+
+      // Clear chat messages stream (retain welcome turn)
+      const stream = document.getElementById('chatMessagesStream');
+      const welcomeTurn = stream.firstElementChild;
+      stream.innerHTML = '';
+      if (welcomeTurn) stream.appendChild(welcomeTurn);
+
+      appendSystemNotification("Session cleared. All previous observations and memory context have been reset.");
     }
 
-    // Change Detection Source Mode
+    // Load 1-Click Preset into Chat
+    async function loadChatPreset(sceneName) {
+      appendSystemNotification(`Mounting authentic Sentinel-2 benchmark observation pair for '${sceneName}'...`);
+      showTypingIndicator(`Loading ${sceneName} imagery into session...`);
+
+      try {
+        const resp = await fetch('/api/v2/load_preset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            scene_name: sceneName,
+            session_id: window.chatSessionId
+          })
+        });
+        const data = await resp.json();
+        hideTypingIndicator();
+
+        if (data.status === 'success') {
+          // Update T1 thumbnail in dock
+          const thumb1 = data.t1.thumbnail_base64 || data.t1.thumbnail_url || '';
+          const name1 = data.t1.filename || data.t1.original_name || 'scene_t1.png';
+          if (thumb1) document.getElementById('t1ThumbImg').src = thumb1;
+          document.getElementById('t1NameLabel').innerText = name1;
+          document.getElementById('t1DimsLabel').innerText = `${data.t1.width} × ${data.t1.height} px • ${data.t1.channels} Bands`;
+          document.getElementById('t1GsdBadge').innerText = `${data.t1.gsd_meters}m GSD`;
+          document.getElementById('t1EmptyState').classList.add('hidden');
+          document.getElementById('t1LoadedState').classList.remove('hidden');
+
+          // Update T2 thumbnail in dock
+          const thumb2 = data.t2.thumbnail_base64 || data.t2.thumbnail_url || '';
+          const name2 = data.t2.filename || data.t2.original_name || 'scene_t2.png';
+          if (thumb2) document.getElementById('t2ThumbImg').src = thumb2;
+          document.getElementById('t2NameLabel').innerText = name2;
+          document.getElementById('t2DimsLabel').innerText = `${data.t2.width} × ${data.t2.height} px • ${data.t2.channels} Bands`;
+          document.getElementById('t2GsdBadge').innerText = `${data.t2.gsd_meters}m GSD`;
+          document.getElementById('t2EmptyState').classList.add('hidden');
+          document.getElementById('t2LoadedState').classList.remove('hidden');
+
+          appendSystemNotification(`Mounted ${sceneName} T1 (Before) and T2 (After) successfully with verified 10m Ground Sampling Distance.`);
+          
+          // Trigger initial inquiry
+          setTimeout(() => {
+            submitChatMessage(`What changes occurred in this ${sceneName} scene between the two acquisition dates?`);
+          }, 300);
+        } else {
+          appendSystemNotification(`Failed to load preset: ${data.error || 'Unknown error'}`);
+        }
+      } catch (err) {
+        hideTypingIndicator();
+        appendSystemNotification(`Error loading preset: ${err.message}`);
+      }
+    }
+
+    // Handle Custom File Upload in Chat Dock
+    async function handleChatFileInput(role, file) {
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('role', role);
+      formData.append('session_id', window.chatSessionId);
+
+      showTypingIndicator(`Uploading and verifying ${file.name}...`);
+
+      try {
+        const resp = await fetch('/api/v2/upload', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await resp.json();
+        hideTypingIndicator();
+
+        if (data.status === 'success') {
+          const obs = data.observation;
+          const thumb = obs.thumbnail_base64 || obs.thumbnail_url || '';
+          const name = obs.filename || obs.original_name || 'uploaded_image.png';
+          if (role === 't1') {
+            if (thumb) document.getElementById('t1ThumbImg').src = thumb;
+            document.getElementById('t1NameLabel').innerText = name;
+            document.getElementById('t1DimsLabel').innerText = `${obs.width} × ${obs.height} px • ${obs.channels} Bands`;
+            document.getElementById('t1GsdBadge').innerText = obs.gsd_meters ? `${obs.gsd_meters}m GSD` : 'Pixel Grid';
+            document.getElementById('t1EmptyState').classList.add('hidden');
+            document.getElementById('t1LoadedState').classList.remove('hidden');
+            appendSystemNotification(`Uploaded T1 (Before): ${name} (${obs.width}x${obs.height})`);
+          } else if (role === 't2') {
+            if (thumb) document.getElementById('t2ThumbImg').src = thumb;
+            document.getElementById('t2NameLabel').innerText = name;
+            document.getElementById('t2DimsLabel').innerText = `${obs.width} × ${obs.height} px • ${obs.channels} Bands`;
+            document.getElementById('t2GsdBadge').innerText = obs.gsd_meters ? `${obs.gsd_meters}m GSD` : 'Pixel Grid';
+            document.getElementById('t2EmptyState').classList.add('hidden');
+            document.getElementById('t2LoadedState').classList.remove('hidden');
+            appendSystemNotification(`Uploaded T2 (After): ${name} (${obs.width}x${obs.height})`);
+          } else {
+            // Single image
+            appendSystemNotification(`Uploaded Single Image: ${name} (${obs.width}x${obs.height}). Ready for Land Cover classification.`);
+          }
+        } else {
+          appendSystemNotification(`Upload rejected: ${data.error || 'Invalid raster format'}`);
+        }
+      } catch (err) {
+        hideTypingIndicator();
+        appendSystemNotification(`Upload failed: ${err.message}`);
+      }
+    }
+
+    // Submit Chat Message
+    async function submitChatMessage(forcedText = null) {
+      const inputEl = document.getElementById('chatInputText');
+      const query = forcedText || inputEl.value.trim();
+      if (!query) return;
+
+      if (!forcedText) inputEl.value = '';
+
+      // Append user bubble
+      appendUserBubble(query);
+
+      showTypingIndicator("Executing specialized geospatial models...");
+
+      try {
+        const resp = await fetch('/api/v2/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: query,
+            session_id: window.chatSessionId
+          })
+        });
+
+        const data = await resp.json();
+        hideTypingIndicator();
+
+        if (data.status === 'success' && data.turn) {
+          appendAssistantTurn(data.turn);
+        } else {
+          appendAssistantError(data.error || 'Failed to process message.');
+        }
+      } catch (err) {
+        hideTypingIndicator();
+        appendAssistantError(`Inference pipeline error: ${err.message}`);
+      }
+    }
+
+    function handlePromptChipClick(text) {
+      submitChatMessage(text);
+    }
+
+    // Append User Message Bubble
+    function appendUserBubble(text) {
+      const stream = document.getElementById('chatMessagesStream');
+      const bubble = document.createElement('div');
+      bubble.className = 'flex items-start justify-end gap-3 max-w-2xl ml-auto';
+      bubble.innerHTML = `
+        <div class="space-y-1 text-right">
+          <div class="p-3.5 rounded-2xl rounded-tr-none bg-obsidian-800 border border-obsidian-700 text-xs sm:text-sm text-white leading-relaxed shadow-sm">
+            ${escapeHtml(text)}
+          </div>
+          <div class="text-[10px] font-mono text-slate-500">${new Date().toLocaleTimeString()}</div>
+        </div>
+        <div class="w-8 h-8 rounded-lg bg-obsidian-800 border border-obsidian-700 flex items-center justify-center text-slate-300 flex-shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+        </div>
+      `;
+      stream.appendChild(bubble);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    // Append Assistant Message Turn
+    function appendAssistantTurn(turn) {
+      const stream = document.getElementById('chatMessagesStream');
+      const turnDiv = document.createElement('div');
+      turnDiv.className = 'flex items-start gap-3.5 max-w-3xl';
+
+      const uniqueTurnId = 'turn_' + Math.random().toString(36).substring(2, 9);
+
+      // Build Visual Evidence HTML if payload present
+      let visualEvidenceHtml = '';
+      if (turn.visual_evidence_type === 'change_detection_overlay' && turn.visual_evidence_payload) {
+        const p = turn.visual_evidence_payload;
+        const hasOverlay = !!p.change_overlay;
+        const hasT1 = !!p.t1_image;
+        const hasT2 = !!p.t2_image;
+
+        visualEvidenceHtml = `
+          <div class="mt-3.5 pt-3.5 border-t border-obsidian-750/70 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                Visual Evidence Card
+              </span>
+              <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                <button onclick="toggleCardMode('${uniqueTurnId}', 'swipe')" id="${uniqueTurnId}_btn_swipe" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">Swipe Slider</button>
+                <button onclick="toggleCardMode('${uniqueTurnId}', 'overlay')" id="${uniqueTurnId}_btn_overlay" class="px-2 py-0.5 rounded bg-obsidian-950 text-slate-400 hover:text-white border border-obsidian-750">Change Overlay</button>
+                <button onclick="toggleCardMode('${uniqueTurnId}', 'side')" id="${uniqueTurnId}_btn_side" class="px-2 py-0.5 rounded bg-obsidian-950 text-slate-400 hover:text-white border border-obsidian-750">Side-by-Side</button>
+              </div>
+            </div>
+
+            <!-- View 1: Swipe Comparison Slider -->
+            <div id="${uniqueTurnId}_view_swipe" class="swipe-container border border-obsidian-700 shadow-md">
+              <img src="${p.t2_image || p.change_overlay}" class="swipe-image-after" alt="After" />
+              <div class="swipe-overlay" id="${uniqueTurnId}_swipe_overlay">
+                <img src="${p.t1_image}" class="swipe-image-before" alt="Before" style="width: 200%; max-width: none;" />
+              </div>
+              <div class="swipe-divider" id="${uniqueTurnId}_swipe_divider">
+                <div class="swipe-handle">&harr;</div>
+              </div>
+            </div>
+
+            <!-- View 2: Red Change Overlay with Bounding Box -->
+            <div id="${uniqueTurnId}_view_overlay" class="hidden rounded-xl overflow-hidden border border-obsidian-750 bg-black aspect-square max-h-80 mx-auto">
+              <img src="${p.change_overlay || p.t2_image}" class="w-full h-full object-contain" alt="Change Overlay" />
+            </div>
+
+            <!-- View 3: Side-by-Side Images -->
+            <div id="${uniqueTurnId}_view_side" class="hidden grid grid-cols-2 gap-2 text-center text-[10px] font-mono">
+              <div>
+                <div class="text-slate-400 mb-1">BEFORE (T1)</div>
+                <img src="${p.t1_image}" class="rounded-lg border border-obsidian-750 aspect-square object-cover" alt="T1" />
+              </div>
+              <div>
+                <div class="text-slate-400 mb-1">AFTER (T2)</div>
+                <img src="${p.t2_image}" class="rounded-lg border border-obsidian-750 aspect-square object-cover" alt="T2" />
+              </div>
+            </div>
+
+            <!-- Alteration Metric Badges -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono pt-1">
+              <span class="px-2 py-1 rounded bg-obsidian-950 border border-obsidian-750 text-slate-300">
+                Altered: <strong class="text-amber-400">${p.change_percentage.toFixed(2)}%</strong>
+              </span>
+              <span class="px-2 py-1 rounded bg-obsidian-950 border border-obsidian-750 text-slate-300">
+                Clusters: <strong class="text-emerald-400">${p.num_clusters}</strong>
+              </span>
+              ${p.area_metrics ? `
+                <span class="px-2 py-1 rounded bg-obsidian-950 border border-obsidian-750 text-slate-300">
+                  Area: <strong class="text-orbit-400">${p.area_metrics.hectares} ha</strong> (${p.area_metrics.sq_km} km²)
+                </span>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      } else if (turn.visual_evidence_type === 'land_cover_breakdown' && turn.visual_evidence_payload) {
+        const p = turn.visual_evidence_payload;
+        const topClasses = p.top_classes || [];
+        const probs = p.probabilities || {};
+
+        let barsHtml = '';
+        topClasses.forEach(c => {
+          const val = (probs[c] || 0) * 100;
+          barsHtml += `
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-mono">
+                <span class="text-slate-300">${c}</span>
+                <span class="text-emerald-400 font-bold">${val.toFixed(1)}%</span>
+              </div>
+              <div class="w-full bg-obsidian-950 rounded-full h-1.5 border border-obsidian-750 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full" style="width: ${Math.min(100, Math.max(5, val))}%"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        visualEvidenceHtml = `
+          <div class="mt-3.5 pt-3.5 border-t border-obsidian-750/70 space-y-3">
+            <div class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+              Dominant Surface Biomes
+            </div>
+            <div class="space-y-2 max-w-md">
+              ${barsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // Advanced Technical Details Accordion (Hidden by default for ordinary users)
+      let advancedHtml = '';
+      if (turn.advanced_details) {
+        const ad = turn.advanced_details;
+        advancedHtml = `
+          <details class="mt-3 text-[11px] font-mono border-t border-obsidian-750/70 pt-2 group">
+            <summary class="cursor-pointer text-slate-500 hover:text-slate-300 font-semibold select-none flex items-center gap-1.5">
+              <span class="group-open:rotate-90 transition-transform">&rsaquo;</span>
+              <span>Advanced Technical Details (Model Architecture, Decision &tau;, Telemetry)</span>
+            </summary>
+            <div class="mt-2 p-3 bg-obsidian-950 rounded-xl border border-obsidian-750 space-y-1.5 text-slate-400">
+              ${ad.analytical_model ? `<div><span class="text-slate-500">Model:</span> <span class="text-slate-200 font-bold">${ad.analytical_model}</span></div>` : ''}
+              ${ad.decision_threshold ? `<div><span class="text-slate-500">Threshold (&tau;):</span> <span class="text-amber-400">${ad.decision_threshold}</span></div>` : ''}
+              ${ad.augmentation_strategy ? `<div><span class="text-slate-500">TTA:</span> <span class="text-slate-300">${ad.augmentation_strategy}</span></div>` : ''}
+              ${ad.total_pixels_evaluated ? `<div><span class="text-slate-500">Evaluated Pixels:</span> <span class="text-slate-300">${ad.total_pixels_evaluated.toLocaleString()}</span></div>` : ''}
+              ${ad.changed_pixels_count ? `<div><span class="text-slate-500">Changed Pixels:</span> <span class="text-amber-400 font-bold">${ad.changed_pixels_count.toLocaleString()}</span></div>` : ''}
+            </div>
+          </details>
+        `;
+      }
+
+      // Clarification Options if Ambiguous
+      let clarificationHtml = '';
+      if (turn.clarification_options && turn.clarification_options.length > 0) {
+        let opts = '';
+        turn.clarification_options.forEach(opt => {
+          opts += `
+            <button onclick="submitChatMessage('${escapeHtml(opt)}')"
+              class="px-3 py-1.5 text-left text-xs bg-obsidian-950 hover:bg-obsidian-800 text-amber-400 border border-obsidian-700 hover:border-amber-500/50 rounded-xl transition-all">
+              &bull; ${escapeHtml(opt)}
+            </button>
+          `;
+        });
+        clarificationHtml = `
+          <div class="mt-3 p-3 bg-obsidian-950/70 rounded-xl border border-amber-500/30 space-y-2">
+            <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Please select your preferred analysis:</div>
+            <div class="flex flex-col gap-1.5">${opts}</div>
+          </div>
+        `;
+      }
+
+      // Follow-up Suggestion Chips
+      let followUpChipsHtml = '';
+      if (turn.interpreted_task === 'CHANGE_DETECTION' || turn.interpreted_task === 'AREA_MEASUREMENT') {
+        followUpChipsHtml = `
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <button onclick="handlePromptChipClick('How much total area changed in hectares?')"
+              class="px-2.5 py-1 text-[10px] font-mono bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-amber-400 border border-obsidian-750 rounded-lg transition-colors">
+              &rarr; Measure physical area in hectares
+            </button>
+            <button onclick="handlePromptChipClick('What changed in the northern part of the image?')"
+              class="px-2.5 py-1 text-[10px] font-mono bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-amber-400 border border-obsidian-750 rounded-lg transition-colors">
+              &rarr; Analyze Northern sector
+            </button>
+            <button onclick="handlePromptChipClick('What changed in the southern part of the image?')"
+              class="px-2.5 py-1 text-[10px] font-mono bg-obsidian-950 hover:bg-obsidian-800 text-slate-300 hover:text-amber-400 border border-obsidian-750 rounded-lg transition-colors">
+              &rarr; Analyze Southern sector
+            </button>
+          </div>
+        `;
+      }
+
+      turnDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-obsidian-850 border border-amber-500/40 flex items-center justify-center text-amber-400 flex-shrink-0 shadow-sm mt-0.5">
+          <svg class="w-4 h-4" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="13" y="13" width="10" height="10" rx="2" fill="#161F32" stroke="#F59E0B" stroke-width="1.8" />
+            <circle cx="18" cy="18" r="3" fill="#F59E0B" />
+          </svg>
+        </div>
+        <div class="space-y-1.5 flex-1 overflow-hidden">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-white">SatQuery Assistant</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-obsidian-950 text-slate-400 border border-obsidian-750">
+              ${turn.interpreted_task || 'INTERPRETED'}
+            </span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-obsidian-850 border border-obsidian-750 text-xs sm:text-sm text-slate-200 leading-relaxed shadow-sm">
+            <div class="whitespace-pre-line">${escapeHtml(turn.assistant_response)}</div>
+            ${visualEvidenceHtml}
+            ${clarificationHtml}
+            ${advancedHtml}
+          </div>
+
+          ${followUpChipsHtml}
+        </div>
+      `;
+
+      stream.appendChild(turnDiv);
+      stream.scrollTop = stream.scrollHeight;
+
+      // Initialize Swipe Slider if present
+      if (turn.visual_evidence_type === 'change_detection_overlay') {
+        initSwipeSlider(uniqueTurnId);
+      }
+    }
+
+    // Toggle between Swipe, Overlay, and Side-by-side in evidence card
+    function toggleCardMode(turnId, mode) {
+      const swipeView = document.getElementById(`${turnId}_view_swipe`);
+      const overlayView = document.getElementById(`${turnId}_view_overlay`);
+      const sideView = document.getElementById(`${turnId}_view_side`);
+
+      const btnSwipe = document.getElementById(`${turnId}_btn_swipe`);
+      const btnOverlay = document.getElementById(`${turnId}_btn_overlay`);
+      const btnSide = document.getElementById(`${turnId}_btn_side`);
+
+      swipeView.classList.add('hidden');
+      overlayView.classList.add('hidden');
+      sideView.classList.add('hidden');
+
+      btnSwipe.className = 'px-2 py-0.5 rounded bg-obsidian-950 text-slate-400 hover:text-white border border-obsidian-750';
+      btnOverlay.className = 'px-2 py-0.5 rounded bg-obsidian-950 text-slate-400 hover:text-white border border-obsidian-750';
+      btnSide.className = 'px-2 py-0.5 rounded bg-obsidian-950 text-slate-400 hover:text-white border border-obsidian-750';
+
+      if (mode === 'swipe') {
+        swipeView.classList.remove('hidden');
+        btnSwipe.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      } else if (mode === 'overlay') {
+        overlayView.classList.remove('hidden');
+        btnOverlay.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      } else if (mode === 'side') {
+        sideView.classList.remove('hidden');
+        btnSide.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      }
+    }
+
+    // Interactive Swipe Divider Controller
+    function initSwipeSlider(turnId) {
+      const container = document.getElementById(`${turnId}_view_swipe`);
+      const overlay = document.getElementById(`${turnId}_swipe_overlay`);
+      const divider = document.getElementById(`${turnId}_swipe_divider`);
+      if (!container || !overlay || !divider) return;
+
+      let isDragging = false;
+
+      function onMove(e) {
+        if (!isDragging) return;
+        const rect = container.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const pct = (x / rect.width) * 100;
+
+        divider.style.left = `${pct}%`;
+        overlay.style.width = `${pct}%`;
+      }
+
+      function onStart(e) {
+        isDragging = true;
+        onMove(e);
+      }
+
+      function onEnd() {
+        isDragging = false;
+      }
+
+      divider.addEventListener('mousedown', onStart);
+      divider.addEventListener('touchstart', onStart, { passive: true });
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: true });
+
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchend', onEnd);
+    }
+
+    // Append Assistant Error
+    function appendAssistantError(msg) {
+      const stream = document.getElementById('chatMessagesStream');
+      const div = document.createElement('div');
+      div.className = 'p-3 rounded-xl bg-red-950/40 border border-red-500/30 text-xs text-red-300 font-mono';
+      div.innerText = `System Notification: ${msg}`;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    // Append Subtle System Notification
+    function appendSystemNotification(msg) {
+      const stream = document.getElementById('chatMessagesStream');
+      const div = document.createElement('div');
+      div.className = 'text-center text-[10px] font-mono text-slate-500 py-1';
+      div.innerText = `• ${msg}`;
+      stream.appendChild(div);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function showTypingIndicator(text = "Running inference...") {
+      document.getElementById('typingStatusText').innerText = text;
+      document.getElementById('chatTypingIndicator').classList.remove('hidden');
+    }
+
+    function hideTypingIndicator() {
+      document.getElementById('chatTypingIndicator').classList.add('hidden');
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // CHANGE DETECTION STUDIO CONTROLLER (MODULE 2)
+    // =========================================================================
+    let currentCDMode = 'preset';
+    let currentCDView = 'side';
+
+    async function loadBenchmarkCatalog() {
+      if (window.catalogData) return;
+      try {
+        const resp = await fetch('/api/catalog');
+        window.catalogData = await resp.json();
+        
+        const select = document.getElementById('cdSceneSelect');
+        select.innerHTML = '';
+        window.catalogData.cd_scenes.forEach(scene => {
+          const opt = document.createElement('option');
+          opt.value = scene.id;
+          opt.innerText = `${scene.name} (${scene.split.toUpperCase()} • ${scene.dimensions})`;
+          select.appendChild(opt);
+        });
+        onSceneSelectChange();
+      } catch (e) {
+        console.error('Catalog load error:', e);
+      }
+    }
+
+    function onSceneSelectChange() {
+      const select = document.getElementById('cdSceneSelect');
+      const sceneId = select.value;
+      const scene = window.catalogData?.cd_scenes.find(s => s.id === sceneId);
+      if (scene) {
+        document.getElementById('cdT1Img').src = scene.t1_url;
+        document.getElementById('cdT1Img').classList.remove('hidden');
+        document.getElementById('cdT1Placeholder').classList.add('hidden');
+
+        document.getElementById('cdT2Img').src = scene.t2_url;
+        document.getElementById('cdT2Img').classList.remove('hidden');
+        document.getElementById('cdT2Placeholder').classList.add('hidden');
+      }
+    }
+
     function setCDSourceMode(mode) {
+      currentCDMode = mode;
       const presetBtn = document.getElementById('cdSourcePresetBtn');
       const uploadBtn = document.getElementById('cdSourceUploadBtn');
       const presetPanel = document.getElementById('cdPresetPanel');
@@ -933,7 +1535,79 @@
       }
     }
 
-    // Land Cover Source Mode
+    function setCDViewMode(mode) {
+      currentCDView = mode;
+      const sideBtn = document.getElementById('viewToggleSide');
+      const overlayBtn = document.getElementById('viewToggleOverlay');
+      const sideView = document.getElementById('cdSideBySideView');
+      const overlayView = document.getElementById('cdOverlayView');
+
+      if (mode === 'overlay') {
+        overlayBtn.className = 'px-2.5 py-1 text-xs rounded-lg bg-obsidian-800 text-amber-400 border border-obsidian-700 font-mono';
+        sideBtn.className = 'px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white font-mono';
+        sideView.classList.add('hidden');
+        overlayView.classList.remove('hidden');
+      } else {
+        sideBtn.className = 'px-2.5 py-1 text-xs rounded-lg bg-obsidian-800 text-amber-400 border border-obsidian-700 font-mono';
+        overlayBtn.className = 'px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white font-mono';
+        overlayView.classList.add('hidden');
+        sideView.classList.remove('hidden');
+      }
+    }
+
+    async function runChangeStudio() {
+      const sceneId = document.getElementById('cdSceneSelect').value;
+      const model = document.getElementById('cdModelSelect').value;
+
+      try {
+        const resp = await fetch('/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: "What changed in this area between 2024 and 2026?",
+            scene_id: sceneId,
+            mode: 'change_detection',
+            model: model
+          })
+        });
+        const res = await resp.json();
+        
+        if (res.results) {
+          const r = res.results;
+          document.getElementById('cdChangePct').innerText = `${r.change_percentage.toFixed(2)}%`;
+          document.getElementById('cdChangePixels').innerText = r.change_pixels.toLocaleString();
+          document.getElementById('cdClusters').innerText = r.num_clusters;
+
+          if (res.visual_evidence && res.visual_evidence.change_overlay) {
+            document.getElementById('cdOverlayImg').src = res.visual_evidence.change_overlay;
+            document.getElementById('cdOverlayImg').classList.remove('hidden');
+            document.getElementById('cdOverlayPlaceholder').classList.add('hidden');
+            setCDViewMode('overlay');
+          }
+        }
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // LAND COVER STUDIO CONTROLLER (MODULE 3)
+    // =========================================================================
+    async function loadLandCoverSamples() {
+      if (window.catalogData && window.catalogData.lc_samples) {
+        const select = document.getElementById('lcSampleSelect');
+        if (select.children.length <= 1) {
+          select.innerHTML = '';
+          window.catalogData.lc_samples.forEach(sample => {
+            const opt = document.createElement('option');
+            opt.value = sample.sample_idx;
+            opt.innerText = `Patch #${sample.sample_idx} (${sample.patch_name || 'Tile'})`;
+            select.appendChild(opt);
+          });
+        }
+      }
+    }
+
     function setLCSourceMode(mode) {
       const presetBtn = document.getElementById('lcSourcePresetBtn');
       const uploadBtn = document.getElementById('lcSourceUploadBtn');
@@ -953,379 +1627,79 @@
       }
     }
 
-    // Drag-and-drop setup
-    function setupDropzone(dropzoneId, inputId, isT1) {
-      const dropzone = document.getElementById(dropzoneId);
-      const input = document.getElementById(inputId);
-      if (!dropzone || !input) return;
-
-      dropzone.addEventListener('click', () => input.click());
-
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('drop-active');
-      });
-
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('drop-active');
-      });
-
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('drop-active');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleUploadedFile(e.dataTransfer.files[0], isT1);
-        }
-      });
-
-      input.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleUploadedFile(e.target.files[0], isT1);
-        }
-      });
-    }
-
-    function handleUploadedFile(file, isT1) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = e.target.result;
-        const img = new Image();
-        img.onload = () => {
-          if (isT1) {
-            window.customT1Data = dataUrl;
-            document.getElementById('imgT1').src = dataUrl;
-            const badge = document.getElementById('t1StatusBadge');
-            if (badge) {
-              badge.textContent = `${img.width}x${img.height} LOADED`;
-              badge.className = 'text-[10px] font-mono text-emerald-400 font-bold';
-            }
-            const info = document.getElementById('fileInfoT1');
-            if (info) info.textContent = `${file.name} (${(file.size/1024).toFixed(1)} KB)`;
-            const lcInfo = document.getElementById('fileInfoLC');
-            if (lcInfo) lcInfo.textContent = `${file.name} (${img.width}x${img.height} px)`;
-            const lcBadge = document.getElementById('lcUploadStatus');
-            if (lcBadge) {
-              lcBadge.textContent = 'IMAGE LOADED';
-              lcBadge.className = 'text-[10px] font-mono text-emerald-400 font-bold';
-            }
-          } else {
-            window.customT2Data = dataUrl;
-            document.getElementById('imgT2').src = dataUrl;
-            const badge = document.getElementById('t2StatusBadge');
-            if (badge) {
-              badge.textContent = `${img.width}x${img.height} LOADED`;
-              badge.className = 'text-[10px] font-mono text-emerald-400 font-bold';
-            }
-            const info = document.getElementById('fileInfoT2');
-            if (info) info.textContent = `${file.name} (${(file.size/1024).toFixed(1)} KB)`;
-          }
-        };
-        img.src = dataUrl;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearCustomUploads() {
-      window.customT1Data = null;
-      window.customT2Data = null;
-      document.getElementById('fileInputT1').value = '';
-      document.getElementById('fileInputT2').value = '';
-      document.getElementById('fileInfoT1').textContent = 'PNG, JPG, TIFF, WebP';
-      document.getElementById('fileInfoT2').textContent = 'PNG, JPG, TIFF, WebP';
-      document.getElementById('t1StatusBadge').textContent = 'Not loaded';
-      document.getElementById('t1StatusBadge').className = 'text-[10px] font-mono text-slate-500';
-      document.getElementById('t2StatusBadge').textContent = 'Not loaded';
-      document.getElementById('t2StatusBadge').className = 'text-[10px] font-mono text-slate-500';
-      onSceneSelectChange();
-    }
-
-    // Quick Studio Dispatchers
-    function runChangeStudio() {
-      window.currentMode = 'change_detection';
-      const prompt = window.customT1Data 
-        ? "Analyze multitemporal surface change between custom uploaded observations"
-        : "What changed in this area between the acquisition dates?";
-      document.getElementById('queryInput').value = prompt;
-      runAnalysis();
-    }
-
-    function runLandCoverStudio() {
-      window.currentMode = 'land_cover';
-      const prompt = window.customT1Data
-        ? "Classify all land cover classes and surface types in this observation"
-        : "What land-cover classes are present in this satellite scene?";
-      document.getElementById('queryInput').value = prompt;
-      runAnalysis();
-    }
-
-    // Main Analysis Dispatcher
-    async function runAnalysis() {
-      const startTime = performance.now();
-      const query = document.getElementById('queryInput').value.trim();
-      if (!query) {
-        alert("Please enter a query or select a preset.");
-        return;
-      }
-
-      const runBtn = document.getElementById('runBtn');
-      const spinner = document.getElementById('spinner');
-      const runBtnText = document.getElementById('runBtnText');
-      if (runBtn) runBtn.disabled = true;
-      if (spinner) spinner.classList.remove('hidden');
-      if (runBtnText) runBtnText.textContent = "Processing with Satellite Specialists...";
-
-      const cdSceneSelect = document.getElementById('cdSceneSelect');
-      const cdMethodSelect = document.getElementById('cdMethodSelect');
-      const lcSampleSelect = document.getElementById('lcSampleSelect');
-      const lcModelSelect = document.getElementById('lcModelSelect');
-      const syntheticIdentical = document.getElementById('syntheticIdentical');
-
-      const payload = {
-        query: query,
-        mode: window.currentMode || 'auto',
-        cd_sample_idx: cdSceneSelect ? parseInt(cdSceneSelect.value || 0) : 0,
-        cd_method: cdMethodSelect ? cdMethodSelect.value : 'smoothed',
-        sample_idx: lcSampleSelect ? parseInt(lcSampleSelect.value || 0) : 0,
-        model_version: lcModelSelect ? lcModelSelect.value : 'phase2',
-        synthetic_identical: syntheticIdentical ? syntheticIdentical.checked : false
-      };
-
-      if (window.customT1Data) payload.custom_t1 = window.customT1Data;
-      if (window.customT2Data) payload.custom_t2 = window.customT2Data;
-
+    async function runLandCoverStudio() {
+      const sampleIdx = parseInt(document.getElementById('lcSampleSelect').value) || 0;
       try {
-        const res = await fetch('/api/query', {
+        const resp = await fetch('/api/query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            query: "What land-cover classes are present in this satellite image?",
+            sample_idx: sampleIdx,
+            mode: 'land_cover'
+          })
         });
-        const data = await res.json();
-        const duration = Math.round(performance.now() - startTime);
-        document.getElementById('latencyTracker').textContent = `${duration}ms`;
+        const res = await resp.json();
 
-        renderResults(data);
-      } catch (err) {
-        console.error(err);
-        alert("Error executing query: " + err.message);
-      } finally {
-        if (runBtn) runBtn.disabled = false;
-        if (spinner) spinner.classList.add('hidden');
-        if (runBtnText) runBtnText.textContent = "Dispatch Query & Execute Specialist";
-      }
-    }
-
-    function renderResults(data) {
-      const resp = data.response || {};
-      const visuals = data.visuals || {};
-      const evidence = resp.evidence || {};
-
-      // Badges
-      const statusBadge = document.getElementById('statusBadge');
-      if (statusBadge) {
-        statusBadge.textContent = resp.status || 'UNKNOWN';
-        if (resp.status === 'SUCCESS') {
-          statusBadge.className = 'px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
-        } else if (resp.status === 'PROVISIONAL_SUCCESS') {
-          statusBadge.className = 'px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30';
-        } else {
-          statusBadge.className = 'px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30';
-        }
-      }
-
-      const taskName = document.getElementById('taskName');
-      if (taskName) taskName.textContent = resp.routed_task || resp.selected_task || 'UNKNOWN';
-
-      const confScore = document.getElementById('confScore');
-      if (confScore) {
-        const confVal = resp.text_confidence !== undefined ? resp.text_confidence : resp.router_confidence;
-        confScore.textContent = confVal ? `${(confVal * 100).toFixed(1)}% (Calibrated)` : 'N/A';
-      }
-
-      const answerText = document.getElementById('answerText');
-      if (answerText) answerText.textContent = resp.answer || 'No answer generated.';
-
-      // Update Visuals
-      if (visuals.t1_image) document.getElementById('imgT1').src = visuals.t1_image;
-      if (visuals.t2_image) document.getElementById('imgT2').src = visuals.t2_image;
-      if (visuals.change_overlay) {
-        document.getElementById('imgOverlay').src = visuals.change_overlay;
-      }
-
-      // Change Metrics
-      const summary = evidence.sensor_feature_summary || {};
-      const changedPct = summary.changed_area_pct_of_valid !== undefined 
-        ? `${summary.changed_area_pct_of_valid.toFixed(2)}%`
-        : '--';
-      document.getElementById('metricChangedPct').textContent = changedPct;
-      
-      const bbox = summary.largest_change_cluster_bbox_pixel;
-      document.getElementById('metricClusterBbox').textContent = bbox ? `[${bbox.join(', ')}]` : 'None';
-
-      // Land Cover Badges
-      const detectedBadges = document.getElementById('detectedBadges');
-      if (detectedBadges) {
-        detectedBadges.innerHTML = '';
-        const detected = evidence.detected_classes || [];
-        if (detected.length > 0) {
-          detected.forEach(cls => {
-            const badge = document.createElement('span');
-            badge.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
-            badge.textContent = cls;
-            detectedBadges.appendChild(badge);
+        if (res.results) {
+          const r = res.results;
+          const badgesDiv = document.getElementById('detectedBadges');
+          badgesDiv.innerHTML = '';
+          (r.predicted_classes || []).forEach(c => {
+            const b = document.createElement('span');
+            b.className = 'px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+            b.innerText = c;
+            badgesDiv.appendChild(b);
           });
-        } else {
-          detectedBadges.innerHTML = '<span class="text-xs text-slate-500 font-mono">No land cover classes above decision threshold.</span>';
-        }
-      }
 
-      // Land Cover Probability Bars
-      const probContainer = document.getElementById('probBarsContainer');
-      if (probContainer) {
-        const probs = evidence.class_probabilities || {};
-        const thresholds = evidence.thresholds_applied || {};
-        const entries = Object.entries(probs).sort((a, b) => b[1] - a[1]);
+          const barsDiv = document.getElementById('probBarsContainer');
+          barsDiv.innerHTML = '';
+          const probs = r.probabilities || {};
+          const thresholds = r.thresholds || {};
 
-        if (entries.length > 0) {
-          probContainer.innerHTML = '';
-          entries.forEach(([cls, prob]) => {
-            const pct = (prob * 100).toFixed(1);
-            const thresh = thresholds[cls] !== undefined ? thresholds[cls] : 0.5;
-            const threshPct = (thresh * 100).toFixed(1);
-            const isAbove = prob >= thresh;
-
+          Object.keys(probs).forEach(c => {
+            const val = (probs[c] || 0) * 100;
+            const thresh = (thresholds[c] || 0.5) * 100;
             const row = document.createElement('div');
-            row.className = 'space-y-1 bg-obsidian-950 p-2.5 rounded-xl border border-obsidian-750';
+            row.className = 'space-y-1';
             row.innerHTML = `
-              <div class="flex items-center justify-between text-xs font-mono">
-                <span class="${isAbove ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${cls}</span>
-                <span class="${isAbove ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${pct}% (&tau;=${threshPct}%)</span>
+              <div class="flex justify-between text-xs font-mono">
+                <span class="text-slate-300">${c}</span>
+                <span class="text-slate-400">${val.toFixed(1)}% <span class="text-slate-600">(&tau;=${thresh.toFixed(0)}%)</span></span>
               </div>
-              <div class="relative h-2 bg-obsidian-900 rounded-full overflow-hidden border border-obsidian-750">
-                <div class="h-full ${isAbove ? 'bg-emerald-500' : 'bg-slate-700'} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
-                <div class="absolute top-0 bottom-0 w-[2px] bg-amber-400 z-10" style="left: ${threshPct}%;" title="Decision Threshold: ${threshPct}%"></div>
+              <div class="relative w-full bg-obsidian-950 rounded-full h-1.5 border border-obsidian-750 overflow-hidden">
+                <div class="bg-emerald-500 h-full rounded-full" style="width: ${Math.min(100, val)}%"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left: ${thresh}%"></div>
               </div>
             `;
-            probContainer.appendChild(row);
+            barsDiv.appendChild(row);
           });
         }
-      }
-
-      // Forensic Trace Stepper
-      const traceContainer = document.getElementById('traceContainer');
-      if (traceContainer) {
-        traceContainer.innerHTML = '';
-        const traces = resp.execution_trace || [];
-        if (traces.length > 0) {
-          traces.forEach((tr, i) => {
-            const item = document.createElement('div');
-            item.className = 'p-2 rounded-lg bg-obsidian-950 border border-obsidian-750 text-xs font-mono text-slate-300 flex items-start gap-2';
-            item.innerHTML = `<span class="text-amber-400 font-bold">[${i+1}]</span> <span>${tr}</span>`;
-            traceContainer.appendChild(item);
-          });
-        }
-      }
-
-      // Evidence List
-      const evidenceList = document.getElementById('evidenceList');
-      if (evidenceList) {
-        evidenceList.innerHTML = '';
-        const points = evidence.evidence_points || [];
-        if (points.length > 0) {
-          points.forEach(pt => {
-            const li = document.createElement('li');
-            li.textContent = pt;
-            evidenceList.appendChild(li);
-          });
-        }
-      }
-    }
-
-    function adjustOpacity(val) {
-      document.getElementById('opacityVal').textContent = `${val}%`;
-      const img = document.getElementById('imgOverlay');
-      if (img) img.style.opacity = val / 100;
-    }
-
-    function clearQueryInput() {
-      document.getElementById('queryInput').value = '';
-    }
-
-    function onSceneSelectChange() {
-      if (window.customT1Data) return;
-      const idx = document.getElementById('cdSceneSelect').value;
-      if (window.catalogData && window.catalogData.change_detection_scenes) {
-        const sc = window.catalogData.change_detection_scenes[idx];
-        if (sc) {
-          document.getElementById('t1ResBadge').textContent = `${sc.width}x${sc.height}`;
-          document.getElementById('t2ResBadge').textContent = `${sc.width}x${sc.height}`;
-        }
-      }
-    }
-
-    function onSampleSelectChange() {}
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        runAnalysis();
-      }
-    });
-
-    async function loadCatalog() {
-      try {
-        const res = await fetch('/api/catalog');
-        const data = await res.json();
-        window.catalogData = data;
-
-        const cdSelect = document.getElementById('cdSceneSelect');
-        if (cdSelect && data.change_detection_scenes) {
-          cdSelect.innerHTML = '';
-          data.change_detection_scenes.forEach(sc => {
-            const opt = document.createElement('option');
-            opt.value = sc.id;
-            opt.textContent = `${sc.name} (${sc.width}x${sc.height} px, change: ${sc.change_pct}%)`;
-            cdSelect.appendChild(opt);
-          });
-        }
-
-        const lcSelect = document.getElementById('lcSampleSelect');
-        if (lcSelect && data.land_cover_samples) {
-          lcSelect.innerHTML = '';
-          data.land_cover_samples.forEach(sm => {
-            const opt = document.createElement('option');
-            opt.value = sm.id;
-            opt.textContent = `${sm.patch_id} [${(sm.labels || []).join(', ')}]`;
-            lcSelect.appendChild(opt);
-          });
-        }
-
-        const presetContainer = document.getElementById('presetChips');
-        if (presetContainer && data.preset_queries) {
-          presetContainer.innerHTML = '';
-          data.preset_queries.forEach(pq => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'px-2.5 py-1 rounded text-[11px] font-mono bg-obsidian-950 text-slate-300 hover:text-amber-400 hover:border-amber-500 border border-obsidian-750 transition-all text-left truncate max-w-xs';
-            btn.textContent = `[${pq.category}] ${pq.query}`;
-            btn.title = pq.query;
-            btn.onclick = () => {
-              document.getElementById('queryInput').value = pq.query;
-              runAnalysis();
-            };
-            presetContainer.appendChild(btn);
-          });
-        }
-
       } catch (err) {
-        console.error("Failed to load catalog:", err);
+        alert('Error: ' + err.message);
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadCatalog();
-      setupDropzone('dropzoneT1', 'fileInputT1', true);
-      setupDropzone('dropzoneT2', 'fileInputT2', false);
-      setupDropzone('dropzoneLC', 'fileInputLC', true);
+    // File Drag & Drop event bindings for Chat Bay
+    ['dropzoneChatT1', 'dropzoneChatT2'].forEach(id => {
+      const dropzone = document.getElementById(id);
+      if (!dropzone) return;
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => { e.preventDefault(); dropzone.classList.add('drop-active'); }, false);
+      });
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => { e.preventDefault(); dropzone.classList.remove('drop-active'); }, false);
+      });
+      dropzone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        if (files.length > 0) {
+          const role = id === 'dropzoneChatT1' ? 't1' : 't2';
+          handleChatFileInput(role, files[0]);
+        }
+      });
     });
+
   </script>
 </body>
 </html>
