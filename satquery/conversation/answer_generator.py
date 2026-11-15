@@ -182,5 +182,81 @@ class AnswerGenerator:
 
             return text, None, tool_results
 
+        # ---------------------------------------------------------------------
+        # 7. Handle Single-Image Remote-Sensing VQA
+        # ---------------------------------------------------------------------
+        if task == "SINGLE_IMAGE_VQA" and status == "SUCCESS":
+            ans = tool_results["answer"]
+            conf = tool_results.get("confidence", 0.90)
+            target_feat = tool_results.get("target_feature")
+            pct = tool_results.get("surface_coverage_pct")
+
+            text = f"{ans}\n\n*Confidence: {conf*100:.1f}% based on multi-spectral reflectance proxies.*"
+
+            visual_payload = {
+                "type": "vqa_factual_answer",
+                "target_feature": target_feat,
+                "coverage_pct": pct,
+                "confidence": conf
+            }
+            advanced_details = {
+                "analytical_model": "RemoteSensingVQASpecialist",
+                "grounded_evidence": tool_results.get("grounded_evidence")
+            }
+            return text, visual_payload, advanced_details
+
+        # ---------------------------------------------------------------------
+        # 8. Handle Scene Captioning
+        # ---------------------------------------------------------------------
+        if task == "SCENE_CAPTIONING" and status == "SUCCESS":
+            caption = tool_results["caption"]
+            metrics = tool_results.get("metrics", {})
+
+            text = (
+                f"**Scene Description:**\n\n{caption}\n\n"
+                f"**Surface Composition:**\n"
+                f"- Vegetation cover: {metrics.get('vegetation_pct', 0.0)}%\n"
+                f"- Surface water: {metrics.get('water_pct', 0.0)}%\n"
+                f"- Built infrastructure: {metrics.get('urban_pct', 0.0)}%\n"
+                f"- Structural roughness index: {metrics.get('roughness', 0.0)}"
+            )
+            visual_payload = {
+                "type": "scene_caption_card",
+                "caption": caption,
+                "metrics": metrics
+            }
+            advanced_details = {
+                "analytical_model": "RemoteSensingVQASpecialist",
+                "dimensions": tool_results.get("dimensions")
+            }
+            return text, visual_payload, advanced_details
+
+        # ---------------------------------------------------------------------
+        # 9. Handle Text-Guided Visual Grounding
+        # ---------------------------------------------------------------------
+        if task == "VISUAL_GROUNDING" and status == "SUCCESS":
+            entity = tool_results["target_entity"].replace('_', ' ')
+            n_boxes = tool_results["total_regions_localized"]
+            boxes = tool_results.get("grounded_regions") or tool_results.get("grounded_bounding_boxes", [])
+            overlay_b64 = tool_results.get("overlay_image") or tool_results.get("overlay_image_base64")
+
+            text = (
+                f"Visual grounding localized **{n_boxes} regions** corresponding to **{entity}** in the observation. "
+                f"Bounding coordinates and localized regions are highlighted below."
+            )
+
+            visual_payload = {
+                "type": "visual_grounding_overlay",
+                "target_entity": entity,
+                "num_regions": n_boxes,
+                "bounding_boxes": boxes,
+                "overlay_image": overlay_b64
+            }
+            advanced_details = {
+                "analytical_model": "TextGuidedGroundingSpecialist",
+                "regions": boxes
+            }
+            return text, visual_payload, advanced_details
+
         # Fallback general response
         return "Analysis completed. Please let me know what specific questions you have about this satellite observation.", None, None

@@ -129,7 +129,46 @@ class IntentParser:
                 reasoning_trace=trace
             )
 
-        # 5. Route via v2.0 Intent Router
+        # 5. Check for Visual Grounding Queries
+        if re.search(r'\b(where is|locate|box|find the|show me where|pinpoint|bounding box)\b', q_lower):
+            trace.append("Identified text-guided visual grounding query.")
+            return AnalyticalRequest(
+                raw_query=query,
+                task_id="VISUAL_GROUNDING",
+                target_observation="single",
+                spatial_sector=detected_sector,
+                is_follow_up=is_follow_up,
+                confidence=0.92,
+                reasoning_trace=trace
+            )
+
+        # 6. Check for Scene Captioning Queries
+        if re.search(r'\b(caption|describe the scene|describe this image|summary of the image|scene description|overview of the image)\b', q_lower):
+            trace.append("Identified remote-sensing scene description/captioning query.")
+            return AnalyticalRequest(
+                raw_query=query,
+                task_id="SCENE_CAPTIONING",
+                target_observation="single",
+                spatial_sector=detected_sector,
+                is_follow_up=is_follow_up,
+                confidence=0.95,
+                reasoning_trace=trace
+            )
+
+        # 7. Check for Single-Image VQA Factual Presence Queries
+        if re.search(r'\b(is there|are there|does this contain|do we see|presence of)\b', q_lower) and not any(w in q_lower for w in ["change", "different", "difference"]):
+            trace.append("Identified single-image factual presence VQA query.")
+            return AnalyticalRequest(
+                raw_query=query,
+                task_id="SINGLE_IMAGE_VQA",
+                target_observation="single",
+                spatial_sector=detected_sector,
+                is_follow_up=is_follow_up,
+                confidence=0.90,
+                reasoning_trace=trace
+            )
+
+        # 8. Route via v2.0 Intent Router
         route = self.router.predict(query)
         task_str = route.task
         trace.append(f"v2.0 Intent Router assigned primary task '{task_str}' with {route.confidence*100:.1f}% confidence.")

@@ -108,6 +108,70 @@ CAPABILITY_REGISTRY: Dict[str, CapabilitySpecification] = {
         ],
         suggested_alternatives=None
     ),
+    "SINGLE_IMAGE_VQA": CapabilitySpecification(
+        task_id="SINGLE_IMAGE_VQA",
+        display_name="Single-Image Remote-Sensing VQA",
+        description="Answers factual and presence/absence questions about terrain biomes and surface cover.",
+        is_supported=True,
+        is_validated=True,
+        supported_modalities=[SensorModality.OPTICAL_RGB, SensorModality.OPTICAL_MULTISPECTRAL],
+        required_inputs="single_image",
+        required_bands=["Red", "Green", "Blue"],
+        required_metadata=[],
+        champion_model="RemoteSensingVQASpecialist (Spectral & Structural Grounded Reasoning)",
+        known_limitations=[
+            "Answers are grounded in macro-scale spectral and texture proxies; cannot identify micro-objects like individual cars or persons."
+        ],
+        suggested_alternatives=None
+    ),
+    "SCENE_CAPTIONING": CapabilitySpecification(
+        task_id="SCENE_CAPTIONING",
+        display_name="Scene Description & Captioning",
+        description="Generates concise, physically-grounded natural language descriptions of the terrain layout.",
+        is_supported=True,
+        is_validated=True,
+        supported_modalities=[SensorModality.OPTICAL_RGB, SensorModality.OPTICAL_MULTISPECTRAL],
+        required_inputs="single_image",
+        required_bands=["Red", "Green", "Blue"],
+        required_metadata=[],
+        champion_model="RemoteSensingVQASpecialist (Structured Spatial-Spectral Description)",
+        known_limitations=[
+            "Descriptions focus on dominant surface types and spatial heterogeneity, avoiding speculative subjective narration."
+        ],
+        suggested_alternatives=None
+    ),
+    "VISUAL_GROUNDING": CapabilitySpecification(
+        task_id="VISUAL_GROUNDING",
+        display_name="Text-Guided Visual Grounding",
+        description="Localizes referred geographic features or altered zones with bounding boxes and coordinates.",
+        is_supported=True,
+        is_validated=True,
+        supported_modalities=[SensorModality.OPTICAL_RGB, SensorModality.OPTICAL_MULTISPECTRAL],
+        required_inputs="single_image",
+        required_bands=["Red", "Green", "Blue"],
+        required_metadata=[],
+        champion_model="TextGuidedGroundingSpecialist (Spatial Connected Component Bounding Box Grounding)",
+        known_limitations=[
+            "Localization resolves connected semantic clusters; bounding boxes reflect regional extents rather than polygon boundaries."
+        ],
+        suggested_alternatives=None
+    ),
+    "OPTICAL_SAR_FUSION": CapabilitySpecification(
+        task_id="OPTICAL_SAR_FUSION",
+        display_name="Multimodal Optical-SAR Joint Analysis",
+        description="Jointly classifies terrain biomes using 488-D fused Optical multispectral and SAR radar backscatter features.",
+        is_supported=True,
+        is_validated=True,
+        supported_modalities=[SensorModality.MULTIMODAL_OPTICAL_SAR],
+        required_inputs="optical_sar_pair",
+        required_bands=["Red", "Green", "Blue", "NIR", "VV", "VH"],
+        required_metadata=[],
+        champion_model="Class-Weighted LightGBM (488-D Multimodal Space)",
+        known_limitations=[
+            "Requires co-registered Sentinel-1 SAR and Sentinel-2 optical observations."
+        ],
+        suggested_alternatives=None
+    ),
     # Explicitly Unsupported Capabilities:
     "3D_ELEVATION_RECONSTRUCTION": CapabilitySpecification(
         task_id="3D_ELEVATION_RECONSTRUCTION",

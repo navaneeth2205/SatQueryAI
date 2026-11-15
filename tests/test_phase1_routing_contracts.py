@@ -155,18 +155,18 @@ def test_specialist_input_contracts_registered_on_all_tasks():
         assert len(contract.accepted_scalings) > 0
 
 
-# Test 8: Roadmap Stubs Marked with is_registered=False
+# Test 8: Roadmap Stubs Registration Status
 def test_roadmap_stubs_marked_with_is_registered_false():
-    # Deployed specialists
+    # Deployed specialists in V1 & V2
     assert get_task_contract("LAND_COVER_CLASSIFICATION").is_registered is True
     assert get_task_contract("CHANGE_DETECTION").is_registered is True
+    assert get_task_contract("SINGLE_IMAGE_VQA").is_registered is True
+    assert get_task_contract("SCENE_CAPTIONING").is_registered is True
+    assert get_task_contract("VISUAL_GROUNDING").is_registered is True
+    assert get_task_contract("OPTICAL_SAR_FUSION").is_registered is True
 
-    # Unregistered stubs
-    assert get_task_contract("SINGLE_IMAGE_VQA").is_registered is False
-    assert get_task_contract("SCENE_CAPTIONING").is_registered is False
-    assert get_task_contract("VISUAL_GROUNDING").is_registered is False
+    # Unregistered roadmap stub
     assert get_task_contract("CHANGE_VQA").is_registered is False
-    assert get_task_contract("OPTICAL_SAR_FUSION").is_registered is False
 
 
 # Test 9: Standardized Action Taxonomy in Orchestrator Responses

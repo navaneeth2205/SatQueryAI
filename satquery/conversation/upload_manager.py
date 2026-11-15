@@ -32,7 +32,12 @@ ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 
 def sanitize_filename(filename: str) -> str:
     """Sanitize filename to prevent directory traversal or script injection."""
-    clean = re.sub(r'[^a-zA-Z0-9_\.\-]', '_', filename)
+    # Strip any directory components across Windows and POSIX separators
+    base_name = filename.replace("\\", "/").split("/")[-1]
+    # Remove all dangerous non-alphanumeric characters except dot and hyphen
+    clean = re.sub(r'[^a-zA-Z0-9_\.\-]', '_', base_name)
+    # Strip any consecutive dots or leading dots/underscores
+    clean = re.sub(r'\.+', '.', clean)
     clean = clean.lstrip('.').strip('_')
     return clean or f"image_{uuid.uuid4().hex[:8]}.png"
 

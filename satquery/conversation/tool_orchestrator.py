@@ -18,6 +18,8 @@ from satquery.conversation.session_manager import ConversationSession
 from satquery.conversation.capabilities import get_capability
 from satquery.v2.specialists.change_detection import ChangeDetectionV2
 from satquery.v2.specialists.land_cover import LandCoverClassifierV2
+from satquery.v2.specialists.vqa_captioning import RemoteSensingVQASpecialist
+from satquery.v2.specialists.grounding import TextGuidedGroundingSpecialist
 
 
 class ToolOrchestrator:
@@ -26,10 +28,14 @@ class ToolOrchestrator:
     def __init__(
         self,
         cd_specialist: Optional[ChangeDetectionV2] = None,
-        lc_specialist: Optional[LandCoverClassifierV2] = None
+        lc_specialist: Optional[LandCoverClassifierV2] = None,
+        vqa_specialist: Optional[RemoteSensingVQASpecialist] = None,
+        grounding_specialist: Optional[TextGuidedGroundingSpecialist] = None
     ):
         self.cd_specialist = cd_specialist if cd_specialist else ChangeDetectionV2()
         self.lc_specialist = lc_specialist if lc_specialist else LandCoverClassifierV2()
+        self.vqa_specialist = vqa_specialist if vqa_specialist else RemoteSensingVQASpecialist(self.lc_specialist)
+        self.grounding_specialist = grounding_specialist if grounding_specialist else TextGuidedGroundingSpecialist()
 
     def execute(
         self,
@@ -61,7 +67,7 @@ class ToolOrchestrator:
             return self._execute_change_detection(request, session)
 
         # 3. Land Cover Classification Execution
-        elif task == "LAND_COVER_CLASSIFICATION":
+        elif task in ("LAND_COVER_CLASSIFICATION", "OPTICAL_SAR_FUSION"):
             return self._execute_land_cover(request, session)
 
         # 4. Area & Measurement Calculation
@@ -71,6 +77,18 @@ class ToolOrchestrator:
         # 5. Image Diagnostics Execution
         elif task == "IMAGE_DIAGNOSTICS":
             return self._execute_diagnostics(request, session)
+
+        # 6. Single-Image VQA Execution
+        elif task == "SINGLE_IMAGE_VQA":
+            return self._execute_vqa(request, session)
+
+        # 7. Scene Captioning Execution
+        elif task == "SCENE_CAPTIONING":
+            return self._execute_captioning(request, session)
+
+        # 8. Text-Guided Visual Grounding Execution
+        elif task == "VISUAL_GROUNDING":
+            return self._execute_grounding(request, session)
 
         # Default fallback to visual semantic inspection
         return {
@@ -294,3 +312,59 @@ class ToolOrchestrator:
             "mean_pixel_value": round(float(arr.mean()), 2),
             "std_pixel_value": round(float(arr.std()), 2)
         }
+
+    def _execute_vqa(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        t1, t2 = session.get_pair()
+        obs = session.get_image("single") or t1 or t2
+        if not obs:
+            return {
+                "status": "NO_IMAGES_UPLOADED",
+                "task": "SINGLE_IMAGE_VQA",
+                "error_message": "Please upload a satellite image to answer visual questions."
+            }
+        return self.vqa_specialist.answer_question(request.raw_query, obs)
+
+    def _execute_captioning(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        t1, t2 = session.get_pair()
+        obs = session.get_image("single") or t1 or t2
+        if not obs:
+            return {
+                "status": "NO_IMAGES_UPLOADED",
+                "task": "SCENE_CAPTIONING",
+                "error_message": "Please upload a satellite image to generate a scene caption."
+            }
+        cap_res = self.vqa_specialist.generate_caption(obs)
+        return {
+            "status": "SUCCESS",
+            "task": "SCENE_CAPTIONING",
+            "caption": cap_res["caption"],
+            "dimensions": cap_res["dimensions"],
+            "metrics": cap_res["metrics"]
+        }
+
+    def _execute_grounding(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        t1, t2 = session.get_pair()
+        obs = session.get_image("single") or t2 or t1
+        if not obs:
+            return {
+                "status": "NO_IMAGES_UPLOADED",
+                "task": "VISUAL_GROUNDING",
+                "error_message": "Please upload a satellite image to localize geographic features."
+            }
+        # Check if there's a cached change mask to ground alterations
+        change_mask = None
+        if session.latest_result and "binary_mask" in session.latest_result:
+            change_mask = session.latest_result["binary_mask"]
+        return self.grounding_specialist.ground_feature(request.raw_query, obs, change_mask=change_mask)

@@ -93,7 +93,7 @@ TASK_REGISTRY: Dict[TaskType, TaskDefinition] = {
             temporal_relationship="single_point",
             accepted_dtypes=["uint8", "float32"],
             accepted_scalings=["rgb_image", "s2_l2a"],
-            is_registered=False
+            is_registered=True
         )
     ),
     TaskType.SCENE_CAPTIONING: TaskDefinition(
@@ -112,7 +112,7 @@ TASK_REGISTRY: Dict[TaskType, TaskDefinition] = {
             temporal_relationship="single_point",
             accepted_dtypes=["uint8", "float32"],
             accepted_scalings=["rgb_image"],
-            is_registered=False
+            is_registered=True
         )
     ),
     TaskType.VISUAL_GROUNDING: TaskDefinition(
@@ -131,7 +131,7 @@ TASK_REGISTRY: Dict[TaskType, TaskDefinition] = {
             temporal_relationship="single_point",
             accepted_dtypes=["uint8", "float32"],
             accepted_scalings=["rgb_image"],
-            is_registered=False
+            is_registered=True
         )
     ),
     TaskType.CHANGE_DETECTION: TaskDefinition(
@@ -188,7 +188,7 @@ TASK_REGISTRY: Dict[TaskType, TaskDefinition] = {
             temporal_relationship="single_point",
             accepted_dtypes=["uint16", "float32"],
             accepted_scalings=["s1_sigma0", "s2_l2a"],
-            is_registered=False
+            is_registered=True
         )
     )
 }
