@@ -139,7 +139,15 @@ def create_app() -> Flask:
 
     @app.route("/")
     def index():
-        return render_template("index.html")
+        return render_template("landing.html")
+
+    @app.route("/app")
+    def app_workspace():
+        return render_template("app.html")
+
+    @app.errorhandler(404)
+    def page_not_found(e):
+        return render_template("404.html"), 404
 
     @app.route("/api/catalog", methods=["GET"])
     def get_catalog():

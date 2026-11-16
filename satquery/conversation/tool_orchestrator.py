@@ -2,11 +2,14 @@
 SatQuery AI v2.0 - Analytical Tool & Capability Orchestrator (Specialist 5).
 
 Dispatches structured requests to:
+- Educational Concept Reasoning Engine
+- Contextual Follow-up & Rationale Explainer
 - ChangeDetectionV2 (Siamese ResNet-18 U-Net + 3-Way TTA)
 - LandCoverClassifierV2 (Class-Weighted LightGBM + 488 Pyramids)
 - Rigorous Area & Geospatial Integrator
 - Spatial Sector & Region Filtering Engine
 - Raster Diagnostic Engine
+- RemoteSensingVQASpecialist
 """
 
 from pathlib import Path
@@ -23,7 +26,7 @@ from satquery.v2.specialists.grounding import TextGuidedGroundingSpecialist
 
 
 class ToolOrchestrator:
-    """Executes verified specialist tools and spatial computations."""
+    """Executes verified specialist tools, contextual reasoning, and spatial computations."""
 
     def __init__(
         self,
@@ -62,31 +65,51 @@ class ToolOrchestrator:
                 "is_supported": False
             }
 
-        # 2. Change Detection Execution
-        if task == "CHANGE_DETECTION":
+        # 2. Educational Remote Sensing Concepts (No image required)
+        if task == "EDUCATIONAL_CONCEPT":
+            return self._execute_educational_concept(request, session)
+
+        # 3. Contextual Follow-Up Explanations
+        elif task == "EXPLAIN_CHANGE_MECHANISM":
+            return self._execute_explain_mechanism(request, session)
+
+        elif task == "EXPLAIN_HIGHLIGHTED_REGION":
+            return self._execute_explain_highlighted_region(request, session)
+
+        elif task == "SIMPLIFY_EXPLANATION":
+            return self._execute_simplify_explanation(request, session)
+
+        elif task == "ASSESS_RELIABILITY":
+            return self._execute_assess_reliability(request, session)
+
+        elif task == "SPATIAL_FOLLOW_UP":
+            return self._execute_spatial_follow_up(request, session)
+
+        # 4. Change Detection Execution
+        elif task == "CHANGE_DETECTION":
             return self._execute_change_detection(request, session)
 
-        # 3. Land Cover Classification Execution
+        # 5. Land Cover Classification Execution
         elif task in ("LAND_COVER_CLASSIFICATION", "OPTICAL_SAR_FUSION"):
             return self._execute_land_cover(request, session)
 
-        # 4. Area & Measurement Calculation
+        # 6. Area & Measurement Calculation
         elif task == "AREA_MEASUREMENT":
             return self._execute_area_measurement(request, session)
 
-        # 5. Image Diagnostics Execution
+        # 7. Image Diagnostics Execution
         elif task == "IMAGE_DIAGNOSTICS":
             return self._execute_diagnostics(request, session)
 
-        # 6. Single-Image VQA Execution
+        # 8. Single-Image VQA Execution
         elif task == "SINGLE_IMAGE_VQA":
             return self._execute_vqa(request, session)
 
-        # 7. Scene Captioning Execution
+        # 9. Scene Captioning Execution
         elif task == "SCENE_CAPTIONING":
             return self._execute_captioning(request, session)
 
-        # 8. Text-Guided Visual Grounding Execution
+        # 10. Text-Guided Visual Grounding Execution
         elif task == "VISUAL_GROUNDING":
             return self._execute_grounding(request, session)
 
@@ -94,8 +117,104 @@ class ToolOrchestrator:
         return {
             "status": "GENERAL_INSPECTION",
             "task": task,
+            "query": request.raw_query,
+            "has_images": session.has_images(),
             "message": "General observation inspection executed."
         }
+
+    def _execute_educational_concept(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        concept_key = request.requested_measurement or "general"
+        t1, t2 = session.get_pair()
+        obs = session.get_image("single") or t1 or t2
+        return {
+            "status": "SUCCESS",
+            "task": "EDUCATIONAL_CONCEPT",
+            "concept": concept_key,
+            "query": request.raw_query,
+            "has_mounted_image": obs is not None,
+            "image_name": obs.original_name if obs else None
+        }
+
+    def _execute_explain_mechanism(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        latest = session.latest_result or {}
+        return {
+            "status": "SUCCESS",
+            "task": "EXPLAIN_CHANGE_MECHANISM",
+            "query": request.raw_query,
+            "latest_result": latest,
+            "has_prior_result": bool(session.latest_result)
+        }
+
+    def _execute_explain_highlighted_region(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        latest = session.latest_result or {}
+        bboxes = latest.get("bounding_boxes", [])
+        clusters = latest.get("num_clusters", len(bboxes))
+        sector = latest.get("sector", "all")
+        pct = latest.get("change_percentage", 0.0)
+        return {
+            "status": "SUCCESS",
+            "task": "EXPLAIN_HIGHLIGHTED_REGION",
+            "query": request.raw_query,
+            "num_clusters": clusters,
+            "bounding_boxes": bboxes,
+            "sector": sector,
+            "change_percentage": pct,
+            "has_prior_result": bool(session.latest_result)
+        }
+
+    def _execute_simplify_explanation(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        latest = session.latest_result or {}
+        last_turn = session.turns[-1] if session.turns else None
+        return {
+            "status": "SUCCESS",
+            "task": "SIMPLIFY_EXPLANATION",
+            "query": request.raw_query,
+            "last_response": last_turn.assistant_response if last_turn else None,
+            "latest_result": latest,
+            "has_prior_result": bool(session.latest_result)
+        }
+
+    def _execute_assess_reliability(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        latest = session.latest_result or {}
+        t1, t2 = session.get_pair()
+        gsd = (t1.gsd_meters if t1 else None) or (t2.gsd_meters if t2 else None)
+        return {
+            "status": "SUCCESS",
+            "task": "ASSESS_RELIABILITY",
+            "query": request.raw_query,
+            "model_family": latest.get("model_family", "SiameseResNet18UNet_scSE_TTA_v2"),
+            "gsd_meters": gsd,
+            "decision_threshold": 0.45,
+            "has_prior_result": bool(session.latest_result)
+        }
+
+    def _execute_spatial_follow_up(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        # Filter existing change detection or land cover result by spatial sector
+        return self._execute_change_detection(request, session)
 
     def _execute_change_detection(
         self,
@@ -112,19 +231,20 @@ class ToolOrchestrator:
                     "task": "CHANGE_DETECTION",
                     "error_message": (
                         "Surface change detection requires a bi-temporal pair (both a 'Before' and 'After' image). "
-                        "You currently have only a single observation uploaded. Please upload a second comparison image."
+                        "You currently have only a single observation uploaded. Please mount a second comparison image in Observation T2."
                     )
                 }
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "CHANGE_DETECTION",
-                "error_message": "Please upload a before-and-after satellite image pair to perform change detection."
+                "error_message": "Please mount a before-and-after satellite image pair in the Observation Dock to perform change detection."
             }
 
         # Check if reusing previous change detection mask
         if request.target_observation == "previous_result" and session.latest_result and "binary_mask" in session.latest_result:
             binary_mask = session.latest_result["binary_mask"]
             bboxes = session.latest_result.get("bounding_boxes", [])
+            change_fraction = session.latest_result.get("change_fraction", float(binary_mask.sum()) / max(1, binary_mask.size))
         else:
             # Load arrays and run Champion CD2 (3-Way TTA Siamese ResNet-18)
             arr1 = t1.load_as_array()
@@ -133,6 +253,7 @@ class ToolOrchestrator:
             meta = spec_result.execution_metadata
             binary_mask = meta["binary_mask"]
             bboxes = meta["bounding_boxes"]
+            change_fraction = meta["change_fraction"]
 
         # If spatial sector requested (e.g. "What changed in the north?")
         sector = request.spatial_sector
@@ -172,7 +293,7 @@ class ToolOrchestrator:
         else:
             sector_change_pixels = int(binary_mask.sum())
             sector_total_pixels = int(binary_mask.size)
-            sector_change_pct = meta["change_fraction"] * 100.0
+            sector_change_pct = change_fraction * 100.0
             filtered_bboxes = bboxes
 
         # Check GSD for metric area calculation
@@ -214,14 +335,13 @@ class ToolOrchestrator:
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "LAND_COVER_CLASSIFICATION",
-                "error_message": "Please upload a satellite image to classify land-cover biomes."
+                "error_message": "Please mount a satellite observation in the Observation Dock to classify surface biomes."
             }
 
         arr = obs.load_as_array()
         h, w = arr.shape[:2]
 
         # Extract deterministic channel pyramid statistics for the 488-feature space
-        # (Constructing full 488 spatial pyramid feature vector from array)
         features = np.zeros((1, 488), dtype=np.float32)
         r = arr[:, :, 0].astype(np.float32)
         g = arr[:, :, 1].astype(np.float32)
@@ -230,7 +350,6 @@ class ToolOrchestrator:
         # Populate core spectral indicators
         features[0, 0:3] = [r.mean(), g.mean(), b.mean()]
         features[0, 3:6] = [r.std(), g.std(), b.std()]
-        # Approximate NDVI/NDWI proxy slots
         greenness = (g - r) / (g + r + 1e-5)
         features[0, 6] = greenness.mean()
         features[0, 7] = greenness.std()
@@ -260,7 +379,7 @@ class ToolOrchestrator:
         session: ConversationSession
     ) -> Dict[str, Any]:
         # If previous result was Change Detection, compute area on change mask
-        if session.latest_result and session.latest_result.get("task") == "CHANGE_DETECTION":
+        if session.latest_result and session.latest_result.get("task") in ("CHANGE_DETECTION", "AREA_MEASUREMENT"):
             cd_res = session.latest_result
             change_pixels = cd_res.get("change_pixels", 0)
             total_pixels = cd_res.get("total_pixels", 1)
@@ -269,6 +388,15 @@ class ToolOrchestrator:
 
             t1, t2 = session.get_pair()
             gsd = (t1.gsd_meters if t1 else None) or (t2.gsd_meters if t2 else None)
+
+            if not area_m and gsd and gsd > 0:
+                m2 = change_pixels * (gsd ** 2)
+                area_m = {
+                    "gsd_meters": gsd,
+                    "area_m2": round(m2, 2),
+                    "hectares": round(m2 / 10000.0, 3),
+                    "sq_km": round(m2 / 1000000.0, 4)
+                }
 
             return {
                 "status": "SUCCESS",
@@ -324,7 +452,7 @@ class ToolOrchestrator:
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "SINGLE_IMAGE_VQA",
-                "error_message": "Please upload a satellite image to answer visual questions."
+                "error_message": "Please mount a satellite observation in the Observation Dock to answer questions about surface features."
             }
         return self.vqa_specialist.answer_question(request.raw_query, obs)
 
@@ -339,7 +467,7 @@ class ToolOrchestrator:
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "SCENE_CAPTIONING",
-                "error_message": "Please upload a satellite image to generate a scene caption."
+                "error_message": "Please mount a satellite observation in the Observation Dock to generate a scene caption."
             }
         cap_res = self.vqa_specialist.generate_caption(obs)
         return {
@@ -361,9 +489,8 @@ class ToolOrchestrator:
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "VISUAL_GROUNDING",
-                "error_message": "Please upload a satellite image to localize geographic features."
+                "error_message": "Please mount a satellite observation in the Observation Dock to localize geographic features."
             }
-        # Check if there's a cached change mask to ground alterations
         change_mask = None
         if session.latest_result and "binary_mask" in session.latest_result:
             change_mask = session.latest_result["binary_mask"]

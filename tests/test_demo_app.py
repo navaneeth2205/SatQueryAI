@@ -2,7 +2,9 @@
 Integration tests for SatQuery AI Web Demo Application.
 
 Tests Flask routes:
-- GET / (HTML Analyst Dashboard)
+- GET / (HTML Analyst Landing Page)
+- GET /app (HTML Interactive EO Workstation)
+- GET /unknown (Aerospace 404 Error Page)
 - GET /api/catalog (Catalog metadata, preset queries, sample datasets)
 - POST /api/query (Interactive end-to-end routing and specialist execution)
 """
@@ -22,12 +24,33 @@ def client():
 
 
 def test_index_route(client):
-    """Test that the main dashboard HTML is served properly."""
+    """Test that the main landing page HTML is served properly."""
     res = client.get("/")
     assert res.status_code == 200
     html = res.get_data(as_text=True)
     assert "SatQuery AI" in html
     assert "Earth Observation Intelligence" in html
+
+
+def test_app_route(client):
+    """Test that the interactive EO workstation HTML is served on /app."""
+    res = client.get("/app")
+    assert res.status_code == 200
+    html = res.get_data(as_text=True)
+    assert "SatQuery AI" in html
+    assert "EO WORKSTATION" in html
+    assert "cdMethodSelect" in html
+    assert "lcModelSelect" in html
+
+
+def test_404_error_page(client):
+    """Test that unknown routes return 404 with custom aerospace template."""
+    res = client.get("/unknown")
+    assert res.status_code == 404
+    html = res.get_data(as_text=True)
+    assert "Orbital Trajectory Not Found" in html
+    assert "Telemetry Code 404" in html
+    assert "/app" in html
 
 
 def test_catalog_endpoint(client):
@@ -120,7 +143,6 @@ def test_query_endpoint_land_cover_sample(client):
     assert data["response"]["routed_task"] == "LAND_COVER_CLASSIFICATION"
     assert "detected_classes" in data["response"]["evidence"]
     assert "class_probabilities" in data["response"]["evidence"]
-
 
 
 def test_guard_banner_presence_in_html(client):

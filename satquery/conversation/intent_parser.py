@@ -2,7 +2,8 @@
 SatQuery AI v2.0 - Natural Language Question Interpretation Pipeline (Specialist 1).
 
 Converts ordinary natural language into structured AnalyticalRequest objects.
-Maintains context across follow-up turns, resolves spatial references, and handles ambiguity.
+Maintains context across follow-up turns, resolves spatial references, handles ambiguity,
+and distinguishes between educational concepts, analytical tasks, and follow-ups.
 """
 
 import re
@@ -14,31 +15,61 @@ from satquery.conversation.capabilities import CAPABILITY_REGISTRY, get_capabili
 from satquery.v2.specialists.router import TaskRouterV2
 
 
-# Directional patterns
+# Directional spatial patterns
 SPATIAL_PATTERNS = [
+    (r'\b(north-?east|top-?right)\b', SpatialSector.NORTH_EAST),
+    (r'\b(north-?west|top-?left)\b', SpatialSector.NORTH_WEST),
+    (r'\b(south-?east|bottom-?right)\b', SpatialSector.SOUTH_EAST),
+    (r'\b(south-?west|bottom-?left)\b', SpatialSector.SOUTH_WEST),
     (r'\b(north|northern|top|upper)\b', SpatialSector.NORTH),
     (r'\b(south|southern|bottom|lower)\b', SpatialSector.SOUTH),
     (r'\b(east|eastern|right)\b', SpatialSector.EAST),
     (r'\b(west|western|left)\b', SpatialSector.WEST),
     (r'\b(center|central|middle)\b', SpatialSector.CENTER),
-    (r'\b(north-?east|top-?right)\b', SpatialSector.NORTH_EAST),
-    (r'\b(north-?west|top-?left)\b', SpatialSector.NORTH_WEST),
-    (r'\b(south-?east|bottom-?right)\b', SpatialSector.SOUTH_EAST),
-    (r'\b(south-?west|bottom-?left)\b', SpatialSector.SOUTH_WEST),
+]
+
+# Educational remote-sensing concept patterns (independent of mounted image)
+EDUCATIONAL_PATTERNS = [
+    (r'\b(what is|explain|define|tell me about)\s+(ndvi|normalized difference vegetation index)\b|\bwhat does ndvi mean\b', "ndvi"),
+    (r'\b(what is|explain|define|tell me about)\s+(sar|synthetic aperture radar|radar imagery)\b|\bhow does sar work\b', "sar"),
+    (r'\b(difference between|compare)\s+(optical\s+(and|vs\.?)\s+(radar|sar)|(radar|sar)\s+(and|vs\.?)\s+optical)\b|\boptical vs radar\b', "optical_vs_sar"),
+    (r'\b(why|purpose of)\s+(compare|comparing)\s+(two|satellite)\s+images?\b|\bwhy\s+(do we\s+)?(compare|perform)\s+bitemporal\b|\bwhy bitemporal\b', "bitemporal_why"),
+    (r'\b(what is|explain|define)\s+(gsd|ground sampling distance|spatial resolution)\b|\bwhat does gsd mean\b', "gsd"),
+    (r'\b(what is|explain|define)\s+(false colou?r|false colou?r nir|color composite)\b', "false_color"),
+    (r'\b(what is|explain|define)\s+(co-?registration|image alignment)\b|\bwhy is co-?registration\b', "coregistration"),
+    (r'\b(what is|explain|define)\s+(scse|squeeze and excitation|attention mechanism)\b', "scse"),
+    (r'\b(what is|explain|define)\s+(backscatter|radar backscatter)\b|\bwhat does backscatter mean\b', "backscatter"),
+]
+
+# Contextual follow-up reasoning patterns (active when session has prior analytical results)
+FOLLOW_UP_REASONING_PATTERNS = [
+    (r'\b(why did (the system|you|it) identify this as a change|why is this (a )?change|why did that happen|why is (this|that) (marked|red)|cause of change)\b', "EXPLAIN_CHANGE_MECHANISM"),
+    (r'\b(explain (the )?(highlighted|red) region|what is the (highlighted|red) (region|area)|tell me about the (highlighted|red) (region|area)|what are the highlighted areas?)\b', "EXPLAIN_HIGHLIGHTED_REGION"),
+    (r'\b(explain (that )?in simpler words?|in simple terms?|simplify (that|this)?|plain english|for a beginner|for an ordinary person|simpler explanation)\b', "SIMPLIFY_EXPLANATION"),
+    (r'\b(how reliable|is this result reliable|is it reliable|how accurate|confidence of this result|can i trust this|reliability of this result)\b', "ASSESS_RELIABILITY"),
 ]
 
 # Measurement query patterns
 MEASUREMENT_PATTERNS = [
-    (r'\b(how much|how many|area|size|hectares?|acres?|square|sq km|km2|percentage|extent)\b', "area"),
-    (r'\b(count|number of clusters?|how many regions?)\b', "count"),
+    (r'\b(how much( total)? area|how many hectares?|acres?|square (meters?|km|kilometers?)|sq km|km2|extent of change|area of change)\b', "area"),
+    (r'\b(count|number of clusters?|how many regions?|cluster count)\b', "count"),
     (r'\b(dimensions?|resolution|bands?|channels?|metadata|pixel size)\b', "diagnostics")
 ]
 
-# Unsupported query markers
+# Unsupported query markers (truthful rejection with physical justifications)
 UNSUPPORTED_PATTERNS = [
-    (r'\b(3d|three dimensional|elevation|height of building|dsm|dtm)\b', "3D_ELEVATION_RECONSTRUCTION"),
-    (r'\b(person|people|car|cars|vehicle|vehicles|license plate|pedestrian)\b', "VEHICLE_PERSON_TRACKING"),
+    (r'\b(3d|three dimensional|elevation|height of building|dsm|dtm|mesh)\b', "3D_ELEVATION_RECONSTRUCTION"),
+    (r'\b(person|people|car|cars|vehicle|vehicles|license plate|pedestrian|traffic tracking)\b', "VEHICLE_PERSON_TRACKING"),
     (r'\b(weather|forecast|rain tomorrow|temperature|meteorolog)\b', "REALTIME_WEATHER_FORECASTING"),
+]
+
+# General image questions
+GENERAL_IMAGE_PATTERNS = [
+    (r'\b(what is visible|what do you see|what can you see|describe (this|the) (satellite )?image|describe (the )?scene|overview of (the|this) (image|scene)|summary of (the|this) image|caption the image)\b', "SCENE_CAPTIONING"),
+    (r'\b(is there vegetation|are there trees|is there forest|is vegetation present|vegetation in this region|do you see vegetation)\b', "VEGETATION_PRESENCE"),
+    (r'\b(is there water|can you identify water|are there water bodies|is water present|identify water bodies|do you see water)\b', "WATER_PRESENCE"),
+    (r'\b(are there buildings|is there urban|built-up|infrastructure present|city structures)\b', "URBAN_PRESENCE"),
+    (r'\b(what type of land cover|what land cover classes|what biomes|classify (the )?land cover|classify surface types)\b', "LAND_COVER_CLASSIFICATION"),
 ]
 
 
@@ -52,7 +83,9 @@ class IntentParser:
         q_lower = query.lower().strip()
         trace = [f"Interpreting query: \"{query}\""]
 
+        # ---------------------------------------------------------------------
         # 1. Check for Unsupported Capabilities First
+        # ---------------------------------------------------------------------
         for pattern, unsupp_task in UNSUPPORTED_PATTERNS:
             if re.search(pattern, q_lower):
                 trace.append(f"Detected query matching unsupported task specification: {unsupp_task}")
@@ -63,7 +96,25 @@ class IntentParser:
                     reasoning_trace=trace
                 )
 
-        # 2. Extract Spatial Sector if referenced
+        # ---------------------------------------------------------------------
+        # 2. Check for General Remote Sensing Educational Concepts
+        # ---------------------------------------------------------------------
+        for pattern, concept_key in EDUCATIONAL_PATTERNS:
+            if re.search(pattern, q_lower):
+                trace.append(f"Identified educational conceptual query regarding '{concept_key}'.")
+                return AnalyticalRequest(
+                    raw_query=query,
+                    task_id="EDUCATIONAL_CONCEPT",
+                    target_observation="single",
+                    requested_measurement=concept_key,
+                    is_follow_up=False,
+                    confidence=0.98,
+                    reasoning_trace=trace
+                )
+
+        # ---------------------------------------------------------------------
+        # 3. Extract Spatial Sector if referenced
+        # ---------------------------------------------------------------------
         detected_sector = SpatialSector.ALL
         for pattern, sector in SPATIAL_PATTERNS:
             if re.search(pattern, q_lower):
@@ -71,40 +122,127 @@ class IntentParser:
                 trace.append(f"Identified spatial sector restriction: {sector.value}")
                 break
 
-        # 3. Check for Follow-Up and Measurement References
+        # ---------------------------------------------------------------------
+        # 4. Check for Contextual Follow-Up Reasoning on Prior Results
+        # ---------------------------------------------------------------------
         has_prior_result = session.latest_result is not None
+        if has_prior_result:
+            for pattern, task_name in FOLLOW_UP_REASONING_PATTERNS:
+                if re.search(pattern, q_lower):
+                    trace.append(f"Identified contextual reasoning follow-up: {task_name}")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id=task_name,
+                        target_observation="previous_result",
+                        spatial_sector=detected_sector,
+                        is_follow_up=True,
+                        confidence=0.95,
+                        reasoning_trace=trace
+                    )
+
+        # ---------------------------------------------------------------------
+        # 5. Check for Measurement Queries (Area, Count, Diagnostics)
+        # ---------------------------------------------------------------------
         is_measurement_query = False
         measurement_type = None
-
         for pattern, m_type in MEASUREMENT_PATTERNS:
             if re.search(pattern, q_lower):
                 is_measurement_query = True
                 measurement_type = m_type
                 break
 
-        # Check if query is an explicit follow-up to previous analytical result
-        is_follow_up = False
-        follow_up_cues = ["why", "where", "how much", "what about", "and in the", "tell me more", "the change", "the classes", "that area", "this change"]
-        if has_prior_result and any(cue in q_lower for cue in follow_up_cues):
-            is_follow_up = True
-            trace.append("Detected contextual follow-up referencing previous turn results.")
+        if has_prior_result and (is_measurement_query or ("area" in q_lower or "hectare" in q_lower)):
+            trace.append("Routing to AREA_MEASUREMENT follow-up on existing verified analytical result.")
+            return AnalyticalRequest(
+                raw_query=query,
+                task_id="AREA_MEASUREMENT",
+                target_observation="previous_result",
+                spatial_sector=detected_sector,
+                requested_measurement="area",
+                is_follow_up=True,
+                confidence=0.95,
+                reasoning_trace=trace
+            )
 
-        # If user asks "How much area changed?" or "What changed in the north?"
-        if has_prior_result and ("change" in q_lower or is_measurement_query or detected_sector != SpatialSector.ALL):
-            prior_task = session.latest_result.get("task", "") or session.latest_result.get("source_task", "")
-            if prior_task in ("CHANGE_DETECTION", "AREA_MEASUREMENT"):
-                trace.append("Routing to CHANGE_DETECTION follow-up analysis on existing verified change mask.")
+        # ---------------------------------------------------------------------
+        # 6. Check for Spatial Sector Follow-Up (e.g. "What about the northern region?")
+        # ---------------------------------------------------------------------
+        if has_prior_result and detected_sector != SpatialSector.ALL:
+            follow_cues = ["what about", "how about", "what changed in", "and in the", "check the", "look at"]
+            if any(cue in q_lower for cue in follow_cues) or len(q_lower.split()) <= 4:
+                trace.append(f"Routing to CHANGE_DETECTION spatial follow-up for {detected_sector.value} sector.")
                 return AnalyticalRequest(
                     raw_query=query,
-                    task_id="AREA_MEASUREMENT" if measurement_type == "area" else "CHANGE_DETECTION",
+                    task_id="CHANGE_DETECTION",
                     target_observation="previous_result",
                     spatial_sector=detected_sector,
-                    requested_measurement=measurement_type,
                     is_follow_up=True,
+                    confidence=0.94,
                     reasoning_trace=trace
                 )
 
-        # 4. Check for Ambiguous Vague Queries Needing Clarification
+        # ---------------------------------------------------------------------
+        # 7. Check for General Image & Biophysical Queries
+        # ---------------------------------------------------------------------
+        for pattern, task_name in GENERAL_IMAGE_PATTERNS:
+            if re.search(pattern, q_lower):
+                if task_name == "SCENE_CAPTIONING":
+                    trace.append("Identified remote-sensing scene description query.")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id="SCENE_CAPTIONING",
+                        target_observation="single",
+                        spatial_sector=detected_sector,
+                        confidence=0.95,
+                        reasoning_trace=trace
+                    )
+                elif task_name == "VEGETATION_PRESENCE":
+                    trace.append("Identified single-image vegetation presence VQA query.")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id="SINGLE_IMAGE_VQA",
+                        target_observation="single",
+                        spatial_sector=detected_sector,
+                        requested_measurement="vegetation",
+                        confidence=0.93,
+                        reasoning_trace=trace
+                    )
+                elif task_name == "WATER_PRESENCE":
+                    trace.append("Identified single-image water presence VQA query.")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id="SINGLE_IMAGE_VQA",
+                        target_observation="single",
+                        spatial_sector=detected_sector,
+                        requested_measurement="water",
+                        confidence=0.93,
+                        reasoning_trace=trace
+                    )
+                elif task_name == "URBAN_PRESENCE":
+                    trace.append("Identified single-image urban presence VQA query.")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id="SINGLE_IMAGE_VQA",
+                        target_observation="single",
+                        spatial_sector=detected_sector,
+                        requested_measurement="urban",
+                        confidence=0.93,
+                        reasoning_trace=trace
+                    )
+                elif task_name == "LAND_COVER_CLASSIFICATION":
+                    trace.append("Identified land cover biome classification query.")
+                    return AnalyticalRequest(
+                        raw_query=query,
+                        task_id="LAND_COVER_CLASSIFICATION",
+                        target_observation="single",
+                        spatial_sector=detected_sector,
+                        confidence=0.95,
+                        reasoning_trace=trace
+                    )
+
+        # ---------------------------------------------------------------------
+        # 8. Check for Ambiguous Vague Queries Needing Clarification
+        # ---------------------------------------------------------------------
         ambiguous_cues = ["analyze this", "what is this", "tell me about it", "help", "inspect", "check this"]
         if q_lower in ambiguous_cues or len(q_lower.split()) <= 2:
             t1, t2 = session.get_pair()
@@ -129,7 +267,9 @@ class IntentParser:
                 reasoning_trace=trace
             )
 
-        # 5. Check for Visual Grounding Queries
+        # ---------------------------------------------------------------------
+        # 9. Check for Text-Guided Visual Grounding Queries
+        # ---------------------------------------------------------------------
         if re.search(r'\b(where is|locate|box|find the|show me where|pinpoint|bounding box)\b', q_lower):
             trace.append("Identified text-guided visual grounding query.")
             return AnalyticalRequest(
@@ -137,38 +277,31 @@ class IntentParser:
                 task_id="VISUAL_GROUNDING",
                 target_observation="single",
                 spatial_sector=detected_sector,
-                is_follow_up=is_follow_up,
+                is_follow_up=has_prior_result,
                 confidence=0.92,
                 reasoning_trace=trace
             )
 
-        # 6. Check for Scene Captioning Queries
-        if re.search(r'\b(caption|describe the scene|describe this image|summary of the image|scene description|overview of the image)\b', q_lower):
-            trace.append("Identified remote-sensing scene description/captioning query.")
+        # ---------------------------------------------------------------------
+        # 10. Check for Direct Bitemporal Change Detection Queries
+        # ---------------------------------------------------------------------
+        if re.search(r'\b(what changed|changes occurred|what has changed|detect change|surface change|find differences|difference between (these|the two))\b', q_lower):
+            trace.append("Identified bitemporal change detection query.")
+            t1, t2 = session.get_pair()
+            target_obs = "pair" if (t1 and t2) else "t1"
             return AnalyticalRequest(
                 raw_query=query,
-                task_id="SCENE_CAPTIONING",
-                target_observation="single",
+                task_id="CHANGE_DETECTION",
+                target_observation=target_obs,
                 spatial_sector=detected_sector,
-                is_follow_up=is_follow_up,
+                requested_measurement=measurement_type,
                 confidence=0.95,
                 reasoning_trace=trace
             )
 
-        # 7. Check for Single-Image VQA Factual Presence Queries
-        if re.search(r'\b(is there|are there|does this contain|do we see|presence of)\b', q_lower) and not any(w in q_lower for w in ["change", "different", "difference"]):
-            trace.append("Identified single-image factual presence VQA query.")
-            return AnalyticalRequest(
-                raw_query=query,
-                task_id="SINGLE_IMAGE_VQA",
-                target_observation="single",
-                spatial_sector=detected_sector,
-                is_follow_up=is_follow_up,
-                confidence=0.90,
-                reasoning_trace=trace
-            )
-
-        # 8. Route via v2.0 Intent Router
+        # ---------------------------------------------------------------------
+        # 11. Route via v2.0 Intent Router (Fallback for Unstructured Queries)
+        # ---------------------------------------------------------------------
         route = self.router.predict(query)
         task_str = route.task
         trace.append(f"v2.0 Intent Router assigned primary task '{task_str}' with {route.confidence*100:.1f}% confidence.")
@@ -186,7 +319,7 @@ class IntentParser:
             target_observation=target_obs,
             spatial_sector=detected_sector,
             requested_measurement=measurement_type,
-            is_follow_up=is_follow_up,
+            is_follow_up=has_prior_result,
             confidence=route.confidence,
             reasoning_trace=trace
         )

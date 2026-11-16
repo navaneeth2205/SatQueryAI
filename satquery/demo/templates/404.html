@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404: Orbital Trajectory Not Found — SatQuery AI</title>
+  
+  <!-- Professional Scientific & Geospatial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            space: {
+              950: '#080a0e',
+              900: '#0c0f15',
+              850: '#121720',
+              800: '#171e2a',
+              750: '#1e2736',
+              700: '#273347',
+              600: '#384863',
+              500: '#526585'
+            },
+            earth: {
+              300: '#f0ad73',
+              400: '#e08a4a',
+              500: '#c27838',
+              600: '#a75f25',
+              700: '#834617'
+            },
+            spectral: {
+              400: '#34d399',
+              500: '#10b981'
+            },
+            hydro: {
+              400: '#38bdf8',
+              500: '#0284c7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #0c0f15;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .eo-grid-backdrop {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+    .radar-pulse {
+      position: relative;
+    }
+    .radar-pulse::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140px;
+      height: 140px;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px solid rgba(194, 120, 56, 0.4);
+      animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes ping {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="eo-grid-backdrop selection:bg-earth-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 🛰️ HEADER                                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-space-900/90 backdrop-blur-md border-b border-space-750 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-space-850 border border-space-700 flex items-center justify-center p-1.5 shadow-md group-hover:border-earth-500/50 transition-colors">
+          <svg class="w-full h-full" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-25 20 20)" stroke="#526585" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.6"/>
+            <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(35 20 20)" stroke="#526585" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+            <polygon points="20,7 31,13.5 31,26.5 20,33 9,26.5 9,13.5" fill="#121720" stroke="#273347" stroke-width="1.4"/>
+            <path d="M20,8 L20,32 L10,26 L10,14 Z" fill="#c27838" fill-opacity="0.22" stroke="#c27838" stroke-width="1.2"/>
+            <path d="M20,8 L20,32 L30,26 L30,14 Z" fill="#0284c7" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="3" fill="#f1f5f9"/>
+            <circle cx="20" cy="20" r="1.2" fill="#080a0e"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-base">SatQuery AI</span>
+          <span class="text-xs text-space-500 ml-2 font-mono">EO PLATFORM</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3 text-xs font-semibold">
+        <a href="/" class="text-space-400 hover:text-white px-3 py-1.5 rounded-lg transition-colors">Overview</a>
+        <a href="/app" class="px-4 py-1.5 rounded-xl bg-earth-500 hover:bg-earth-400 text-white font-bold transition-all shadow-md">
+          Launch Workspace &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 🛰️ 404 CONTENT CONTAINER                                              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-16 sm:py-24 flex flex-col items-center justify-center text-center">
+    
+    <!-- Aerospace Radar Anomaly HUD -->
+    <div class="radar-pulse mb-8">
+      <div class="w-28 h-28 rounded-full bg-space-850 border border-earth-500/40 flex items-center justify-center relative shadow-2xl">
+        <svg class="w-12 h-12 text-earth-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Error Label & Title -->
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-earth-500/10 border border-earth-500/30 text-earth-400 font-mono text-xs font-bold uppercase tracking-wider mb-4">
+      <span class="w-2 h-2 rounded-full bg-earth-400"></span>
+      Telemetry Code 404 &bull; Trajectory Miss
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
+      Orbital Trajectory Not Found
+    </h1>
+
+    <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed mb-6">
+      The requested observation path does not correspond to an active operational flight plan. The focal-plane aperture returned null imagery coordinates.
+    </p>
+
+    <!-- Path Pill -->
+    <div class="p-3 bg-space-850 border border-space-750 rounded-xl font-mono text-xs text-space-400 mb-8 inline-flex items-center gap-3">
+      <span class="text-space-500">REQUESTED ENDPOINT:</span>
+      <span class="text-earth-400 font-semibold">{{ request.path if request else '/unknown' }}</span>
+      <span class="px-2 py-0.5 rounded bg-space-800 text-[10px] text-space-500 border border-space-700">HTTP 404</span>
+    </div>
+
+    <!-- Call to Actions -->
+    <div class="flex flex-col sm:flex-row items-center gap-3">
+      <a href="/app"
+        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-earth-500 hover:bg-earth-400 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+        <span>Open Analyst Workspace</span>
+      </a>
+
+      <a href="/"
+        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-space-850 hover:bg-space-800 text-slate-300 hover:text-white border border-space-750 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-space-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>Return to Platform Overview</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 🛰️ FOOTER                                                            -->
+  <!-- ===================================================================== -->
+  <footer class="mt-auto border-t border-space-750 bg-space-950 px-4 py-6 text-xs font-mono text-space-500 text-center">
+    <div class="max-w-7xl mx-auto">
+      SatQuery AI &bull; Earth Observation Intelligence Platform &bull; Problem Statement SIH26167 (ISRO)
+    </div>
+  </footer>
+
+</body>
+</html>
