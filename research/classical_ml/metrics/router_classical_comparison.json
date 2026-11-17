@@ -1,0 +1,94 @@
+{
+  "R0_Baseline_LogisticRegression": {
+    "cv_5fold_macro_f1": 0.7513,
+    "val_accuracy": 0.875,
+    "val_macro_f1": 0.8706,
+    "full_accuracy": 0.9576,
+    "full_macro_f1": 0.9575,
+    "duration_sec": 1.363
+  },
+  "R1_LinearSVC_PlattCalibrated_FeatureUnion": {
+    "cv_5fold_macro_f1": 0.7977,
+    "val_accuracy": 0.9286,
+    "val_macro_f1": 0.9265,
+    "full_accuracy": 0.9758,
+    "full_macro_f1": 0.9757,
+    "duration_sec": 3.375
+  },
+  "R2_ComplementNB_Calibrated": {
+    "cv_5fold_macro_f1": 0.7724,
+    "val_accuracy": 0.9107,
+    "val_macro_f1": 0.9089,
+    "full_accuracy": 0.9697,
+    "full_macro_f1": 0.9698,
+    "duration_sec": 1.925
+  },
+  "R3_ElasticNet_LogLoss_SGD": {
+    "cv_5fold_macro_f1": 0.778,
+    "val_accuracy": 0.8929,
+    "val_macro_f1": 0.8899,
+    "full_accuracy": 0.9636,
+    "full_macro_f1": 0.9637,
+    "duration_sec": 2.46
+  },
+  "Router_DecisionTree": {
+    "cv_5fold_macro_f1": 0.5649,
+    "val_accuracy": 0.5536,
+    "val_macro_f1": 0.5602,
+    "val_weighted_f1": 0.5596,
+    "full_accuracy": 0.8165,
+    "full_macro_f1": 0.8176,
+    "duration_sec": 0.0175,
+    "latency_ms_per_query": 0.082,
+    "peak_ram_mb": 164.82,
+    "per_class_val_f1": {
+      "CHANGE_DETECTION": 0.4286,
+      "CHANGE_VQA": 0.5,
+      "LAND_COVER_CLASSIFICATION": 0.4615,
+      "OPTICAL_SAR_FUSION": 0.9333,
+      "SCENE_CAPTIONING": 0.3,
+      "SINGLE_IMAGE_VQA": 0.6316,
+      "VISUAL_GROUNDING": 0.6667
+    }
+  },
+  "Router_KNN": {
+    "cv_5fold_macro_f1": 0.7486,
+    "val_accuracy": 0.875,
+    "val_macro_f1": 0.8732,
+    "val_weighted_f1": 0.8717,
+    "full_accuracy": 1.0,
+    "full_macro_f1": 1.0,
+    "duration_sec": 0.0264,
+    "latency_ms_per_query": 0.284,
+    "peak_ram_mb": 165.28,
+    "per_class_val_f1": {
+      "CHANGE_DETECTION": 0.8421,
+      "CHANGE_VQA": 0.8333,
+      "LAND_COVER_CLASSIFICATION": 0.75,
+      "OPTICAL_SAR_FUSION": 1.0,
+      "SCENE_CAPTIONING": 0.8571,
+      "SINGLE_IMAGE_VQA": 0.8889,
+      "VISUAL_GROUNDING": 0.9412
+    }
+  },
+  "Router_RandomForest": {
+    "cv_5fold_macro_f1": 0.6861,
+    "val_accuracy": 0.8393,
+    "val_macro_f1": 0.841,
+    "val_weighted_f1": 0.8409,
+    "full_accuracy": 1.0,
+    "full_macro_f1": 1.0,
+    "duration_sec": 0.4216,
+    "latency_ms_per_query": 1.241,
+    "peak_ram_mb": 169.85,
+    "per_class_val_f1": {
+      "CHANGE_DETECTION": 0.8421,
+      "CHANGE_VQA": 0.8333,
+      "LAND_COVER_CLASSIFICATION": 0.8235,
+      "OPTICAL_SAR_FUSION": 1.0,
+      "SCENE_CAPTIONING": 0.7692,
+      "SINGLE_IMAGE_VQA": 0.7619,
+      "VISUAL_GROUNDING": 0.8571
+    }
+  }
+}

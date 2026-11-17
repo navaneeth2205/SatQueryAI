@@ -1,0 +1,5 @@
+Model,Test_Supported_Accuracy,Test_Supported_Macro_F1,Test_Supported_Weighted_F1,Low_Confidence_Rejection_Rate_on_Unsupported
+R1_LinearSVC_Champion,0.6613,0.2553,0.7627,0.6316
+Router_KNN,0.5484,0.2179,0.6538,0.6053
+Router_RandomForest,0.4839,0.204,0.4986,0.9211
+Router_DecisionTree,0.2258,0.1194,0.349,0.5

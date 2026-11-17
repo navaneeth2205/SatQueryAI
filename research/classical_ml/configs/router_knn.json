@@ -1,0 +1,14 @@
+{
+  "model_family": "KNeighborsClassifier",
+  "task": "TASK_INTENT_ROUTER",
+  "vectorizer": {
+    "ngram_range": [1, 2],
+    "max_features": 1500,
+    "sublinear_tf": true
+  },
+  "classifier": {
+    "n_neighbors": 5,
+    "weights": "distance",
+    "metric": "cosine"
+  }
+}

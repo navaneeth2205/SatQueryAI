@@ -1,0 +1,4 @@
+Router Architecture,Supported Accuracy (N=62),Supported Weighted F1,Supported Macro F1,Unsupported Rejection (<0.45),Mean Unsupported Max Prob
+Baseline R1 (LinearSVC TF-IDF),66.13,76.27,25.53,23.68,0.5919
+Candidate MiniLM-L6-v2 Head,70.97,82.16,23.52,47.37,0.5197
+Calibrated Hybrid (alpha=0.5),69.35,81.1,27.06,47.37,0.5217

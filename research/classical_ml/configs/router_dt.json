@@ -1,0 +1,16 @@
+{
+  "model_family": "DecisionTree",
+  "task": "TASK_INTENT_ROUTER",
+  "vectorizer": {
+    "ngram_range": [1, 2],
+    "max_features": 1500,
+    "sublinear_tf": true
+  },
+  "classifier": {
+    "max_depth": 10,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "criterion": "gini",
+    "random_state": 42
+  }
+}

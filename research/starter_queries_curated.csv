@@ -1,0 +1,271 @@
+query,task,input_type,split
+What type of land cover is visible in this satellite patch?,LAND_COVER_CLASSIFICATION,single_image,train
+Classify the surface terrain and vegetation cover.,LAND_COVER_CLASSIFICATION,single_image,train
+Identify whether this region contains arable land or forest.,LAND_COVER_CLASSIFICATION,single_image,train
+What are the dominant land categories present?,LAND_COVER_CLASSIFICATION,single_image,train
+"Determine if this is an urban area, pasture, or wetland.",LAND_COVER_CLASSIFICATION,single_image,train
+Is there industrial or commercial infrastructure here?,LAND_COVER_CLASSIFICATION,single_image,train
+Predict the land-use classes for this Sentinel observation.,LAND_COVER_CLASSIFICATION,single_image,train
+Identify the land-cover distribution in this tile.,LAND_COVER_CLASSIFICATION,single_image,train
+Does this scene show coniferous forest or broad-leaved trees?,LAND_COVER_CLASSIFICATION,single_image,train
+How many distinct water bodies are visible in this scene?,SINGLE_IMAGE_VQA,single_image,train
+Is there a river or reservoir present in the southern portion?,SINGLE_IMAGE_VQA,single_image,train
+What color is the lake water in the center?,SINGLE_IMAGE_VQA,single_image,train
+Are there residential buildings near the highway?,SINGLE_IMAGE_VQA,single_image,train
+Is the airport runway paved or unpaved?,SINGLE_IMAGE_VQA,single_image,train
+What is the approximate size of the largest agricultural parcel?,SINGLE_IMAGE_VQA,single_image,train
+Is there any snow or cloud cover visible in this image?,SINGLE_IMAGE_VQA,single_image,train
+Does this region appear densely populated or rural?,SINGLE_IMAGE_VQA,single_image,train
+Are there ships docked along the coastline?,SINGLE_IMAGE_VQA,single_image,train
+Generate a descriptive summary of this satellite scene.,SCENE_CAPTIONING,single_image,train
+Describe the geographical landscape shown in this image.,SCENE_CAPTIONING,single_image,train
+Provide a detailed textual caption for this Earth observation.,SCENE_CAPTIONING,single_image,train
+"Summarize the topography, water systems, and infrastructure.",SCENE_CAPTIONING,single_image,train
+Give me a natural-language description of this remote-sensing tile.,SCENE_CAPTIONING,single_image,train
+Describe the overall scene and surrounding terrain.,SCENE_CAPTIONING,single_image,train
+Explain what can be seen from an overhead perspective here.,SCENE_CAPTIONING,single_image,train
+Locate the reservoir and highlight its boundary with a mask.,VISUAL_GROUNDING,single_image,train
+Find the industrial buildings and return their bounding boxes.,VISUAL_GROUNDING,single_image,train
+Where is the agricultural parcel situated in this tile?,VISUAL_GROUNDING,single_image,train
+Ground the river channel and trace its contour.,VISUAL_GROUNDING,single_image,train
+Pinpoint the exact location of the deforestation patch.,VISUAL_GROUNDING,single_image,train
+Where are the solar panel arrays located?,VISUAL_GROUNDING,single_image,train
+Highlight the airport terminal on the satellite view.,VISUAL_GROUNDING,single_image,train
+What changed in this area between 2024 and 2026?,CHANGE_DETECTION,temporal_pair,train
+Detect land-cover modifications between these two acquisition dates.,CHANGE_DETECTION,temporal_pair,train
+Has urban expansion occurred between time T1 and T2?,CHANGE_DETECTION,temporal_pair,train
+Highlight areas of deforestation between the historical and recent passes.,CHANGE_DETECTION,temporal_pair,train
+Produce a binary change map between image 1 and image 2.,CHANGE_DETECTION,temporal_pair,train
+Compare both temporal observations and detect surface alterations.,CHANGE_DETECTION,temporal_pair,train
+Delineate water body boundary expansion and recession between dates.,CHANGE_DETECTION,temporal_pair,train
+Identify newly constructed infrastructure since the baseline image.,CHANGE_DETECTION,temporal_pair,train
+Did the lake surface area shrink between the two dates?,CHANGE_VQA,temporal_pair,train
+How much has urban construction grown compared to the previous year?,CHANGE_VQA,temporal_pair,train
+Why does the vegetation index appear lower in the second image?,CHANGE_VQA,temporal_pair,train
+Has the river channel shifted between T1 and T2?,CHANGE_VQA,temporal_pair,train
+What caused the significant reflectance drop in the agricultural zone?,CHANGE_VQA,temporal_pair,train
+Was the newly cleared land converted into residential or industrial use?,CHANGE_VQA,temporal_pair,train
+Compare radar backscatter and optical reflectance for this scene.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Combine Sentinel-1 SAR and Sentinel-2 optical data for soil analysis.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Analyze surface roughness using radar alongside optical vegetation indices.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Fuse optical bands with VV/VH radar polarization channels.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Can we penetrate through the cloud cover using the SAR image?,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Jointly reason over optical multispectral and radar backscatter.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Cross-examine the Sentinel-1 and Sentinel-2 observations.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+What are the land surface types present across this observation?,LAND_COVER_CLASSIFICATION,single_image,train
+"Identify whether this tile contains mixed forest, water bodies, or urban land.",LAND_COVER_CLASSIFICATION,single_image,train
+Predict CORINE land cover categories for this multimodal patch.,LAND_COVER_CLASSIFICATION,single_image,train
+"Is this satellite patch dominated by pastures, cropland, or natural vegetation?",LAND_COVER_CLASSIFICATION,single_image,train
+Classify the multi-label land use classes for this Sentinel tile.,LAND_COVER_CLASSIFICATION,single_image,train
+Determine if industrial commercial zones or agricultural fields are present.,LAND_COVER_CLASSIFICATION,single_image,train
+Perform multi-label land cover classification on this observation.,LAND_COVER_CLASSIFICATION,single_image,train
+Assess the distribution of terrestrial land-cover categories in this scene.,LAND_COVER_CLASSIFICATION,single_image,train
+Perform binary change detection between observation T1 and observation T2.,CHANGE_DETECTION,temporal_pair,train
+Compute the pixel-level difference map between the baseline and subsequent passes.,CHANGE_DETECTION,temporal_pair,train
+Generate a surface alteration mask comparing these two satellite acquisitions.,CHANGE_DETECTION,temporal_pair,train
+Where have physical surface modifications occurred between the two dates?,CHANGE_DETECTION,temporal_pair,train
+Identify all altered pixels across this bi-temporal pair.,CHANGE_DETECTION,temporal_pair,train
+Highlight areas of construction or clearing between T1 and T2.,CHANGE_DETECTION,temporal_pair,train
+Run change vector analysis to detect altered ground features.,CHANGE_DETECTION,temporal_pair,train
+Determine which areas experienced surface changes between the two passes.,CHANGE_DETECTION,temporal_pair,train
+Why did the forest canopy density decrease between the two dates?,CHANGE_VQA,temporal_pair,train
+How much has the urban footprint expanded compared to the baseline observation?,CHANGE_VQA,temporal_pair,train
+Did the water level in the reservoir rise or drop between T1 and T2?,CHANGE_VQA,temporal_pair,train
+What was the primary driver of change observed in this agricultural parcel?,CHANGE_VQA,temporal_pair,train
+Explain why the vegetative vigor decreased between the two passes.,CHANGE_VQA,temporal_pair,train
+How significantly has new residential construction increased over the time interval?,CHANGE_VQA,temporal_pair,train
+What caused the altered spectral signature in the southern sector?,CHANGE_VQA,temporal_pair,train
+Quantify the reduction in green vegetation cover between the two years.,CHANGE_VQA,temporal_pair,train
+What color is the industrial roof structure in the upper quadrant?,SINGLE_IMAGE_VQA,single_image,train
+How many storage tanks are visible in the chemical facility?,SINGLE_IMAGE_VQA,single_image,train
+Is there an unpaved road traversing the agricultural fields?,SINGLE_IMAGE_VQA,single_image,train
+Are solar panels installed on the rooftops in this urban sector?,SINGLE_IMAGE_VQA,single_image,train
+What type of vessel is docked at the harbor?,SINGLE_IMAGE_VQA,single_image,train
+Is the center reservoir filled with sediment or clear water?,SINGLE_IMAGE_VQA,single_image,train
+How many airplanes are parked on the tarmac?,SINGLE_IMAGE_VQA,single_image,train
+Does this image show any evidence of active flooding?,SINGLE_IMAGE_VQA,single_image,train
+Generate a comprehensive natural language description of this remote sensing scene.,SCENE_CAPTIONING,single_image,train
+"Provide a descriptive overview of the landscape, terrain, and built infrastructure.",SCENE_CAPTIONING,single_image,train
+Summarize the visual content of this satellite image into a descriptive paragraph.,SCENE_CAPTIONING,single_image,train
+"Describe the spatial layout of water bodies, forests, and residential zones.",SCENE_CAPTIONING,single_image,train
+Write an informative caption characterizing this overhead satellite view.,SCENE_CAPTIONING,single_image,train
+Describe the geographical features and settlement patterns visible here.,SCENE_CAPTIONING,single_image,train
+Produce an analytical summary of the terrain and environment shown in this image.,SCENE_CAPTIONING,single_image,train
+Provide a structured textual overview of the visible Earth observation features.,SCENE_CAPTIONING,single_image,train
+Locate the water reservoir and return its bounding box coordinates.,VISUAL_GROUNDING,single_image,train
+Ground the runway strip and outline its spatial boundary.,VISUAL_GROUNDING,single_image,train
+Pinpoint where the bridge spans the river on this satellite view.,VISUAL_GROUNDING,single_image,train
+Return the bounding polygon for the solar power installation.,VISUAL_GROUNDING,single_image,train
+Where is the golf course located in this aerial scene? Highlight it.,VISUAL_GROUNDING,single_image,train
+Find the cluster of shipping containers and localize their perimeter.,VISUAL_GROUNDING,single_image,train
+Locate the athletic stadium and highlight its bounding box.,VISUAL_GROUNDING,single_image,train
+Ground the patch of clear-cut deforestation and mark its contour.,VISUAL_GROUNDING,single_image,train
+Fuse Sentinel-1 SAR backscatter with Sentinel-2 optical reflectance.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Combine radar polarization channels and multispectral optical bands for surface analysis.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Use SAR backscatter to penetrate cloud cover and augment optical observations.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Cross-reference dual-pol radar intensities with optical spectral indices.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Perform joint optical-radar multimodal analysis on this co-registered patch.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Fuse VV/VH polarimetric data with optical bands to estimate soil moisture.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Integrate SAR texture with optical surface reflectance for flood mapping.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Analyze cross-modal SAR backscatter and optical spectral signatures jointly.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Classify multi-spectral land cover categories according to the CORINE taxonomy.,LAND_COVER_CLASSIFICATION,single_image,train
+"Identify continuous and discontinuous urban fabric, commercial units, and transport networks.",LAND_COVER_CLASSIFICATION,single_image,train
+"Determine the spatial distribution of broad-leaved forest, coniferous woodland, and transitional scrub.",LAND_COVER_CLASSIFICATION,single_image,train
+"Classify agricultural parcels, permanently irrigated arable land, and fruit orchards.",LAND_COVER_CLASSIFICATION,single_image,train
+"Estimate the presence of natural grassland, moors, heathland, and peatbogs across this tile.",LAND_COVER_CLASSIFICATION,single_image,train
+"Detect inland wetlands, marshes, salt plains, and coastal lagoons in this scene.",LAND_COVER_CLASSIFICATION,single_image,train
+Predict EuroSAT multi-class surface categories for this satellite observation.,LAND_COVER_CLASSIFICATION,single_image,train
+"Identify water courses, estuaries, marine inlets, and coastal waters in this footprint.",LAND_COVER_CLASSIFICATION,single_image,train
+Classify complex cultivation patterns and agricultural agro-forestry areas.,LAND_COVER_CLASSIFICATION,single_image,train
+"Categorize land surface into artificial surfaces, agricultural areas, and natural vegetation.",LAND_COVER_CLASSIFICATION,single_image,train
+Map heterogeneous agricultural zones and permanent crops across this Sentinel scene.,LAND_COVER_CLASSIFICATION,single_image,train
+"Detect industrial, commercial, and public transport infrastructure across the landscape.",LAND_COVER_CLASSIFICATION,single_image,train
+Classify vegetative biome coverage and identify inland water bodies.,LAND_COVER_CLASSIFICATION,single_image,train
+"Predict land cover classes across pastureland, mineral extraction sites, and wetlands.",LAND_COVER_CLASSIFICATION,single_image,train
+Determine the predominant biophysical land cover types present in this patch.,LAND_COVER_CLASSIFICATION,single_image,train
+Perform bi-temporal change detection between pre-event and post-event satellite passes.,CHANGE_DETECTION,temporal_pair,train
+Generate a binary change mask highlighting newly constructed buildings and infrastructure.,CHANGE_DETECTION,temporal_pair,train
+Detect parcels where agricultural land or natural vegetation was replaced by urban sprawl.,CHANGE_DETECTION,temporal_pair,train
+Compute multi-temporal surface difference map to map regional deforestation over time.,CHANGE_DETECTION,temporal_pair,train
+Identify structural modifications and road expansion between the two observation dates.,CHANGE_DETECTION,temporal_pair,train
+Measure pixel-level surface alterations across the dual-pass bi-temporal acquisition.,CHANGE_DETECTION,temporal_pair,train
+Highlight parcel modifications and land conversion between historical and recent passes.,CHANGE_DETECTION,temporal_pair,train
+Perform bi-temporal spectral differencing to identify newly erected commercial warehouses.,CHANGE_DETECTION,temporal_pair,train
+Detect shoreline retreat and coastal land loss between the multi-year acquisitions.,CHANGE_DETECTION,temporal_pair,train
+Generate an urban growth change map comparing the baseline pass to current imagery.,CHANGE_DETECTION,temporal_pair,train
+Map vegetation loss and wildfire burn scars by differencing the temporal pair.,CHANGE_DETECTION,temporal_pair,train
+Identify all newly cleared ground parcels between observation T1 and observation T2.,CHANGE_DETECTION,temporal_pair,train
+Perform automated bi-temporal surface change delineation across this region.,CHANGE_DETECTION,temporal_pair,train
+Delineate areas of new residential sprawl and transport corridor expansion over time.,CHANGE_DETECTION,temporal_pair,train
+Produce an altered surface indicator highlighting modifications between satellite passes.,CHANGE_DETECTION,temporal_pair,train
+Did residential building density increase or decrease between the two passes?,CHANGE_VQA,temporal_pair,train
+How many hectares of forest canopy were cleared between the historical and recent passes?,CHANGE_VQA,temporal_pair,train
+What were the primary environmental drivers behind the vegetation index decrease?,CHANGE_VQA,temporal_pair,train
+Has the river contour altered its course between the pre-flood and post-flood images?,CHANGE_VQA,temporal_pair,train
+Explain the visible surface modifications between acquisition time 1 and time 2.,CHANGE_VQA,temporal_pair,train
+Were the industrial facilities rebuilt or abandoned following the flood event?,CHANGE_VQA,temporal_pair,train
+How significantly did the agricultural parcel boundaries contract between dates?,CHANGE_VQA,temporal_pair,train
+Did the reservoir water level rise or recede compared to the earlier observation?,CHANGE_VQA,temporal_pair,train
+Why did the built-up footprint expand so rapidly toward the eastern highway?,CHANGE_VQA,temporal_pair,train
+What type of vegetation replacement occurred between the two temporal observations?,CHANGE_VQA,temporal_pair,train
+Can you explain what caused the reflectance shift in the northern quadrant?,CHANGE_VQA,temporal_pair,train
+Did the industrial storage capacity expand between the historical baseline and today?,CHANGE_VQA,temporal_pair,train
+How much vegetative canopy degradation is visible across the temporal sequence?,CHANGE_VQA,temporal_pair,train
+What was the dominant driver of landscape alteration observed between passes?,CHANGE_VQA,temporal_pair,train
+Has the coastline receded inland since the baseline satellite observation?,CHANGE_VQA,temporal_pair,train
+Perform multimodal feature fusion combining Sentinel-1 SAR and Sentinel-2 optical data.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Integrate radar backscatter intensity with optical NDVI for all-weather surface analysis.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Fuse dual-polarization C-band radar with multispectral optical reflectance signatures.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Perform cross-sensor joint decomposition across optical and radar Earth observations.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Jointly analyze optical spectral indices and SAR roughness signatures across this scene.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Fuse SAR microwave backscatter with optical visible bands for cloudy scene terrain mapping.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Integrate polarimetric radar textures with multispectral bands for soil moisture estimation.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Cross-correlate Sentinel-1 VV/VH intensities with Sentinel-2 surface reflectance.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Execute joint radar-optical multimodal feature extraction on this co-registered footprint.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Combine synthetic aperture radar backscatter with optical multispectral imaging.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Perform cross-modal optical and radar data fusion for terrain classification under clouds.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Integrate radar coherence measurements with optical reflectance bands for surface mapping.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Fuse Sentinel-1 SAR interferometric data with Sentinel-2 optical bands.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Extract complementary structural and spectral features from combined radar and optical data.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Perform joint microwave and optical remote sensing inference on this paired observation.,OPTICAL_SAR_FUSION,optical_sar_pair,train
+Provide a comprehensive scene description of the landscape and human infrastructure.,SCENE_CAPTIONING,single_image,train
+Generate an informative natural-language summary describing land use patterns in this image.,SCENE_CAPTIONING,single_image,train
+Write a detailed descriptive caption characterizing the spatial layout of this satellite scene.,SCENE_CAPTIONING,single_image,train
+"Summarize the visible terrain morphology, water bodies, and vegetation types.",SCENE_CAPTIONING,single_image,train
+Describe the environmental and geographic features visible across this satellite tile.,SCENE_CAPTIONING,single_image,train
+Generate a structured paragraph characterizing the distribution of natural and built biomes.,SCENE_CAPTIONING,single_image,train
+Describe the overarching landscape context and terrain characteristics from an overhead view.,SCENE_CAPTIONING,single_image,train
+Produce an analytical textual description of the Earth observation imagery shown here.,SCENE_CAPTIONING,single_image,train
+"Summarize the spatial configuration of agricultural parcels, woodlands, and urban settlements.",SCENE_CAPTIONING,single_image,train
+Write a detailed remote sensing caption explaining the visible surface features.,SCENE_CAPTIONING,single_image,train
+Provide an objective description of the land cover composition and geographic layout.,SCENE_CAPTIONING,single_image,train
+"Characterize the landscape patterns, waterways, and settlement infrastructure in words.",SCENE_CAPTIONING,single_image,train
+Draft a descriptive narrative summarizing the Earth observation features in this scene.,SCENE_CAPTIONING,single_image,train
+Describe the environmental composition and terrain distribution captured in this tile.,SCENE_CAPTIONING,single_image,train
+"Provide a comprehensive overview detailing terrain, vegetation, and built structures.",SCENE_CAPTIONING,single_image,train
+How many circular storage tanks are located within the industrial complex?,SINGLE_IMAGE_VQA,single_image,train
+Is there an active commercial airfield with paved runways in this scene?,SINGLE_IMAGE_VQA,single_image,train
+What is the primary color and construction material of the warehouse roofs?,SINGLE_IMAGE_VQA,single_image,train
+Are there solar photovoltaic arrays installed in the agricultural parcel?,SINGLE_IMAGE_VQA,single_image,train
+How many maritime cargo vessels are docked at the harbor quays?,SINGLE_IMAGE_VQA,single_image,train
+Does this satellite tile contain a sports stadium or athletic field?,SINGLE_IMAGE_VQA,single_image,train
+Is there evidence of agricultural greenhouse structures in the southern sector?,SINGLE_IMAGE_VQA,single_image,train
+What type of water body is located adjacent to the urban center?,SINGLE_IMAGE_VQA,single_image,train
+Are there high-voltage transmission towers visible traversing the terrain?,SINGLE_IMAGE_VQA,single_image,train
+Is the bridge in the center constructed of concrete or steel trusses?,SINGLE_IMAGE_VQA,single_image,train
+How many commercial aircraft are parked along the airport apron?,SINGLE_IMAGE_VQA,single_image,train
+Does this agricultural landscape show center-pivot circular irrigation systems?,SINGLE_IMAGE_VQA,single_image,train
+What is the approximate count of industrial warehouses in the northern zone?,SINGLE_IMAGE_VQA,single_image,train
+Is there any snowpack or glacier cover visible on the mountain slopes?,SINGLE_IMAGE_VQA,single_image,train
+Are there residential neighborhoods bordering the forested area?,SINGLE_IMAGE_VQA,single_image,train
+Localize the solar energy farm and return its bounding box coordinates.,VISUAL_GROUNDING,single_image,train
+Segment and outline the exact polygon contour of the athletic stadium.,VISUAL_GROUNDING,single_image,train
+Find the baseball diamond and generate its bounding box coordinates.,VISUAL_GROUNDING,single_image,train
+Highlight the boundaries of the wastewater treatment facility with a mask.,VISUAL_GROUNDING,single_image,train
+Pinpoint the spatial coordinates of the container shipping terminal.,VISUAL_GROUNDING,single_image,train
+Locate the runway intersection on the airport airfield and return its bounding box.,VISUAL_GROUNDING,single_image,train
+Trace the spatial perimeter of the golf course fairway in this scene.,VISUAL_GROUNDING,single_image,train
+Ground the industrial fuel storage tanks and mark their pixel bounding boxes.,VISUAL_GROUNDING,single_image,train
+Localize the railway freight depot and delineate its spatial boundary.,VISUAL_GROUNDING,single_image,train
+Find the bridge structure crossing the waterway and highlight its bounding box.,VISUAL_GROUNDING,single_image,train
+Outline the polygon contour of the electrical substation in the eastern sector.,VISUAL_GROUNDING,single_image,train
+Locate the commercial aircraft parked on the terminal apron with bounding boxes.,VISUAL_GROUNDING,single_image,train
+Pinpoint the coordinates of the circular water treatment clarifier.,VISUAL_GROUNDING,single_image,train
+Ground the solar panel installation and return its spatial polygon mask.,VISUAL_GROUNDING,single_image,train
+Segment the port harbor breakwater and highlight its geometric contour.,VISUAL_GROUNDING,single_image,train
+Classify all surface types detected in this scene.,LAND_COVER_CLASSIFICATION,single_image,val
+What land-cover classes are present in this satellite image?,LAND_COVER_CLASSIFICATION,single_image,val
+Detect the primary surface types across this patch.,LAND_COVER_CLASSIFICATION,single_image,val
+Are there water bodies or arable fields visible?,LAND_COVER_CLASSIFICATION,single_image,val
+Is the water reservoir full or dry in this image?,SINGLE_IMAGE_VQA,single_image,val
+How many bridges cross the river in this satellite image?,SINGLE_IMAGE_VQA,single_image,val
+Is there dense vegetation surrounding the lake?,SINGLE_IMAGE_VQA,single_image,val
+Summarize what is happening in this aerial perspective.,SCENE_CAPTIONING,single_image,val
+Describe the layout of urban fabric and natural land.,SCENE_CAPTIONING,single_image,val
+Write a concise overview caption for this Sentinel image.,SCENE_CAPTIONING,single_image,val
+Where is the water body in this image?,VISUAL_GROUNDING,single_image,val
+Locate the urban cluster and provide the bounding polygon.,VISUAL_GROUNDING,single_image,val
+Show me the exact region where wetlands are detected.,VISUAL_GROUNDING,single_image,val
+Map all vegetation loss between the before and after satellite passes.,CHANGE_DETECTION,temporal_pair,val
+Detect all land modifications between 2017 and 2021.,CHANGE_DETECTION,temporal_pair,val
+Compare these two satellite images and highlight what changed.,CHANGE_DETECTION,temporal_pair,val
+Explain the reason for surface changes between the two observations.,CHANGE_VQA,temporal_pair,val
+Did agricultural fields recover after the drought period?,CHANGE_VQA,temporal_pair,val
+Compare radar and optical observations for this region.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Use complementary optical and SAR sensors to assess flood water.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+What additional insights does the SAR polarization provide over optical?,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Detect the major biomes and surface cover classes visible in this tile.,LAND_COVER_CLASSIFICATION,single_image,val
+Classify the land use patterns shown in this Sentinel observation.,LAND_COVER_CLASSIFICATION,single_image,val
+"Does this area consist primarily of inland wetlands, pastures, or forests?",LAND_COVER_CLASSIFICATION,single_image,val
+Determine the multi-class surface categories present in this scene.,LAND_COVER_CLASSIFICATION,single_image,val
+Identify all land-cover types depicted in this satellite observation.,LAND_COVER_CLASSIFICATION,single_image,val
+Produce a change detection mask comparing the baseline and subsequent observations.,CHANGE_DETECTION,temporal_pair,val
+Detect all altered ground pixels between the earlier and later satellite scenes.,CHANGE_DETECTION,temporal_pair,val
+Generate an overlay showing where land changes occurred between these two dates.,CHANGE_DETECTION,temporal_pair,val
+Compare time T1 and time T2 to identify regions with surface alterations.,CHANGE_DETECTION,temporal_pair,val
+Where did surface changes take place between these two observation timestamps?,CHANGE_DETECTION,temporal_pair,val
+How much has the reservoir surface area decreased between the two observations?,CHANGE_VQA,temporal_pair,val
+Why did the vegetation indices drop sharply between the baseline and recent pass?,CHANGE_VQA,temporal_pair,val
+Did the agricultural field expand or contract between the two dates?,CHANGE_VQA,temporal_pair,val
+What type of construction activity took place between time 1 and time 2?,CHANGE_VQA,temporal_pair,val
+Explain the noticeable landscape modification observed in the northern sector.,CHANGE_VQA,temporal_pair,val
+How many circular irrigation fields can be seen in this satellite image?,SINGLE_IMAGE_VQA,single_image,val
+Is the main transportation highway paved or under construction?,SINGLE_IMAGE_VQA,single_image,val
+What color is the sediment plume in the coastal waters?,SINGLE_IMAGE_VQA,single_image,val
+Are there commercial shipping containers stacked at the freight terminal?,SINGLE_IMAGE_VQA,single_image,val
+Does the lake water appear turbid or clear in this scene?,SINGLE_IMAGE_VQA,single_image,val
+Generate an informative descriptive summary of this overhead observation.,SCENE_CAPTIONING,single_image,val
+"Describe the spatial relationship between the river, forest, and surrounding settlement.",SCENE_CAPTIONING,single_image,val
+Provide an overview caption summarizing the landscape and infrastructure.,SCENE_CAPTIONING,single_image,val
+Summarize the primary geographical and man-made features visible in this scene.,SCENE_CAPTIONING,single_image,val
+Write a descriptive report detailing the visible terrain and land patterns.,SCENE_CAPTIONING,single_image,val
+Find the large industrial warehouse and return its bounding coordinates.,VISUAL_GROUNDING,single_image,val
+Highlight the exact location of the highway interchange.,VISUAL_GROUNDING,single_image,val
+Where is the wastewater treatment plant located in this satellite image?,VISUAL_GROUNDING,single_image,val
+Ground the quarry extraction pit and return its spatial boundary.,VISUAL_GROUNDING,single_image,val
+Pinpoint the location of the coastal breakwater on this observation.,VISUAL_GROUNDING,single_image,val
+Perform multimodal fusion of optical reflectance and SAR backscatter observations.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Combine radar polarization and optical multispectral imagery for composite analysis.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Use complementary SAR backscatter to assess ground conditions under cloud cover.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Fuse dual-polarization radar with optical imagery to analyze wetlands.,OPTICAL_SAR_FUSION,optical_sar_pair,val
+Cross-analyze optical multispectral bands and SAR polarimetric channels.,OPTICAL_SAR_FUSION,optical_sar_pair,val
