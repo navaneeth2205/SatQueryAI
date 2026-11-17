@@ -91,11 +91,33 @@ Because 5 classes have zero ground-truth instances in the test benchmark:
 To guarantee total reporting transparency, both the 7-class unweighted Macro F1 and the 2-class active Macro F1 are reported.
 
 ### 3.3 Rejection Rules Defined
-The system evaluates confidence-based rejection of unsupported/OOD queries under two documented rules:
-- **Rule 1 ($\tau < 0.45$)**: Query rejected if $\max_c P(y=c \mid x) < 0.45$.
-- **Rule 2 ($50/10$ Margin Rule)**: Query rejected if:
-  $$\max_c P(y=c \mid x) < 0.50 \quad \text{OR} \quad \left(P_{(1)} - P_{(2)}\right) < 0.10$$
-  where $P_{(1)}$ and $P_{(2)}$ are the highest and second-highest predicted posterior probabilities.
+The system evaluates confidence-based rejection of unsupported/OOD queries under two documented rules on the held-out unsupported test benchmark ($N = 38$):
+
+#### Rule 1: Fixed Posterior Threshold Rule ($\tau < 0.45$)
+Given input query $x$, the router predicts posterior probability vector $\mathbf{P}(y \mid x) \in \Delta^6$. The query is rejected if the maximum posterior probability across all 7 classes falls below $\tau_{\text{conf}} = 0.45$:
+$$\text{Decision}_{\tau}(x) = \begin{cases} \text{REJECT (UNSUPPORTED)} & \text{if } \max_{c} P(y=c \mid x) < 0.45 \\ \text{ROUTE}(\arg\max_c P(y=c \mid x)) & \text{otherwise} \end{cases}$$
+
+#### Rule 2: Dual-Threshold Ambiguity Margin Rule (50/10 Rule)
+Let $P_{(1)}(x)$ and $P_{(2)}(x)$ denote the highest and runner-up predicted posterior probabilities. The query is rejected if top confidence is marginal ($< 0.50$) OR if the classification margin is ambiguous ($< 0.10$):
+$$\text{Decision}_{50/10}(x) = \begin{cases} \text{REJECT (UNSUPPORTED)} & \text{if } P_{(1)}(x) < 0.50 \quad \text{OR} \quad \left(P_{(1)}(x) - P_{(2)}(x)\right) < 0.10 \\ \text{ROUTE}(\arg\max_c P(y=c \mid x)) & \text{otherwise} \end{cases}$$
+
+### 3.4 Forensic Resolution of Historical Inconsistency (57.89% vs. 60.53%)
+Earlier project summaries and baseline records noted:
+> *"MiniLM unsupported rejection: 57.89%"*
+
+A forensic audit of raw predictions across all 38 unsupported queries ([FORENSIC_UNSUPPORTED_38_QUERY_AUDIT.csv](file:///c:/Users/B%20NAVANEETH/SatQueryAI/research/FORENSIC_UNSUPPORTED_38_QUERY_AUDIT.csv) and [AGENT2_FINAL_FORENSIC_AUDIT.md](file:///c:/Users/B%20NAVANEETH/SatQueryAI/AGENT2_FINAL_FORENSIC_AUDIT.md)) resolves the apparent ambiguity:
+
+1. **Original MiniLM Head**:
+   - Threshold Rule ($\tau < 0.45$): **18 / 38 = 47.37%**
+   - 50/10 Margin Rule: **22 / 38 = 57.89%**  *(This was the origin of the 57.89% baseline figure!)*
+2. **Optimized Standalone MiniLM Head**:
+   - Threshold Rule ($\tau < 0.45$): **22 / 38 = 57.89%**
+   - 50/10 Margin Rule: **25 / 38 = 65.79%**
+3. **Agent 2 Champion Hybrid Router ($\alpha=0.10$)**:
+   - Threshold Rule ($\tau < 0.45$): **23 / 38 = 60.53%**
+   - 50/10 Margin Rule: **25 / 38 = 65.79%**
+
+The historical figure **57.89%** ($22/38$) belongs to the **Original MiniLM Head under the 50/10 margin rule** (and coincidentally to the Optimized MiniLM Head under the threshold rule). The final **Optimized Hybrid Router ($\alpha=0.10$)** achieves **60.53%** ($23/38$) under the threshold rule and **65.79%** ($25/38$) under the 50/10 margin rule, representing a strictly superior rejection envelope across both definitions.
 
 ---
 
