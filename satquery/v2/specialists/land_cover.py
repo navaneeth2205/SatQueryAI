@@ -68,9 +68,17 @@ class LandCoverClassifierV2(BaseSpecialist):
     def supports_input(self, input_data: Any) -> Tuple[bool, Optional[str]]:
         if input_data is None:
             return True, None  # Allow dummy evaluation or catalog index
-        if isinstance(input_data, (np.ndarray, dict, str, Path)):
+        if isinstance(input_data, np.ndarray):
+            if input_data.ndim == 1 and input_data.shape[0] != 488:
+                return False, f"Feature vector length must be 488 (got {input_data.shape[0]})."
+            if input_data.ndim == 2 and input_data.shape[1] != 488:
+                return False, f"Feature matrix columns must be 488 (got {input_data.shape[1]})."
             return True, None
-        return True, None
+        if isinstance(input_data, dict):
+            if "features" in input_data or ("optical_path" in input_data and "sar_path" in input_data):
+                return True, None
+            return False, "Dictionary input must contain 'features' or ('optical_path' and 'sar_path')."
+        return False, f"Unsupported input type for land cover classification: {type(input_data).__name__}"
 
     def predict(self, input_data: Any = None) -> SpecialistResult:
         """

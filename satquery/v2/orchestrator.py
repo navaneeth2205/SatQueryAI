@@ -98,7 +98,7 @@ class SatQueryEngineV2:
                     selected_task=route.selected_task,
                     input_compatibility=route.input_compatibility,
                     routing_reason=route.routing_reason,
-                    attached_modality=obs_meta.modality.value if (obs_meta and obs_meta.modality) else None
+                    attached_modality=(obs_meta.modality.value if hasattr(obs_meta.modality, "value") else str(obs_meta.modality)) if (obs_meta and obs_meta.modality) else None
                 )
             else:
                 execution_policy = "PROVISIONAL_EXECUTION"
@@ -155,5 +155,5 @@ class SatQueryEngineV2:
             selected_task=route.selected_task,
             input_compatibility=route.input_compatibility,
             routing_reason=route.routing_reason,
-            attached_modality=obs_meta.modality.value if (obs_meta and obs_meta.modality) else None
+            attached_modality=(obs_meta.modality.value if hasattr(obs_meta.modality, "value") else str(obs_meta.modality)) if (obs_meta and obs_meta.modality) else None
         )

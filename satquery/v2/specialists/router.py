@@ -122,7 +122,7 @@ class TaskRouterV2:
             selected_task=selected_task.value,
             input_compatibility=input_compatibility,
             routing_reason=routing_reason,
-            attached_modality=image_metadata.modality.value if (image_metadata and image_metadata.modality) else None,
+            attached_modality=(image_metadata.modality.value if hasattr(image_metadata.modality, "value") else str(image_metadata.modality)) if (image_metadata and image_metadata.modality) else None,
             confidence_margin=margin,
             joint_selection_score=joint_score,
             is_ambiguous=is_ambiguous

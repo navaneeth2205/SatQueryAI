@@ -74,8 +74,19 @@ class ChangeDetectionV2(BaseSpecialist):
             return True, None
         if isinstance(input_data, dict):
             if "t1" in input_data and "t2" in input_data:
+                t1, t2 = input_data["t1"], input_data["t2"]
+                if hasattr(t1, "shape") and hasattr(t2, "shape"):
+                    if t1.shape[:2] != t2.shape[:2]:
+                        return False, f"Spatial dimension mismatch: t1={t1.shape[:2]} vs t2={t2.shape[:2]}"
                 return True, None
-        return True, None
+            return False, "Change detection input dictionary must contain 't1' and 't2' keys."
+        if isinstance(input_data, (tuple, list)) and len(input_data) == 2:
+            t1, t2 = input_data[0], input_data[1]
+            if hasattr(t1, "shape") and hasattr(t2, "shape"):
+                if t1.shape[:2] != t2.shape[:2]:
+                    return False, f"Spatial dimension mismatch: t1={t1.shape[:2]} vs t2={t2.shape[:2]}"
+            return True, None
+        return False, "Change detection requires bitemporal pair as dict({'t1':..., 't2':...}) or tuple (t1, t2)."
 
     def _preprocess(self, img_arr: np.ndarray) -> np.ndarray:
         if img_arr.ndim == 2:
@@ -92,6 +103,9 @@ class ChangeDetectionV2(BaseSpecialist):
         if isinstance(input_data, dict) and "t1" in input_data and "t2" in input_data:
             t1_raw = np.array(input_data["t1"])
             t2_raw = np.array(input_data["t2"])
+        elif isinstance(input_data, (tuple, list)) and len(input_data) == 2:
+            t1_raw = np.array(input_data[0])
+            t2_raw = np.array(input_data[1])
         else:
             # Synthetic 256x256 test pair
             t1_raw = np.zeros((256, 256, 3), dtype=np.uint8)

@@ -1,18 +1,13 @@
 """
 SatQuery AI v2.0 - Remote-Sensing VQA & Scene Captioning Specialist.
-
-Provides grounded visual question answering and scene description
-for single-image satellite Earth Observation data:
-- Factual presence and absence of terrain biomes (water bodies, vegetation, built-up structures)
-- Quantitative scene layout breakdown (spatial distribution across quadrants)
-- Multi-token scene caption generation grounded in verified spectral signatures
-- Explicit rejection of unsupported micro-object visual queries
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from __future__ import annotations
+from typing import Any, Dict, List, Optional, Tuple, TYPE_CHECKING
 import numpy as np
 
-from satquery.conversation.upload_manager import UploadedObservation
+if TYPE_CHECKING:
+    from satquery.conversation.upload_manager import UploadedObservation
 from satquery.v2.specialists.land_cover import LandCoverClassifierV2
 
 
