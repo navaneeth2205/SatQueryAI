@@ -1,0 +1,31 @@
+metric_category,metric_name,baseline_r1,champion_hybrid,delta,formula_or_method,denominator_definition,statistical_bounds_or_pvalue
+Supported Classification,Supported Raw Accuracy,0.6613 (41/62),0.7419 (46/62),+0.0806 (+5 queries),k / N_supp,"All supported test queries (N = 62)","Champ 95% Wilson: [62.06%, 83.47%]; R1 95% Wilson: [53.68%, 76.71%]"
+Supported Classification,Supported Weighted F1,0.7843,0.8432,+0.0589,sklearn.metrics.f1_score(average='weighted'),"All supported test queries (N = 62)",N/A
+Supported Classification,Active 2-Class Macro F1,0.6565,0.8447,+0.1882,Mean F1 over LAND_COVER and CHANGE_DETECTION,"Active supported classes (2 classes, N = 62)",N/A
+Supported Classification,7-Class Macro F1,0.1876,0.2413,+0.0537,Mean F1 over all 7 router task classes,"All 7 router classes (5 classes have support = 0 in test set)",Mathematical upper bound is ~28.57%
+Rejection & Selective Safety,Accepted-Query Coverage (Rule 1: tau < 0.45),0.7097 (44/62),0.4677 (29/62),-0.2419,N_accepted / N_supp,"All supported test queries (N = 62)",N/A
+Rejection & Selective Safety,Accepted-Query Coverage (Rule 2: 50/10 Margin),0.5645 (35/62),0.3871 (24/62),-0.1774,N_accepted / N_supp,"All supported test queries (N = 62)",N/A
+Rejection & Selective Safety,Supported-Query Rejection Fraction (Rule 1: tau < 0.45),0.2903 (18/62),0.5323 (33/62),+0.2419,N_rejected_supp / N_supp,"All supported test queries (N = 62)",N/A
+Rejection & Selective Safety,Supported-Query Rejection Fraction (Rule 2: 50/10 Margin),0.4355 (27/62),0.6129 (38/62),+0.1774,N_rejected_supp / N_supp,"All supported test queries (N = 62)",N/A
+Rejection & Selective Safety,False Rejection Rate Among Correct Queries (Rule 1),0.1951 (8/41),0.5000 (23/46),+0.3049,N_rejected_correct / N_correct,"Correctly classifiable supported queries only (R1: N=41; Champ: N=46)",N/A
+Rejection & Selective Safety,False Rejection Rate Among Correct Queries (Rule 2),0.3659 (15/41),0.5870 (27/46),+0.2211,N_rejected_correct / N_correct,"Correctly classifiable supported queries only (R1: N=41; Champ: N=46)",N/A
+Rejection & Selective Safety,Accuracy on Accepted Queries (Rule 1: tau < 0.45),0.7273 (32/44),0.7931 (23/29),+0.0658,N_accepted_correct / N_accepted,"Accepted supported queries only (R1: N=44; Champ: N=29)",N/A
+Rejection & Selective Safety,Accuracy on Accepted Queries (Rule 2: 50/10 Margin),0.7429 (26/35),0.7917 (19/24),+0.0488,N_accepted_correct / N_accepted,"Accepted supported queries only (R1: N=35; Champ: N=24)",N/A
+Rejection & Selective Safety,Selective Risk (Rule 1: tau < 0.45),0.2727 (12/44),0.2069 (6/29),-0.0658,1 - Accuracy_on_accepted,"Accepted supported queries only (R1: N=44; Champ: N=29)",N/A
+Rejection & Selective Safety,Selective Risk (Rule 2: 50/10 Margin),0.2571 (9/35),0.2083 (5/24),-0.0488,1 - Accuracy_on_accepted,"Accepted supported queries only (R1: N=35; Champ: N=24)",N/A
+Out-of-Distribution Safety,OOD Rejection Rate (Rule 1: tau < 0.45),0.2368 (9/38),0.6053 (23/38),+0.3685,N_rejected_ood / N_ood,"All unsupported test queries (N = 38)","Champ 95% Wilson: [44.66%, 74.49%]; R1 95% Wilson: [13.04%, 39.16%]"
+Out-of-Distribution Safety,OOD Rejection Rate (Rule 2: 50/10 Margin),0.3947 (15/38),0.6579 (25/38),+0.2632,N_rejected_ood / N_ood,"All unsupported test queries (N = 38)","Champ 95% Wilson: [49.88%, 78.78%]; R1 95% Wilson: [25.51%, 55.34%]"
+Out-of-Distribution Safety,OOD False Acceptance Rate (Rule 1: tau < 0.45),0.7632 (29/38),0.3947 (15/38),-0.3685,N_accepted_ood / N_ood,"All unsupported test queries (N = 38)",N/A
+Out-of-Distribution Safety,OOD False Acceptance Rate (Rule 2: 50/10 Margin),0.6053 (23/38),0.3421 (13/38),-0.2632,N_accepted_ood / N_ood,"All unsupported test queries (N = 38)",N/A
+Out-of-Distribution Safety,General Knowledge OOD Rejection (10 Queries),0.6000 (6/10),1.0000 (10/10),+0.4000,N_rejected_gk / N_gk,"Non-remote-sensing generic queries (N = 10)",100% rejection under both rules
+Out-of-Distribution Safety,Ambiguous Satellite Rejection (10 Queries),0.3000 (3/10),1.0000 (10/10),+0.7000,N_rejected_amb / N_amb,"Multi-intent ambiguous satellite queries (N = 10)",100% rejection under both rules
+Calibration & Diagnostics,Validation Accuracy (N = 56),0.9286 (52/56),0.9286 (52/56),+0.0000,k / N_val,"Held-out validation set only (N = 56)",Identical accuracy on validation split
+Calibration & Diagnostics,Expected Calibration Error (5-Bin ECE),0.2244,0.3301,+0.1057 (worse),Sum_b (N_b / N) * |acc_b - conf_b|,"Held-out validation set only (N = 56)","Champion shows underconfidence gap (empirical acc > conf)"
+Calibration & Diagnostics,Multiclass Brier Score,0.2006,0.2555,+0.0549 (worse),(1/N) * Sum ||p_i - y_onehot||^2,"Held-out validation set only (N = 56)",Baseline R1 is better calibrated
+Calibration & Diagnostics,Mean Top Confidence on Correct Val Predictions,0.7102,0.6106,-0.0996,Mean(max(p)) for correct samples,"Validation correct predictions only (N = 52)",Std: R1 = 0.1397; Champion = 0.1202
+Calibration & Diagnostics,Mean Top Confidence on Incorrect Val Predictions,0.6266,0.4410,-0.1856,Mean(max(p)) for incorrect samples,"Validation incorrect predictions only (N = 4)",Std: R1 = 0.0677; Champion = 0.0964
+Calibration & Diagnostics,Confidence Separation (Delta_sep),0.0835,0.1696,+0.0861 (superior),Mean_conf_correct - Mean_conf_incorrect,"Held-out validation set only (N = 56)","Champion doubles separation, driving effective selective rejection"
+Statistical Significance,Two-Sided Ordinary Exact McNemar p-value,N/A,0.2266,N/A,"Exact Binomial test: 2 * P(X >= 8 | n=11, p=0.5)","Paired discordant queries (b=3, c=8, n=11)","Primary authoritative two-sided exact test (H0: p_b = p_c)"
+Statistical Significance,One-Sided Ordinary Exact McNemar p-value,N/A,0.1133,N/A,"Exact Binomial test: P(X >= 8 | n=11, p=0.5)","Paired discordant queries (b=3, c=8, n=11)","One-sided test of superiority (H1: p_champ > p_r1)"
+Statistical Significance,Two-Sided Mid-p McNemar Value,N/A,0.1460,N/A,"2 * (P(X >= 9) + 0.5 * P(X = 8))","Paired discordant queries (b=3, c=8, n=11)",Reduces discrete test conservatism
+Statistical Significance,Paired Bootstrap Accuracy Delta (10k iters; seed=42),N/A,+0.07996 (+8.00%),N/A,"Paired query-level resampling with replacement (N=62)","Paired test queries (N = 62)","Standard Error: +-5.19%; 90% CI: [0.00%, 16.13%]; 95% CI: [-1.61%, 17.74%]"
