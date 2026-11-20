@@ -57,3 +57,16 @@ initial_trails/
 web_Game/
 *.pt
 *.pth
+
+# Tools and binaries
+scripts/tools/
+*.exe
+
+# Large model weights and dataset shards
+*.safetensors
+*.joblib
+research/vlm/data/
+research/vlm/dior_test_shard/
+research/vlm/checkpoints/
+research/classical_ml/models/
+research/unsupervised/models/

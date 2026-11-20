@@ -1,0 +1,11 @@
+Component,Model Family,Execution Device,VRAM Footprint,Typical Latency
+Land Cover Classification,LightGBM Classifier,CPU,0 MB,35 - 55 ms
+Visual Grounding,Grounding DINO Tiny,CUDA (FP16),"~1,852 MB","2,200 - 3,500 ms"
+Object Counting,Grounding DINO + NMS,CUDA (FP16),"~1,852 MB","2,400 - 3,800 ms"
+Change Detection,Siamese ResNet-18 scSE U-Net (TTA),CUDA (FP32),"~1,250 MB","12,000 - 18,500 ms"
+Single-Image VQA,BLIP-VQA + LoRA Adapter,CUDA (FP16),~820 MB,"1,400 - 2,100 ms"
+Scene Captioning,BLIP-Caption + LoRA Adapter,CUDA (FP16),~810 MB,"1,300 - 1,900 ms"
+Area Measurement,Geometric/Spectral Estimator,CPU,0 MB,4 - 15 ms
+Optical-SAR Fusion,Multimodal Decision Fusion,CPU / CUDA,<100 MB,50 - 95 ms
+Multi-Turn Conversational,Conversational Memory Engine,CPU,0 MB,2 - 10 ms
+Multi-Specialist Coordination,Sequential Pipeline Orchestrator,CUDA + CPU,"~2,680 MB peak","5,000 - 75,000 ms"

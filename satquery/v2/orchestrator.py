@@ -68,7 +68,6 @@ class SatQueryEngineV2:
                 )
                 trace.append(f"[Policy Guard] Triggered CLARIFICATION_REQUIRED safety policy.")
                 empty_report = EvidenceReport(
-                    task=task_str,
                     answer=clarification_answer,
                     status="NEEDS_CLARIFICATION",
                     detected_classes=[],

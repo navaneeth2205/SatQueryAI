@@ -216,10 +216,10 @@ class AnswerGenerator:
             return text, None, tool_results
 
         # ---------------------------------------------------------------------
-        # 12. Handle Single-Image Remote-Sensing VQA
+        # 12. Handle Single-Image Remote-Sensing VQA & Object Counting
         # ---------------------------------------------------------------------
-        if task == "SINGLE_IMAGE_VQA" and status == "SUCCESS":
-            ans = tool_results["answer"]
+        if task in ("SINGLE_IMAGE_VQA", "OBJECT_COUNTING") and status == "SUCCESS":
+            ans = tool_results.get("answer") or f"Detected {tool_results.get('object_count', 0)} instance(s) matching your criteria in this observation."
             conf = tool_results.get("confidence", 0.90)
             target_feat = tool_results.get("target_feature")
             pct = tool_results.get("surface_coverage_pct")

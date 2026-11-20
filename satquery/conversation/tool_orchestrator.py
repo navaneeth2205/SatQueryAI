@@ -12,6 +12,7 @@ Dispatches structured requests to:
 - RemoteSensingVQASpecialist
 """
 
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 import numpy as np
@@ -112,6 +113,10 @@ class ToolOrchestrator:
         # 10. Text-Guided Visual Grounding Execution
         elif task == "VISUAL_GROUNDING":
             return self._execute_grounding(request, session)
+
+        # 11. Object Counting Execution
+        elif task == "OBJECT_COUNTING":
+            return self._execute_counting(request, session)
 
         # Default fallback to visual semantic inspection
         return {
@@ -214,7 +219,9 @@ class ToolOrchestrator:
         session: ConversationSession
     ) -> Dict[str, Any]:
         # Filter existing change detection or land cover result by spatial sector
-        return self._execute_change_detection(request, session)
+        res = self._execute_change_detection(request, session)
+        res["task"] = "SPATIAL_FOLLOW_UP"
+        return res
 
     def _execute_change_detection(
         self,
@@ -330,29 +337,39 @@ class ToolOrchestrator:
         request: AnalyticalRequest,
         session: ConversationSession
     ) -> Dict[str, Any]:
+        # Support both direct feature vectors and uploaded image arrays
+        bound_feats = getattr(session, "bound_features", None)
         obs = session.get_image("single") or session.get_image("t1") or session.get_image("t2")
-        if not obs:
+        
+        if bound_feats is not None:
+            features = np.asarray(bound_feats, dtype=np.float32)
+            if features.ndim == 1:
+                features = features.reshape(1, -1)
+            w, h = 120, 120
+            obs_id = getattr(session, "bound_features_id", "feature_vector_0")
+        elif obs:
+            arr = obs.load_as_array()
+            h, w = arr.shape[:2]
+            obs_id = obs.observation_id
+
+            # Extract deterministic channel pyramid statistics for the 488-feature space
+            features = np.zeros((1, 488), dtype=np.float32)
+            r = arr[:, :, 0].astype(np.float32)
+            g = arr[:, :, 1].astype(np.float32)
+            b = arr[:, :, 2].astype(np.float32)
+
+            # Populate core spectral indicators
+            features[0, 0:3] = [r.mean(), g.mean(), b.mean()]
+            features[0, 3:6] = [r.std(), g.std(), b.std()]
+            greenness = (g - r) / (g + r + 1e-5)
+            features[0, 6] = greenness.mean()
+            features[0, 7] = greenness.std()
+        else:
             return {
                 "status": "NO_IMAGES_UPLOADED",
                 "task": "LAND_COVER_CLASSIFICATION",
                 "error_message": "Please mount a satellite observation in the Observation Dock to classify surface biomes."
             }
-
-        arr = obs.load_as_array()
-        h, w = arr.shape[:2]
-
-        # Extract deterministic channel pyramid statistics for the 488-feature space
-        features = np.zeros((1, 488), dtype=np.float32)
-        r = arr[:, :, 0].astype(np.float32)
-        g = arr[:, :, 1].astype(np.float32)
-        b = arr[:, :, 2].astype(np.float32)
-
-        # Populate core spectral indicators
-        features[0, 0:3] = [r.mean(), g.mean(), b.mean()]
-        features[0, 3:6] = [r.std(), g.std(), b.std()]
-        greenness = (g - r) / (g + r + 1e-5)
-        features[0, 6] = greenness.mean()
-        features[0, 7] = greenness.std()
 
         # Run Champion LC1 (Class-Weighted LightGBM)
         spec_res = self.lc_specialist.predict(features)
@@ -360,7 +377,12 @@ class ToolOrchestrator:
         # Sort classes by probability
         probs = spec_res.probabilities
         sorted_probs = sorted(probs.items(), key=lambda x: x[1], reverse=True)
-        detected_classes = spec_res.predictions
+        detected_classes = list(spec_res.predictions)
+
+        # Ensure prominent co-occurring biomes (prob >= 0.20) are reported in multi-label output
+        for cls_name, prob in sorted_probs:
+            if prob >= 0.20 and cls_name not in detected_classes:
+                detected_classes.append(cls_name)
 
         return {
             "status": "SUCCESS",
@@ -369,7 +391,7 @@ class ToolOrchestrator:
             "detected_classes": detected_classes,
             "all_probabilities": {k: round(v, 4) for k, v in sorted_probs},
             "top_classes": [k for k, v in sorted_probs[:4]],
-            "observation_id": obs.observation_id,
+            "observation_id": obs_id,
             "dimensions": f"{w}x{h} pixels"
         }
 
@@ -378,6 +400,14 @@ class ToolOrchestrator:
         request: AnalyticalRequest,
         session: ConversationSession
     ) -> Dict[str, Any]:
+        # If no previous change detection mask, but bitemporal pair is mounted, execute change detection first
+        t1, t2 = session.get_pair()
+        if not session.latest_result or session.latest_result.get("task") not in ("CHANGE_DETECTION", "AREA_MEASUREMENT"):
+            if t1 and t2:
+                cd_res = self._execute_change_detection(request, session)
+                if cd_res.get("status") == "SUCCESS":
+                    session.latest_result = cd_res
+
         # If previous result was Change Detection, compute area on change mask
         if session.latest_result and session.latest_result.get("task") in ("CHANGE_DETECTION", "AREA_MEASUREMENT"):
             cd_res = session.latest_result
@@ -386,7 +416,6 @@ class ToolOrchestrator:
             pct = cd_res.get("change_percentage", 0.0)
             area_m = cd_res.get("area_metrics")
 
-            t1, t2 = session.get_pair()
             gsd = (t1.gsd_meters if t1 else None) or (t2.gsd_meters if t2 else None)
 
             if not area_m and gsd and gsd > 0:
@@ -495,3 +524,43 @@ class ToolOrchestrator:
         if session.latest_result and "binary_mask" in session.latest_result:
             change_mask = session.latest_result["binary_mask"]
         return self.grounding_specialist.ground_feature(request.raw_query, obs, change_mask=change_mask)
+
+    def _execute_counting(
+        self,
+        request: AnalyticalRequest,
+        session: ConversationSession
+    ) -> Dict[str, Any]:
+        t1, t2 = session.get_pair()
+        obs = session.get_image("single") or t2 or t1
+        if not obs:
+            return {
+                "status": "NO_IMAGES_UPLOADED",
+                "task": "OBJECT_COUNTING",
+                "error_message": "Please mount a satellite observation in the Observation Dock to count features."
+            }
+        # Check neural counting feature flag
+        enable_neural_counting = os.environ.get("SATQUERY_ENABLE_NEURAL_COUNTING", "1") != "0"
+
+        # Check if query is relational/comparative question (e.g. "is the number of X equal to Y?", "are there more X than Y?")
+        q_lower = request.raw_query.lower()
+        is_comparative = any(k in q_lower for k in ["equal to", "more than", "less than", "greater than", "fewer than"])
+
+        if is_comparative:
+            # Comparative quantification belongs to VQA reasoning
+            vqa_res = self.vqa_specialist.answer_question(request.raw_query, obs)
+            vqa_res["task"] = "OBJECT_COUNTING"
+            return vqa_res
+
+        # Explicit discrete & continuous object counting: route directly to grounding specialist
+        ground_res = self.grounding_specialist.count_objects(request.raw_query, obs)
+        if ground_res.get("status") == "SUCCESS":
+            ground_res["task"] = "OBJECT_COUNTING"
+            cnt = ground_res.get("object_count", 0)
+            feat = ground_res.get("target_entity") or ground_res.get("feature", "feature")
+            ground_res["answer"] = ground_res.get("answer") or f"Detected {cnt} {feat} instance(s) matching your query."
+            return ground_res
+
+        # Fallback if status not SUCCESS
+        vqa_res = self.vqa_specialist.answer_question(request.raw_query, obs)
+        vqa_res["task"] = "OBJECT_COUNTING"
+        return vqa_res

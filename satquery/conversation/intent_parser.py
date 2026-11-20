@@ -32,35 +32,35 @@ SPATIAL_PATTERNS = [
 EDUCATIONAL_PATTERNS = [
     (r'\b(what is|explain|define|tell me about)\s+(ndvi|normalized difference vegetation index)\b|\bwhat does ndvi mean\b', "ndvi"),
     (r'\b(what is|explain|define|tell me about)\s+(sar|synthetic aperture radar|radar imagery)\b|\bhow does sar work\b', "sar"),
-    (r'\b(difference between|compare)\s+(optical\s+(and|vs\.?)\s+(radar|sar)|(radar|sar)\s+(and|vs\.?)\s+optical)\b|\boptical vs radar\b', "optical_vs_sar"),
-    (r'\b(why|purpose of)\s+(compare|comparing)\s+(two|satellite)\s+images?\b|\bwhy\s+(do we\s+)?(compare|perform)\s+bitemporal\b|\bwhy bitemporal\b', "bitemporal_why"),
-    (r'\b(what is|explain|define)\s+(gsd|ground sampling distance|spatial resolution)\b|\bwhat does gsd mean\b', "gsd"),
-    (r'\b(what is|explain|define)\s+(false colou?r|false colou?r nir|color composite)\b', "false_color"),
+    (r'\b(difference between|compare|how does\s+(sar|optical|radar)\s+differ)\s*(from\s+(optical|sar|radar)|and\s+(optical|sar|radar)|vs\.?\s+(optical|sar|radar)|with\s+(optical|sar|radar))?\b|\boptical vs radar\b|\bhow does sar differ\b|\bcompare optical (reflectance )?with radar\b', "optical_vs_sar"),
+    (r'\b(why|purpose of|explain the purpose of)\s+(compare|comparing|bitemporal|temporal)\b|\bwhy\s+(do we\s+)?(compare|perform)\s+bitemporal\b|\bwhy bitemporal\b', "bitemporal_why"),
+    (r'\b(what is|explain|define|tell me about)\s+(gsd|ground sampling distance|spatial resolution)\b|\bwhat does gsd mean\b', "gsd"),
+    (r'\b(what is|explain|define|tell me about)\s+(false colou?r|false colou?r nir|color composite|false colou?r nir composite)\b', "false_color"),
     (r'\b(what is|explain|define)\s+(co-?registration|image alignment)\b|\bwhy is co-?registration\b', "coregistration"),
     (r'\b(what is|explain|define)\s+(scse|squeeze and excitation|attention mechanism)\b', "scse"),
-    (r'\b(what is|explain|define)\s+(backscatter|radar backscatter)\b|\bwhat does backscatter mean\b', "backscatter"),
+    (r'\b(what is|explain|define|tell me about|explain what)\s+(.*?\b)?(radar\s+)?backscatter\b|\bwhat does (.*?\b)?(radar\s+)?backscatter mean\b', "backscatter"),
 ]
 
 # Contextual follow-up reasoning patterns (active when session has prior analytical results)
 FOLLOW_UP_REASONING_PATTERNS = [
-    (r'\b(why did (the system|you|it) identify this as a change|why is this (a )?change|why did that happen|why is (this|that) (marked|red)|cause of change)\b', "EXPLAIN_CHANGE_MECHANISM"),
+    (r'\b(why did (the system|you|it) (identify|mark|flag)|why is this (a )?change|why did that happen|why is (this|that) (marked|red)|cause of change|why (was|is) that (region|area) (marked|flagged)|explain why that (region|area) was (marked|flagged|identified))\b', "EXPLAIN_CHANGE_MECHANISM"),
     (r'\b(explain (the )?(highlighted|red) region|what is the (highlighted|red) (region|area)|tell me about the (highlighted|red) (region|area)|what are the highlighted areas?)\b', "EXPLAIN_HIGHLIGHTED_REGION"),
-    (r'\b(explain (that )?in simpler words?|in simple terms?|simplify (that|this)?|plain english|for a beginner|for an ordinary person|simpler explanation)\b', "SIMPLIFY_EXPLANATION"),
-    (r'\b(how reliable|is this result reliable|is it reliable|how accurate|confidence of this result|can i trust this|reliability of this result)\b', "ASSESS_RELIABILITY"),
+    (r'\b(explain (that )?in simpler words?|in simple terms?|simplify (that|this|the explanation)?|plain english|for a beginner|for an ordinary person|simpler explanation)\b', "SIMPLIFY_EXPLANATION"),
+    (r'\b(how reliable|is this result reliable|is it reliable|how accurate|confidence of this result|can i trust this|reliability of this result|is this (classification|result) trustworthy|trustworthy)\b', "ASSESS_RELIABILITY"),
 ]
 
 # Measurement query patterns
 MEASUREMENT_PATTERNS = [
-    (r'\b(how much( total)? area|how many hectares?|acres?|square (meters?|km|kilometers?)|sq km|km2|extent of change|area of change)\b', "area"),
-    (r'\b(count|number of clusters?|how many regions?|cluster count)\b', "count"),
+    (r'\b(how much( total)? area|how many hectares?|acres?|square (meters?|km|kilometers?)|sq km|km2|extent of change|area of change|area of the (detected|altered|modified)|total area|surface area|area in hectares|changed area|changed hectares)\b', "area"),
+    (r'\b(count|number of clusters?|how many regions?|cluster count|how many|what is the number of|is the number of)\b', "count"),
     (r'\b(dimensions?|resolution|bands?|channels?|metadata|pixel size)\b', "diagnostics")
 ]
 
 # Unsupported query markers (truthful rejection with physical justifications)
 UNSUPPORTED_PATTERNS = [
-    (r'\b(3d|three dimensional|elevation|height of building|dsm|dtm|mesh)\b', "3D_ELEVATION_RECONSTRUCTION"),
-    (r'\b(person|people|car|cars|vehicle|vehicles|license plate|pedestrian|traffic tracking)\b', "VEHICLE_PERSON_TRACKING"),
-    (r'\b(weather|forecast|rain tomorrow|temperature|meteorolog)\b', "REALTIME_WEATHER_FORECASTING"),
+    (r'\b(3d|three\s+dimensional|elevation|height of building|building heights?|dsm|dtm|surface\s+mesh|elevation\s+profile)\b', "3D_ELEVATION_RECONSTRUCTION"),
+    (r'\b(track|tracking|speed|moving|live\s+traffic)\s+(car|cars|vehicle|vehicles|person|people|pedestrian|traffic)\b|\b(traffic\s+tracking|pedestrian\s+tracking|pedestrian\s+traffic|license\s+plate)\b|\btrack\s+real-time\b', "VEHICLE_PERSON_TRACKING"),
+    (r'\b(weather|forecast|rain tomorrow|rainfall|temperature|meteorolog)\b', "REALTIME_WEATHER_FORECASTING"),
 ]
 
 # General image questions
@@ -151,15 +151,34 @@ class IntentParser:
                 measurement_type = m_type
                 break
 
-        if has_prior_result and (is_measurement_query or ("area" in q_lower or "hectare" in q_lower)):
-            trace.append("Routing to AREA_MEASUREMENT follow-up on existing verified analytical result.")
+        # Check for Area Measurement requests (either standalone or on temporal pair)
+        if measurement_type == "area" or any(k in q_lower for k in ["hectare", "hectares", "surface area", "total area", "area of the", "area modified", "square kilometer", "sq km"]):
+            trace.append("Routing to AREA_MEASUREMENT analytical specialist.")
+            t1, t2 = session.get_pair()
+            target_obs = "pair" if (t1 and t2) else ("previous_result" if has_prior_result else "single")
             return AnalyticalRequest(
                 raw_query=query,
                 task_id="AREA_MEASUREMENT",
-                target_observation="previous_result",
+                target_observation=target_obs,
                 spatial_sector=detected_sector,
                 requested_measurement="area",
-                is_follow_up=True,
+                is_follow_up=has_prior_result,
+                confidence=0.96,
+                reasoning_trace=trace
+            )
+
+        # Check for Counting queries (standalone or follow-up)
+        # If the query explicitly asks to locate/pinpoint features AND count, prioritize VISUAL_GROUNDING
+        has_grounding_intent = bool(re.search(r'\b(where is|locate|box|find the|show me where|pinpoint|bounding box)\b', q_lower))
+        if not has_grounding_intent and (measurement_type == "count" or any(k in q_lower for k in ["how many", "count the", "what is the number of", "is the number of"])):
+            trace.append("Routing to OBJECT_COUNTING analytical specialist.")
+            return AnalyticalRequest(
+                raw_query=query,
+                task_id="OBJECT_COUNTING",
+                target_observation="single",
+                spatial_sector=detected_sector,
+                requested_measurement="count",
+                is_follow_up=has_prior_result,
                 confidence=0.95,
                 reasoning_trace=trace
             )
@@ -168,12 +187,12 @@ class IntentParser:
         # 6. Check for Spatial Sector Follow-Up (e.g. "What about the northern region?")
         # ---------------------------------------------------------------------
         if has_prior_result and detected_sector != SpatialSector.ALL:
-            follow_cues = ["what about", "how about", "what changed in", "and in the", "check the", "look at"]
+            follow_cues = ["what about", "how about", "what changed in", "and in the", "check the", "look at", "specifically in", "what changed specifically in"]
             if any(cue in q_lower for cue in follow_cues) or len(q_lower.split()) <= 4:
-                trace.append(f"Routing to CHANGE_DETECTION spatial follow-up for {detected_sector.value} sector.")
+                trace.append(f"Routing to SPATIAL_FOLLOW_UP for {detected_sector.value} sector.")
                 return AnalyticalRequest(
                     raw_query=query,
-                    task_id="CHANGE_DETECTION",
+                    task_id="SPATIAL_FOLLOW_UP",
                     target_observation="previous_result",
                     spatial_sector=detected_sector,
                     is_follow_up=True,

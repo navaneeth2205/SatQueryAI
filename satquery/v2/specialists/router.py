@@ -21,6 +21,7 @@ from satquery.utils.metadata import InputObservationMetadata, TASK_COMPATIBILITY
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_ROUTER_PATH = REPO_ROOT / "artifacts" / "v2_candidates" / "router" / "R1_LinearSVC_PlattCalibrated_FeatureUnion.joblib"
+DEFAULT_ROUTER_CONFIG = REPO_ROOT / "artifacts" / "parallel_optimization" / "router" / "checkpoints" / "calibrated_router_config.json"
 
 
 class TaskRouterV2:
@@ -33,11 +34,25 @@ class TaskRouterV2:
         self,
         pipeline: Any,
         confidence_threshold: float = 0.65,
-        margin_threshold: float = 0.15
+        margin_threshold: float = 0.15,
+        rejection_threshold: Optional[float] = None
     ):
         self.pipeline = pipeline
         self.confidence_threshold = float(confidence_threshold)
         self.margin_threshold = float(margin_threshold)
+
+        # Calibrated OOD rejection threshold (defaulting to calibrated 0.4711 from optimization)
+        calibrated_tau = 0.471101
+        if DEFAULT_ROUTER_CONFIG.exists():
+            try:
+                import json
+                with open(DEFAULT_ROUTER_CONFIG, "r", encoding="utf-8") as f:
+                    cfg = json.load(f)
+                    calibrated_tau = float(cfg.get("tau_reject", calibrated_tau))
+            except Exception:
+                pass
+
+        self.rejection_threshold = float(rejection_threshold) if rejection_threshold is not None else calibrated_tau
         self.classes_ = list(getattr(pipeline, "classes_", ["change_detection", "land_cover", "unsupported"]))
         self.model_version = "v2.0-LinearSVC-Platt"
 
@@ -82,36 +97,82 @@ class TaskRouterV2:
         selected_task = target_task
         routing_reason = "Routed via v2.0 Platt-Calibrated LinearSVC classifier."
 
-        if image_metadata is not None and image_metadata.modality is not None:
-            supported_modalities = TASK_COMPATIBILITY_MAP.get(target_task, [])
-            input_compatibility = image_metadata.modality in supported_modalities
-            if not input_compatibility:
-                modality_val = getattr(image_metadata.modality, "value", str(image_metadata.modality))
+        if image_metadata is not None and image_metadata.modality is not None and image_metadata.modality != "unknown":
+            modality_val = getattr(image_metadata.modality, "value", str(image_metadata.modality))
+            supported_modalities = TASK_COMPATIBILITY_MAP.get(target_task.value, set())
+            is_compat = modality_val in supported_modalities
+
+            if is_compat:
+                input_compatibility = True
                 routing_reason = (
-                    f"Observation modality '{modality_val}' is incompatible with "
-                    f"linguistically requested task '{target_task.value}'."
+                    f"Linguistic prediction '{target_task.value}' ({top1_prob*100:.1f}%) "
+                    f"is verified compatible with attached '{modality_val}' observation."
                 )
+            else:
+                # Top linguistic prediction is incompatible with attached input
+                import re
+                from satquery.router import _contains_task_keywords
+                text_has_explicit_keywords = _contains_task_keywords(target_task.value, query)
+                has_explicit_intent = (top1_prob >= self.confidence_threshold) or text_has_explicit_keywords
+
+                compatible_candidates = [
+                    cls for cls in self.classes_
+                    if modality_val in TASK_COMPATIBILITY_MAP.get(cls, set())
+                ]
+
+                broad_words = ["analyze", "assess", "examine", "compare", "report", "process", "pipeline", "survey", "study", "inspect", "interpret", "characterize", "extraction", "findings", "observations"]
+                has_broad_vocab = any(re.search(r'\b' + re.escape(w) + r'\b', query, re.IGNORECASE) for w in broad_words)
+                can_disambiguate = False
+                best_cand = None
+
+                if not has_explicit_intent and compatible_candidates:
+                    cand_probs = [prob_dict.get(cls, 0.0) for cls in compatible_candidates]
+                    best_cand_idx = int(np.argmax(cand_probs))
+                    best_cand = compatible_candidates[best_cand_idx]
+                    cand_has_keywords = _contains_task_keywords(str(best_cand), query)
+
+                    if cand_has_keywords or (has_broad_vocab and not text_has_explicit_keywords):
+                        can_disambiguate = True
+
+                if can_disambiguate and best_cand is not None:
+                    try:
+                        selected_task = TaskType(best_cand)
+                    except ValueError:
+                        selected_task = target_task
+                    input_compatibility = True
+                    routing_reason = (
+                        f"Linguistic model suggested '{target_task.value}' ({top1_prob*100:.1f}%), "
+                        f"disambiguated under broad query semantics by attached '{modality_val}' observation to compatible task '{selected_task.value}'."
+                    )
+                else:
+                    # Intended task preserved: DO NOT coerce incompatible requests
+                    selected_task = target_task
+                    input_compatibility = False
+                    routing_reason = (
+                        f"Observation modality '{modality_val}' is incompatible with "
+                        f"linguistically requested task '{target_task.value}'."
+                    )
 
         from datetime import datetime, timezone
 
-        task_def = TASK_REGISTRY.get(target_task)
-        display_name = task_def.display_name if task_def else target_task.value
+        task_def = TASK_REGISTRY.get(selected_task)
+        display_name = task_def.display_name if task_def else selected_task.value
         req_input = task_def.required_input.value if task_def else "unspecified"
         model_family = task_def.specialist_model_family if task_def else "linear_svc"
 
         trace = [
             f"[Trace 1/5] Ingested user query: '{query}'",
-            f"[Trace 2/5] v2.0 LinearSVC classified intent as '{target_task.value}' with {top1_prob*100:.1f}% confidence."
+            f"[Trace 2/5] v2.0 LinearSVC classified intent as '{selected_task.value}' with {top1_prob*100:.1f}% confidence."
         ]
 
         joint_score = min(float(top1_prob) / self.confidence_threshold, float(margin) / self.margin_threshold)
 
         return ExecutionRoute(
             query=query,
-            task=target_task.value,
+            task=selected_task.value,
             display_name=display_name,
             required_input=req_input,
-            confidence=float(top1_prob),
+            confidence=float(prob_dict.get(selected_task.value, top1_prob)),
             requires_review=requires_review,
             specialist_model_family=model_family,
             execution_trace=trace,

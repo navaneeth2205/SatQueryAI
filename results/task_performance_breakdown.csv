@@ -1,0 +1,11 @@
+Task Category,Specialist Architecture,Val Success,Val Success Rate (%),Val Router Acc (%),Test Success,Test Success Rate (%),Test Router Acc (%)
+LAND_COVER_CLASSIFICATION,LightGBM Class-Weighted Ensemble (488-D),10/10,100.0,100.0,10/10,100.0,100.0
+VISUAL_GROUNDING,"Grounding DINO Tiny (tau=0.20, open-vocab)",10/10,100.0,100.0,10/10,100.0,100.0
+OBJECT_COUNTING,Grounding DINO Tiny (tau=0.35 + NMS) / BLIP VQA,4/10,40.0,100.0,5/10,50.0,100.0
+CHANGE_DETECTION,Siamese ResNet-18 scSE U-Net + 4-Way TTA,10/10,100.0,100.0,9/10,90.0,100.0
+SINGLE_IMAGE_VQA,"Salesforce/blip-vqa-base + PEFT LoRA (r=8, alpha=16)",7/10,70.0,70.0,9/10,90.0,90.0
+SCENE_CAPTIONING,Salesforce/blip-image-captioning-base + LoRA,10/10,100.0,100.0,10/10,100.0,100.0
+AREA_MEASUREMENT,Geometric/Spectral Surface Profiler + GSD,10/10,100.0,100.0,10/10,100.0,100.0
+OPTICAL_SAR_FUSION,Optical RGB + Sentinel-1 SAR Dual-Stream Fusion,10/10,100.0,0.0,10/10,100.0,100.0
+MULTI_TURN_CONVERSATIONAL,Conversational Memory Engine + Spatial Follow-Up,10/10,100.0,100.0,10/10,100.0,100.0
+MULTI_SPECIALIST_COORDINATION,Tool Orchestrator Multi-Tool Pipeline Chain,9/10,90.0,80.0,10/10,100.0,80.0

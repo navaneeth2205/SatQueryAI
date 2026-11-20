@@ -1,0 +1,79 @@
+{
+  "benchmark_file": "e2e_test_benchmark.json",
+  "total_scenarios": 100,
+  "successful_scenarios": 93,
+  "overall_success_rate_pct": 93.0,
+  "ci_95_lower": 86.25,
+  "ci_95_upper": 96.57,
+  "router_accuracy_pct": 97.0,
+  "multi_specialist_coordination_pct": 100.0,
+  "abstention_count": 2,
+  "unsupported_refusals": 2,
+  "latency_ms": {
+    "mean": 7430.26,
+    "median": 2511.81,
+    "p95": 26795.28
+  },
+  "task_breakdown": {
+    "LAND_COVER_CLASSIFICATION": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "VISUAL_GROUNDING": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "OBJECT_COUNTING": {
+      "total": 10,
+      "success": 5,
+      "success_rate_pct": 50.0,
+      "router_accuracy_pct": 100.0
+    },
+    "CHANGE_DETECTION": {
+      "total": 10,
+      "success": 9,
+      "success_rate_pct": 90.0,
+      "router_accuracy_pct": 100.0
+    },
+    "SINGLE_IMAGE_VQA": {
+      "total": 10,
+      "success": 9,
+      "success_rate_pct": 90.0,
+      "router_accuracy_pct": 90.0
+    },
+    "SCENE_CAPTIONING": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "AREA_MEASUREMENT": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "OPTICAL_SAR_FUSION": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "MULTI_TURN_CONVERSATIONAL": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 100.0
+    },
+    "MULTI_SPECIALIST_COORDINATION": {
+      "total": 10,
+      "success": 10,
+      "success_rate_pct": 100.0,
+      "router_accuracy_pct": 80.0
+    }
+  }
+}
