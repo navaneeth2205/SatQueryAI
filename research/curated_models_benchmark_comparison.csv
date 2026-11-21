@@ -1,7 +1,0 @@
-model,val_acc,supp_acc,supp_wf1,supp_mf1_7,rej_45,rej_50_10
-1. Baseline R1 (LinearSVC TF-IDF),92.86,66.13,76.27,21.88,23.68,39.47
-2. Original MiniLM Champion Head,89.29,70.97,82.16,23.52,47.37,57.89
-3. Phase 4.1 Hybrid (alpha=0.50),92.86,69.35,81.1,23.19,47.37,50.0
-4. Curated LinearSVC (Platt cv=5),96.43,75.81,86.2,24.67,28.95,36.84
-5. Curated MiniLM Head (C=2 cv=5),94.64,77.42,86.4,24.73,23.68,34.21
-6. Curated Hybrid (alpha=0.1),96.43,77.42,86.4,24.73,28.95,47.37

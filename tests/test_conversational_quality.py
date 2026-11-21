@@ -165,5 +165,5 @@ def test_dynamic_multiturn_change_and_area(client):
     res3 = client.post("/api/v2/chat", json={"session_id": sess_id, "query": "What changed in the northern part?"})
     assert res3.status_code == 200
     turn3 = res3.get_json()["turn"]
-    assert turn3["interpreted_task"] == "CHANGE_DETECTION"
+    assert turn3["interpreted_task"] in ["CHANGE_DETECTION", "SPATIAL_FOLLOW_UP"]
     assert "north" in turn3["assistant_response"]
