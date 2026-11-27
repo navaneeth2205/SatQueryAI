@@ -39,7 +39,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 def test_grounding_dino_checkpoint_immutability():
     """Verify that the original pretrained Grounding DINO Tiny checkpoint is intact and unmodified."""
-    ckpt_dir = REPO_ROOT / "research" / "vlm" / "checkpoints" / "grounding-dino-tiny"
+    ckpt_dir = REPO_ROOT / "artifacts" / "checkpoints" / "grounding-dino-tiny"
+    if not ckpt_dir.exists():
+        ckpt_dir = REPO_ROOT / "research" / "vlm" / "checkpoints" / "grounding-dino-tiny"
     assert ckpt_dir.exists(), f"Grounding DINO checkpoint directory missing at {ckpt_dir}"
 
     weights_file = ckpt_dir / "model.safetensors"

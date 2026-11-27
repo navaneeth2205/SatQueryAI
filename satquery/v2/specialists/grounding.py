@@ -95,7 +95,9 @@ class TextGuidedGroundingSpecialist:
 
         # Grounding DINO Lazy Attributes
         repo_root = Path(__file__).resolve().parents[3]
-        default_ckpt = repo_root / "research" / "vlm" / "checkpoints" / "grounding-dino-tiny"
+        default_ckpt = repo_root / "artifacts" / "checkpoints" / "grounding-dino-tiny"
+        if not default_ckpt.exists():
+            default_ckpt = repo_root / "research" / "vlm" / "checkpoints" / "grounding-dino-tiny"
         self.model_dir = str(model_dir) if model_dir else (str(default_ckpt) if default_ckpt.exists() else None)
 
         self._dino_model = None
@@ -130,10 +132,12 @@ class TextGuidedGroundingSpecialist:
             import torch
             from transformers import GroundingDinoProcessor, GroundingDinoForObjectDetection
 
-            cert_path = r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem"
-            if os.path.exists(cert_path):
-                os.environ["SSL_CERT_FILE"] = cert_path
-                os.environ["REQUESTS_CA_BUNDLE"] = cert_path
+            cert_path = repo_root / "configs" / "windows_ca_bundle.pem"
+            if not cert_path.exists():
+                cert_path = Path(r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem")
+            if cert_path.exists():
+                os.environ["SSL_CERT_FILE"] = str(cert_path)
+                os.environ["REQUESTS_CA_BUNDLE"] = str(cert_path)
 
             device = "cuda:0" if torch.cuda.is_available() else "cpu"
             self._dino_processor = GroundingDinoProcessor.from_pretrained(self.model_dir)

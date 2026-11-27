@@ -22,7 +22,9 @@ from satquery.features.multimodal import extract_multimodal_features_phase2
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MODEL_PATH = REPO_ROOT / "artifacts" / "v2_candidates" / "land_cover" / "LC1_LightGBM_ClassWeighted.joblib"
 DEFAULT_THRESHOLDS_PATH = REPO_ROOT / "artifacts" / "v2_candidates" / "land_cover" / "LC1_thresholds.json"
-CHAMPION_CONFIG_PATH = REPO_ROOT / "research" / "models" / "land_cover" / "optimized" / "LC_Champion_Definitive_Config.json"
+CHAMPION_CONFIG_PATH = REPO_ROOT / "artifacts" / "specialists" / "land_cover" / "LC_Champion_Definitive_Config.json"
+if not CHAMPION_CONFIG_PATH.exists():
+    CHAMPION_CONFIG_PATH = REPO_ROOT / "research" / "models" / "land_cover" / "optimized" / "LC_Champion_Definitive_Config.json"
 DEFAULT_MLB_PATH = REPO_ROOT / "artifacts" / "specialists" / "land_cover_phase2" / "label_encoder.joblib"
 
 

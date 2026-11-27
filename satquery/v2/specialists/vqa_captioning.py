@@ -85,11 +85,13 @@ class RemoteSensingVQASpecialist:
             from transformers import BlipProcessor, BlipForQuestionAnswering
 
             if self._vqa_model is None:
-                cert_path = r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem"
-                if os.path.exists(cert_path):
-                    os.environ["SSL_CERT_FILE"] = cert_path
-                    os.environ["REQUESTS_CA_BUNDLE"] = cert_path
-                    os.environ["CURL_CA_BUNDLE"] = cert_path
+                cert_path = REPO_ROOT / "configs" / "windows_ca_bundle.pem"
+                if not cert_path.exists():
+                    cert_path = Path(r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem")
+                if cert_path.exists():
+                    os.environ["SSL_CERT_FILE"] = str(cert_path)
+                    os.environ["REQUESTS_CA_BUNDLE"] = str(cert_path)
+                    os.environ["CURL_CA_BUNDLE"] = str(cert_path)
 
                 device = "cuda:0" if torch.cuda.is_available() else "cpu"
                 model_id = "Salesforce/blip-vqa-base"
@@ -321,11 +323,13 @@ class RemoteSensingVQASpecialist:
             from transformers import BlipProcessor, BlipForConditionalGeneration
 
             if self._caption_model is None:
-                cert_path = r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem"
-                if os.path.exists(cert_path):
-                    os.environ["SSL_CERT_FILE"] = cert_path
-                    os.environ["REQUESTS_CA_BUNDLE"] = cert_path
-                    os.environ["CURL_CA_BUNDLE"] = cert_path
+                cert_path = REPO_ROOT / "configs" / "windows_ca_bundle.pem"
+                if not cert_path.exists():
+                    cert_path = Path(r"C:\Users\B NAVANEETH\SatQueryAI\research\vlm\windows_ca_bundle.pem")
+                if cert_path.exists():
+                    os.environ["SSL_CERT_FILE"] = str(cert_path)
+                    os.environ["REQUESTS_CA_BUNDLE"] = str(cert_path)
+                    os.environ["CURL_CA_BUNDLE"] = str(cert_path)
 
                 device = "cuda:0" if torch.cuda.is_available() else "cpu"
                 model_id = "Salesforce/blip-image-captioning-base"

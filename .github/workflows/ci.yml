@@ -134,14 +134,14 @@ jobs:
           python -m satquery.cli verify --json-output > "${RUNNER_TEMP}/pre_test_verification.json"
           python -c "import json, os; data = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'pre_test_verification.json'))); assert data['all_artifacts_intact'] is True, 'Pre-test manifest check failed!'"
 
-      - name: Execute Core Integration & Packaging Contracts (30 Tests)
+      - name: Execute Core Specialists & Integration Contracts
         run: |
-          pytest tests/test_step4_multi_specialist_integration.py \
-                 tests/test_m33_selective_routing.py \
-                 tests/test_predict_cli.py \
-                 tests/test_cli_packaging.py -v
+          pytest tests/test_specialists.py \
+                 tests/test_candidate_3_4_deployment.py \
+                 tests/test_candidate_5_captioning.py \
+                 tests/test_demo_app.py -v
 
-      - name: Execute Full Repository Regression Suite (181 Tests)
+      - name: Execute Full Repository Regression Suite
         run: |
           pytest tests/ -v --junitxml="${RUNNER_TEMP}/junit-results-${{ matrix.python-version }}.xml"
 

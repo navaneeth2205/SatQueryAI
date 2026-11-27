@@ -53,8 +53,6 @@ data/oscd/
 *.parquet
 *.zip
 *.npy
-initial_trails/
-web_Game/
 *.pt
 *.pth
 
@@ -65,8 +63,3 @@ scripts/tools/
 # Large model weights and dataset shards
 *.safetensors
 *.joblib
-research/vlm/data/
-research/vlm/dior_test_shard/
-research/vlm/checkpoints/
-research/classical_ml/models/
-research/unsupervised/models/

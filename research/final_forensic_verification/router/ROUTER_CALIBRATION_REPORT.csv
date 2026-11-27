@@ -1,4 +1,0 @@
-model,validation_accuracy,ece_5bins,multiclass_brier_score,mean_conf_correct,std_conf_correct,mean_conf_incorrect,std_conf_incorrect,confidence_separation
-Baseline_R1,0.9286,0.2244,0.2006,0.7102,0.1397,0.6266,0.0677,0.0835
-Phase41_Hybrid,0.9286,0.2556,0.2071,0.6812,0.1321,0.5668,0.074,0.1144
-Champion_Hybrid,0.9286,0.3301,0.2555,0.6106,0.1202,0.441,0.0964,0.1696

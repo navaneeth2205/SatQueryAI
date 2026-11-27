@@ -79,7 +79,9 @@ def create_app() -> Flask:
     ben_meta_path = REPO_ROOT / "data" / "val_full_metadata.parquet"
     ben_df = pd.read_parquet(ben_meta_path) if ben_meta_path.exists() else pd.DataFrame()
 
-    ben_features_path = REPO_ROOT / "initial_trails" / "X_val_full.npy"
+    ben_features_path = REPO_ROOT / "data" / "X_val_full.npy"
+    if not ben_features_path.exists():
+        ben_features_path = REPO_ROOT / "initial_trails" / "X_val_full.npy"
     ben_features = np.load(ben_features_path) if ben_features_path.exists() else None
 
     ben_features_p2_path = REPO_ROOT / "data" / "X_val_phase2.npy"
